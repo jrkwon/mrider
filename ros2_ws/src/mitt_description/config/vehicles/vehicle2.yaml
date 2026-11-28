@@ -28,6 +28,8 @@ track_width: 0.44          # m  front wheel centre to centre, tape, 2026-11-28
 wheel_radius: 0.102        # m  loaded rolling circumference 0.643 m / 2pi, mark tyre and roll one revolution, 2026-10-30
 min_turning_radius: 2.15   # m  rear axle centre at full lock, left 2.150 / right 2.085, the LARGER (calibration.md 1.5), 2026-10-30
 
-# Road-wheel lock from the two measured values above, not yet from an angle gauge:
-# atan(0.535 / 2.150) = 13.97 deg left, atan(0.535 / 2.085) = 14.39 deg right; the smaller.
-steer_limit_deg: 14.0      # deg  derived from wheelbase and min_turning_radius (2026-10-30)
+# Front RIGHT road wheel at each full lock, measured 2026-11-28: 15.52 deg at full left lock
+# (outer wheel) and 20.46 deg at full right lock (inner wheel). Lines drawn along the wheel,
+# straight ahead and at lock, angle by trigonometry. One limit serves both steer joints, so the
+# outer lock is used. The car turns ~25 % wider than these angles imply (tyre slip).
+steer_limit_deg: 15.52     # deg  front right wheel, full left lock (outer), 2026-11-28
