@@ -115,7 +115,8 @@ export GZ_IP=127.0.0.1
 #     MITT_VEHICLE=1  ->  ROS_DOMAIN_ID=11
 #     MITT_VEHICLE=2  ->  ROS_DOMAIN_ID=12
 #     MITT_VEHICLE=3  ->  ROS_DOMAIN_ID=13
-#     (unset)         ->  ROS_DOMAIN_ID left alone: the twin, domain 0
+#     MITT_VEHICLE=88 ->  ROS_DOMAIN_ID=98   a build outside the course
+#     (unset)        ->  ROS_DOMAIN_ID left alone: the twin, domain 0
 #
 # Decided 2026-11-16, docs/design/software.md 3.4. The twin does not need this
 # - section 4 already makes each machine an island. A vehicle is different in
@@ -134,8 +135,8 @@ export GZ_IP=127.0.0.1
 # car runs on its own laptop, and the Teensy arrives over USB serial.
 case "${MITT_VEHICLE:-}" in
   "")    ;;
-  1|2|3) export ROS_DOMAIN_ID=$((10 + MITT_VEHICLE)) ;;
-  *)     echo "MITT env: MITT_VEHICLE must be 1, 2 or 3 (got '${MITT_VEHICLE}') - ROS_DOMAIN_ID NOT set" >&2 ;;
+  1|2|3|88) export ROS_DOMAIN_ID=$((10 + MITT_VEHICLE)) ;;
+  *)     echo "MITT env: MITT_VEHICLE must be 1, 2, 3 or 88 (got '${MITT_VEHICLE}') - ROS_DOMAIN_ID NOT set" >&2 ;;
 esac
 
 _here="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
@@ -148,9 +149,9 @@ echo "          isolated to loopback (ROS_LOCALHOST_ONLY=${ROS_LOCALHOST_ONLY}, 
 # Say what the shell IS, not what was asked for: a domain left over from an
 # earlier `MITT_VEHICLE=N source` in this same shell is still in force.
 case "${MITT_VEHICLE:-}:${ROS_DOMAIN_ID:-}" in
-  1:11|2:12|3:13) echo "          REAL VEHICLE ${MITT_VEHICLE}: ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" ;;
+  1:11|2:12|3:13|88:98) echo "          REAL VEHICLE ${MITT_VEHICLE}: ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" ;;
   :)              echo "          twin: ROS_DOMAIN_ID unset (domain 0)" ;;
-  :11|:12|:13)    echo "          WARNING: no MITT_VEHICLE, but ROS_DOMAIN_ID=${ROS_DOMAIN_ID} is a VEHICLE's domain," >&2
+  :11|:12|:13|:98) echo "          WARNING: no MITT_VEHICLE, but ROS_DOMAIN_ID=${ROS_DOMAIN_ID} is a VEHICLE's domain," >&2
                   echo "                   left over in this shell. For the twin: unset ROS_DOMAIN_ID" >&2 ;;
   :*)             echo "          twin: ROS_DOMAIN_ID=${ROS_DOMAIN_ID} (set outside this script)" ;;
   *)              echo "          WARNING: MITT_VEHICLE='${MITT_VEHICLE}' and ROS_DOMAIN_ID='${ROS_DOMAIN_ID:-unset}' do not go together" >&2 ;;

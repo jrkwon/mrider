@@ -143,7 +143,7 @@ def generate_launch_description():
         DeclareLaunchArgument("world", default_value="depot.sdf"),
         DeclareLaunchArgument(
             "vehicle", default_value="0",
-            description="0 = the estimates. 1|2|3 = the twin of that vehicle: "
+            description="0 = the estimates. 1|2|3|88 = the twin of that vehicle: "
                         "its measured values (mitt_description/config/vehicles/"
                         "vehicle<N>.yaml) laid over the estimates."),
         OpaqueFunction(function=_vehicle_controllers),

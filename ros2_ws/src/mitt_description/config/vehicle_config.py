@@ -61,7 +61,11 @@ import math
 import os
 import tempfile
 
-VEHICLES = (1, 2, 3)
+# 1, 2, 3: the three course vehicles. 88: a vehicle built outside the course
+# (docs/build/builders-path.md), decided 2026-11-29. It follows every rule the
+# others do - its own overlay, its own domain (10 + 88 = 98) - and vehicle 0
+# stays what it was: the estimates, never a real vehicle.
+VEHICLES = (1, 2, 3, 88)
 
 # (key in mitt_dimensions.yaml, key in mitt_controllers.yaml).
 # scripts/check_vehicle_dims.py reads these rules rather than keeping its own.

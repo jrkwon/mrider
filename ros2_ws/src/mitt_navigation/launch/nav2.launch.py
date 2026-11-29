@@ -37,7 +37,7 @@ all three hold, for the reason real.launch.py has no default - the estimates
 are nobody's vehicle, and a planner radius below the real one plans paths
 the car cannot drive:
 
-  1. vehicle:= is 1, 2 or 3;
+  1. vehicle:= is 1, 2, 3 or 88;
   2. ROS_DOMAIN_ID in this shell is 10 + vehicle, as real.launch.py requires;
   3. that vehicle's overlay has a measured min_turning_radius
      (docs/design/calibration.md 1.5).
@@ -109,7 +109,7 @@ def _nav2_for_vehicle(context):
         if real and number == 0:
             raise ValueError(
                 "use_sim_time:=false is a real vehicle, and vehicle:=0 is the "
-                "estimates. Add vehicle:=1, 2 or 3 - the number on the vehicle.")
+                "estimates. Add vehicle:=1, 2, 3 or 88 - the number on the vehicle.")
         if real:
             wrong_domain = vehicle_config.domain_problem(
                 number, os.environ.get("ROS_DOMAIN_ID", ""))
@@ -156,7 +156,7 @@ def generate_launch_description():
         DeclareLaunchArgument("use_sim_time", default_value="true"),
         DeclareLaunchArgument(
             "vehicle", default_value="0",
-            description="0 = the estimates. 1|2|3 = that vehicle: its footprint "
+            description="0 = the estimates. 1|2|3|88 = that vehicle: its footprint "
                         "and turning radius (mitt_description/config/vehicles/"
                         "vehicle<N>.yaml) in place of the estimates. Required "
                         "with use_sim_time:=false."),
