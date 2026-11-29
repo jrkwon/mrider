@@ -20,7 +20,7 @@ ros2 launch mitt_bringup sim.launch.py vehicle:=2
 source ros2_ws/setup_env.sh
 ros2 run mitt_bench sim_vs_real --ros-args -p label:=vehicle2 \
   -p out_dir:=$PWD/docs/03_validation/04_simulation/data/$(date +%F)_vehicle2 \
-  -p real_wheelbase:=0.535 -p real_radius_left:=2.15 -p real_radius_right:=2.085
+  -p real_wheelbase:=0.535 -p real_radius_left:=2.15 -p real_radius_right:=2.085 -p real_steer_deg:=15.52
 ```
 
 | 항목 | 트윈에서 재는 방법 |
@@ -43,15 +43,18 @@ ros2 run mitt_bench sim_vs_real --ros-args -p label:=vehicle2 \
 
 ## 3. 결과 기록
 
-- 측정일:
-- 커밋:
-- 데이터: `docs/03_validation/04_simulation/data/<날짜>_vehicle2/` (`summary.yaml`과 CSV. 영상·rosbag은 올리지 않는다)
+- 측정일: 2026-11-29
+- 커밋: `535cbfa` (`summary.yaml`의 `commit`, 커밋하지 않은 변경 없음)
+- 데이터: `docs/03_validation/04_simulation/data/2026-11-29_vehicle2/` (`summary.yaml`과 CSV. 영상·rosbag은 올리지 않는다)
 
 | 항목 | 실차 | 트윈 | 차이 | 판정 / 원인 |
 |---|---|---|---|---|
-| 축간거리 | 0.535 m (줄자, 2026-10-30) | | | |
-| 최소 회전반경 (좌) | 2.150 m (2026-10-30) | | | |
-| 최소 회전반경 (우) | 2.085 m (2026-10-30) | | | |
-| 조향 범위 | 앞 오른쪽 바퀴: 왼쪽 끝 15.52°(바깥) / 오른쪽 끝 20.46°(안쪽), 2026-11-28 | | | |
-| 조향 속도 | 미측정 (Electrical 조향 벤치) | | | |
-| 명령 지연 p95 | 미측정 (DBW 동작 후, Merge 3) | | | |
+| 축간거리 | 0.535 m (줄자, 2026-10-30) | 0.535 m | 0% | 통과. 실측값을 그대로 넣은 값 |
+| 최소 회전반경 (좌) | 2.150 m (2026-10-30) | 2.076 m | −3.5% | 통과 |
+| 최소 회전반경 (우) | 2.085 m (2026-10-30) | 2.076 m | −0.4% | 통과 |
+| 조향 범위 | 앞 오른쪽 바퀴: 왼쪽 끝 15.52°(바깥) / 오른쪽 끝 20.46°(안쪽), 2026-11-28 | ±15.52° (두 바퀴 공통) | 바깥 0% / 안쪽 −24% | 바깥쪽 통과. 조향 한계는 한 값만 받아 안쪽 바퀴를 표현하지 못함 → 바퀴별 한계 인터페이스 제안 예정 |
+| 조향 속도 | 미측정. Merge 1 이후 AS5600으로 측정 예정 | 1.0 rad/s (URDF 추정값, 12회 중앙값) | — | 실차 미측정. 같은 분석 코드로 비교 예정 |
+| 명령 지연 p95 | 미측정 (DBW 동작 후, Merge 3) | 20 ms (p50 20 ms, 12회) | — | 실차 미측정 |
+
+- 트윈 회전반경은 Gazebo의 실제 차체 위치로 잰 값이다. 조향 기하로 계산한 반경(1.927 m)보다 약 8% 넓은데, 두 앞바퀴가 같은 각도로 꺾여 미끄러지기 때문이다.
+- 실차는 바퀴 각도가 가리키는 반경보다 약 25% 넓게 돈다(타이어 미끄럼, 3팀 값도 같음). 그래서 안쪽 바퀴를 더 꺾지 못하는 트윈과 회전반경이 맞는다.
