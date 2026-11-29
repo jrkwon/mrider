@@ -128,11 +128,26 @@ line number used in the [BOM](../design/bom.md) and the [Order Log](../order-log
 
 | # | Part | Qty | Paid |
 |---|---|---|---|
-| 16 | RPLIDAR A1M8 | 1 | (already held) |
+| 16 | 2D LiDAR: SLAMTEC RPLIDAR A1M8-R6 (360°, 12 m) | 1 | ₩129,800 *(listed, not bought: see below)* |
 | 17 | USB camera, UVC, 1080p, 120° fixed focus, MJPEG at 30 fps | 1 | ₩24,800 |
 | 18 | BNO085 IMU breakout | 1 | ₩45,980 |
 
 The perception parts are not needed until phase 10. Order them later if money is tight.
+
+**The LiDAR is a purchase for you.** The course did not buy one, because the lab already held
+three, so the [Order Log](../order-log.md) has no price for it. Prices below were read from the
+vendor pages on 2026-11-29 and are listings, not receipts.
+
+| Option | Listed price | What it costs you besides money |
+|---|---|---|
+| **RPLIDAR A1M8-R6** — recommended | ₩129,800 VAT included (₩118,000 before VAT), [DeviceMart 1149202](https://www.devicemart.co.kr/goods/view?no=1149202) | Nothing. `real.launch.py`, the twin's sensor model and the SLAM range limit are all written for this part: `ros-humble-rplidar-ros` from apt, 115200 baud |
+| RPLIDAR C1 (360°, 12 m, IP54) | ₩90,000 on [DeviceMart's SLAMTEC page](https://www.devicemart.co.kr/goods/brand?code=1165); whether that includes VAT was not confirmed | It talks at 460800 baud, and `real.launch.py` sets 115200 in the file. You would start the LiDAR yourself with `lidar:=false`. Whether the apt driver release supports the C1 was not confirmed as of 2026-11-29 |
+| LDROBOT LD19 (360°, 12 m) | ₩118,000 before VAT, [VCTEC](https://vctec.co.kr/product/ld19-360%EB%8F%84-%EB%A0%88%EC%9D%B4%EC%A0%80-%EC%8A%A4%EC%BA%94-%EA%B1%B0%EB%A6%AC-%EC%B8%A1%EC%A0%95-%EB%9D%BC%EC%9D%B4%EB%8B%A4-%EC%84%BC%EC%84%9C-%ED%82%A4%ED%8A%B8-12m-ld19-dtof-lidar-ld19-360-degree-l/21311/), shown sold out | A different driver, built from source, and `lidar:=false` as above. No saving over the A1M8 |
+
+Any 360° scanner with about 12 m of range and 10 Hz fits the design. Whatever you choose must
+publish `sensor_msgs/LaserScan` on `/scan` with frame `laser_link`, because the twin does and the
+SLAM and Nav2 configuration expect it. The A1M8 is recommended only because it needs no change
+anywhere else.
 
 ### Print stock and structure
 
