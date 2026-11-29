@@ -16,6 +16,11 @@ and links to the design document that specifies the details.
 > design documents remain the authoritative specification; where a build step and a design
 > document disagree, the design document is correct.
 
+> [!TIP]
+> **Building one outside the course?** Start with the [Builder's Path](builders-path.md): one page,
+> in order, from the first purchase to a Nav2 goal, with what is still missing stated up front.
+> The two boards are specified for a PCB layout in the [Board Specification](boards.md).
+
 ## The eight steps
 
 | # | Step | Gate you must pass to continue |
