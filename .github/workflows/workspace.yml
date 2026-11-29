@@ -186,3 +186,17 @@ jobs:
             grep -q 'name="base_link"' /tmp/mitt_v$v.urdf
           done
           echo "expanded URDF: $(wc -l < /tmp/mitt.urdf) lines"
+
+      # Functional tests, not linters: mitt_bench checks that each vehicle's
+      # URDF carries its measured numbers and that the sim-vs-real arithmetic
+      # is right. Only this package gates the job: `colcon test` across the
+      # workspace also runs the existing linters, and 57 of them fail today in
+      # mitt_bringup, mitt_description and mitt_navigation (flake8 E402,
+      # pep257). That is reported, not hidden; it is not this step's to fix.
+      - name: functional tests (mitt_bench)
+        run: |
+          set -euo pipefail
+          cd ros2_ws
+          set +u; source setup_env.sh; set -u
+          colcon test --packages-select mitt_bench --event-handlers console_direct+
+          colcon test-result --verbose --test-result-base build/mitt_bench
