@@ -362,15 +362,21 @@ Host: Ubuntu 22.04, ROS 2 Humble, Gazebo Harmonic. The package list that is know
 
 1. Build the workspace and the micro-ROS agent (the agent is built from source).
 2. Write udev rules so the Teensy is `/dev/mitt_dbw` and the LiDAR is `/dev/mitt_lidar`.
-3. Put your measured wheelbase, track, wheel radius and turning radius in a vehicle overlay.
+3. Put your measured wheelbase, track, wheel radius and turning radius in
+   [`vehicle88.yaml`](https://github.com/jrkwon/mrider/blob/main/ros2_ws/src/mitt_description/config/vehicles/vehicle88.yaml).
 4. Bring up:
 
 ```bash
-MITT_VEHICLE=<n> source ros2_ws/setup_env.sh
-ros2 launch mitt_bringup real.launch.py vehicle:=<n>
+MITT_VEHICLE=88 source ros2_ws/setup_env.sh    # every terminal: ROS domain 98
+ros2 launch mitt_bringup real.launch.py vehicle:=88
 ros2 control list_controllers        # both controllers active
 ros2 topic hz /mitt/dbw/status       # >= 50 Hz
 ```
+
+**Your vehicle is number 88.** Vehicles 1 to 3 are the course vehicles, and 0 is the unmeasured
+estimates the twin runs on. The number selects your overlay file and your ROS domain, and the
+firmware must be built for the same number
+([software.md §3.4](../design/software.md#34-ros-domain-one-per-vehicle)).
 
 `real.launch.py` refuses to start without `mitt_hardware`, which is **not on `main`**.
 
@@ -407,7 +413,7 @@ Procedure: [step 8](08-autonomous.md). Pass `use_sim_time:=false` to every launc
 ros2 launch mitt_navigation slam.launch.py use_sim_time:=false           # drive a loop, save the map
 ros2 launch mitt_navigation localization.launch.py use_sim_time:=false map:=/abs/path/map.yaml
 # set the 2D Pose Estimate in RViz BEFORE starting Nav2
-ros2 launch mitt_navigation nav2.launch.py vehicle:=<n> use_sim_time:=false
+ros2 launch mitt_navigation nav2.launch.py vehicle:=88 use_sim_time:=false
 ```
 
 These launches and their parameters have been run in the twin only.
@@ -439,7 +445,6 @@ Stated as of 2026-11-29, against `main`.
 |---|---|---|
 | **Vehicle firmware**: steering position loop, drive output, i-BUS decode, safety state machine, watchdog, micro-ROS node, IMU publisher | Phase 9 onward | The course teams are writing it in their own forks. One implementation is to be merged to `main` after 2026-12-21. The specification is [step 4](04-firmware.md) and [dbw.md §10](../design/dbw.md) |
 | **`mitt_hardware`**: the `ros2_control` hardware interface that turns `DbwStatus` into joint states and joint commands into `DbwCommand` | Phase 10 onward | Same |
-| **A vehicle number for an outside build.** `setup_env.sh`, `real.launch.py` and `nav2.launch.py` accept only vehicles 1, 2 and 3, which are the course vehicles | Phase 10 | **Decided 2026-11-29: an outside build is vehicle 0.** Not implemented yet. Today `vehicle:=0` means the unmeasured estimates, and both launch files refuse it on hardware for that reason |
 | **Printed part models** listed above as *None* | Phase 7 | Not started |
 | **udev rules file, calibration files** | Phases 10 and 11 | You write them; templates are in [step 5 §5.6](05-software.md#56-stable-device-names) and [calibration.md](../design/calibration.md) |
 | **Behavior cloning code** | The last part of step 8 | Phase 2 of the project, in a different repository |
