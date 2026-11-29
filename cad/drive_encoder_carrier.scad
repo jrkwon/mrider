@@ -452,11 +452,11 @@ else                 carrier();
 // and by having pushed the ring home. If one ever creeps, use a drop of
 // adhesive, not a hole.
 //
-// BEFORE TIGHTENING, ROTATE THE RING ONE LOBE. Six lobes sit 60 degrees apart
+// THE SCREWS SEAT ON CRESTS (see SET_SCREW_L). Six lobes sit 60 degrees apart
 // and the three screws 120, which is exactly two lobe pitches — so all three
 // screws are always in the SAME place on the lobe pattern. Turn the ring until
-// they drop into the GAPS: that is a positive form lock on all three at once.
-// Land them on the crests instead and all you have is friction.
+// all three land on crests. (This block said GAPS until 2026-11-29; it was the
+// fourth copy of the sentence SET_SCREW_L withdrew.)
 //
 // Then run the grub screws down in rotation — a turn each, round and round,
 // so the ring centres itself rather than being shoved against the hub. Blue

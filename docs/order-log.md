@@ -559,11 +559,10 @@ Measure one vehicle, then spot-check the other two. A large disagreement is itse
 > [!NOTE]
 > **If the stock motor is replaced after all**
 >
-> The documented fallback is a **12 V automotive wiper motor**. Two consequences you must accept
-> and re-check against [safety.md](design/safety.md) before the vehicle touches the ground: its
-> worm gear is largely **non-back-drivable**, so on power loss the steering **holds** rather than
-> freewheels — which invalidates the freewheel analysis — and it rarely has a usable shaft
-> encoder. Record the choice here if you take it.
+> Then it is replaced with **the same stock part** (line #4). The 12 V automotive wiper motor this
+> note used to name as the fallback is [withdrawn](design/dbw.md#24-wiper-motor-fallback): its worm
+> gear holds the steering on power loss instead of letting it freewheel, which the freewheel
+> analysis in [safety.md](design/safety.md) depends on. *(Corrected 2026-11-29.)*
 
 ### V2 — Sensor shaft travel → decides #5
 

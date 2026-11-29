@@ -179,18 +179,22 @@ clear space step 8 needs.
 Now the laptop commands, and the RC transmitter becomes the override rather than the primary.
 
 ```bash
-ros2 run joy joy_node
-ros2 run mitt_control teleop_joy   # -> ros2_control -> mitt_hardware -> /mitt/dbw/command
+# joy_node + teleop_twist_joy -> /cmd_vel_joy -> twist_mux -> ackermann controller
+#   -> mitt_hardware -> /mitt/dbw/command
+ros2 launch mitt_control teleop.launch.py use_sim_time:=false
 ```
 
-**Joystick mapping** — record what you actually bind:
+*(Until 2026-11-29 this said `ros2 run mitt_control teleop_joy`. There is no such executable:
+`mitt_control` installs a launch file, and the mapping below is what that file sets.)*
 
-| Control | Axis / button | Maps to | Range |
+**Joystick mapping** — the launch file's defaults, for an Xbox-layout pad. Record what you change:
+
+| Control | Axis / button | Maps to | Default |
 |---|---|---|---|
-| Steering | *(record)* | `roll` → ±22.5° | −1.0 … +1.0 |
-| Throttle | *(record)* | `throttle` | −1.0 … +1.0 |
-| **Dead-man** | *(record — required)* | gate: no output unless held | — |
-| Speed scale | *(record)* | caps output to walking speed | *(record)* |
+| Speed | axis 1 (left stick, fore-aft) | `linear.x` | 0.5 m/s at full stick |
+| Steering | axis 3 (right stick, left-right) | `angular.z` | 0.8 rad/s at full stick |
+| **Dead-man** | button 4 (LB), **required** | no output unless held | — |
+| Turbo | button 5 (RB) | raises the speed scale | 1.0 m/s at full stick |
 
 > [!CAUTION]
 > **Require a dead-man control, and cap the speed in software**

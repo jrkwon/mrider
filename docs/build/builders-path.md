@@ -141,7 +141,7 @@ The perception parts are not needed until phase 10. Order them later if money is
 | 14 | PETG filament (not PLA), one roll yellow for the E-stop plate | 1 kg |
 | 14 | M3 heat-set inserts | ~20 |
 | 6d | M3 × 8 grub screws, flat point | 3 |
-| 6d | Thin cyanoacrylate, isopropyl alcohol, blue threadlocker | — |
+| 6d | Thin cyanoacrylate and isopropyl alcohol for the magnets; blue threadlocker for the M5 mast bolts | — |
 | 14b | 2020 T-slot extrusion, 700 mm and 600 mm | 1 each |
 | 14b | 2020 corner brackets, M5 T-nuts, M5 × 10 and M5 × 20 bolts | 8 + ~30 |
 | 14b | 12 mm birch plywood, at least 320 × 215 mm | 1 |
@@ -150,8 +150,9 @@ The perception parts are not needed until phase 10. Order them later if money is
 rationed at its source. Order these three on day one.
 
 **Where the project bought them, and why some parts are not interchangeable:**
-[step 1](01-bom-sourcing.md) and the [Order Log](../order-log.md). Both are written around Korean
-vendors. Outside Korea, pick a local part that meets the *Must be* column.
+[step 1](01-bom-sourcing.md) and the [Order Log](../order-log.md). The Order Log names the vendor
+and the listing for every line, all of them in Korea, so a builder there can order the same parts.
+Elsewhere, pick a local part that meets the *Must be* column.
 
 ### Tools
 
@@ -264,17 +265,12 @@ Perfboard procedure: [step 3 §3.5.4](03-electrical.md#354-transferring-to-perfb
 
 Work on the vehicle with the battery disconnected. Procedure: [step 2](02-mechanical.md).
 
-> [!IMPORTANT]
-> **Where step 2 is out of date**
->
-> Step 2 §2.3 to §2.5 still describe fitting a new steering gearmotor and coupling a sensor to
-> the steering column. The design changed: **the stock steering motor is reused, and the AS5600
-> reads a magnet on the kingpin bolt.** Follow this page and the two CAD files for steering. Use
-> step 2 for the drive encoder (§2.6) and the mast (§2.7).
+The steering motor is the one the vehicle came with, so nothing is mounted for it
+([§2.4](02-mechanical.md#24-the-steering-actuator-is-the-one-already-fitted)).
 
 1. **Drive encoder ring.** Press 18 magnets into the printed carrier, alternating poles, starting
    at the index groove. One drop of thin cyanoacrylate each. Tap the three M3 holes, slide the
-   ring onto the hub, and tighten the grub screws in rotation. Turn the wheel one revolution: the
+   ring onto the hub, and tighten the grub screws in rotation so that they seat on lobe crests. Turn the wheel one revolution: the
    gap to the gearbox must not visibly change. [§2.6](02-mechanical.md#26-mount-the-drive-shaft-encoder)
 2. **Hall sensor bracket.** Hold both latches 6.80 mm apart, facing the ring, on the fixed gearbox
    nose. Solder a 100 nF capacitor across each latch's supply pins at the sensor. *This bracket
@@ -443,7 +439,7 @@ Stated as of 2026-11-29, against `main`.
 |---|---|---|
 | **Vehicle firmware**: steering position loop, drive output, i-BUS decode, safety state machine, watchdog, micro-ROS node, IMU publisher | Phase 9 onward | The course teams are writing it in their own forks. One implementation is to be merged to `main` after 2026-12-21. The specification is [step 4](04-firmware.md) and [dbw.md §10](../design/dbw.md) |
 | **`mitt_hardware`**: the `ros2_control` hardware interface that turns `DbwStatus` into joint states and joint commands into `DbwCommand` | Phase 10 onward | Same |
-| **A vehicle number for an outside build.** `setup_env.sh`, `real.launch.py` and `nav2.launch.py` accept only vehicles 1, 2 and 3, which are the course vehicles | Phase 10 | Not decided. Until it is, work in a fork and take over one number there |
+| **A vehicle number for an outside build.** `setup_env.sh`, `real.launch.py` and `nav2.launch.py` accept only vehicles 1, 2 and 3, which are the course vehicles | Phase 10 | **Decided 2026-11-29: an outside build is vehicle 0.** Not implemented yet. Today `vehicle:=0` means the unmeasured estimates, and both launch files refuse it on hardware for that reason |
 | **Printed part models** listed above as *None* | Phase 7 | Not started |
 | **udev rules file, calibration files** | Phases 10 and 11 | You write them; templates are in [step 5 §5.6](05-software.md#56-stable-device-names) and [calibration.md](../design/calibration.md) |
 | **Behavior cloning code** | The last part of step 8 | Phase 2 of the project, in a different repository |
@@ -454,20 +450,21 @@ and [`DbwStatus.msg`](https://github.com/jrkwon/mrider/blob/main/ros2_ws/src/mit
 
 ---
 
-## Where the detailed pages disagree with this one
+## Where the detailed pages still disagree
 
-The build pages were written over several months while the design moved. Where they differ from
-this page, this page states the current design. The ones that would send a builder the wrong way:
+The build pages were written over several months while the design moved. The disagreements that
+would have sent a builder the wrong way were corrected on 2026-11-29: the steering sections of
+steps 1 and 2, the package list in step 5, the joystick command in step 7, and the power diagram
+in architecture.md. These remain open, because the pages do not say which side is current:
 
-| Page | Says | Current design |
-|---|---|---|
-| [Step 1](01-bom-sourcing.md), [step 2 §2.4](02-mechanical.md#24-mount-the-steering-gearmotor) | Buy and mount a steering gearmotor sized from a torque measurement | Reuse the stock steering motor |
-| [Step 2 §2.5](02-mechanical.md#25-mount-the-absolute-angle-sensor) | Couple the angle sensor to the column | AS5600 over a magnet on the kingpin bolt |
-| Step 1, in places | Sabertooth 2x32 driver; two DPDT relays; 12 V lead-acid logic battery | MDDS30; four SPDT relays; LiFePO₄ |
-| [Step 2 §2.7](02-mechanical.md#27-mount-the-sensor-mast-and-compute) | Three different base sizes | Rail 165 mm, stubs 125 mm |
-| [Step 5 §5.2](05-software.md#52-install-ros-2-humble-and-packages) | Installs the Gazebo Fortress packages | Gazebo Harmonic. Use [Environment Setup](../course/environment.md) |
-| [Step 7 §7.6](07-manual-drive.md#76-phase-3-joystick-via-mittdbwcommand) | `ros2 run mitt_control teleop_joy` | `ros2 launch mitt_control teleop.launch.py` |
-| [architecture.md](../design/architecture.md), in one diagram | The relay MUX on the supply side | The MUX is on the motor side, as in the table above |
+| Where | The two readings |
+|---|---|
+| [Step 2 §2.7](02-mechanical.md#27-mount-the-sensor-mast-and-compute), mast pillars | Four pillars on four spare battery bosses, or two |
+| Step 2 §2.7, base rail | Bolted to the lid through its bottom slot, or its slot facing up |
+| Step 2 §2.7 and [sensors.md](../design/sensors.md), camera height | About 380 to 390 mm, or about 550 mm |
+| [Step 1](01-bom-sourcing.md), carrier grub screws | Threadlocker on them, or none |
+| [safety.md](../design/safety.md) and [dbw.md](../design/dbw.md), in places | "DPDT relay" and a steering-motor encoder. The build uses four SPDT relays, and the stock steering motor has no encoder |
+| Step 1 and step 3, motor current | A driver current limit of 20 or 30 A. The MDDS30 has no settable limit, so branch fusing is still an open question |
 
 ---
 
