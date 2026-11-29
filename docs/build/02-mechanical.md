@@ -2,9 +2,10 @@
 
 **Goal:** prepare the chassis and mount the steering actuator and encoders mechanically.
 
-Disassemble the necessary trim, identify the steering column and drive-motor shaft,
-and fit the steering gearmotor, the absolute steering-angle sensor, and the drive-shaft
-encoder. Keep the modifications minimally invasive and reversible.
+Disassemble the necessary trim, find the stock steering motor, the kingpin and the drive hub,
+and fit the absolute steering-angle sensor, the drive encoder, and the sensor mast. The steering
+actuator is the motor the vehicle came with. Keep the modifications minimally invasive and
+reversible.
 
 - **Prerequisites:** Section 1 complete; chassis selected.
 - **Specification:** [design/vehicle.md](../design/vehicle.md), [design/dbw.md](../design/dbw.md)
@@ -345,84 +346,138 @@ The last three rows feed the Ackermann parameters in
 currently B-MROVER placeholders — treat **every** dimension there as a placeholder until you
 have filled this table.
 
-## 2.3 Column travel decides your angle sensor
+## 2.3 Steering travel decides your angle sensor
 
-You ordered a sensor in step 1 based on an estimate. Confirm it now, before mounting.
+*Rewritten 2026-11-29. Until then §2.3 to §2.5 described a potentiometer coupled to the steering
+column and a gearmotor you bought and bracketed. Neither was built. What follows is the design
+the [Order Log](../order-log.md) and the model in `cad/` record.*
 
-- **Column lock-to-lock ≤ ~300°** → the single-turn potentiometer is correct. Coupled 1:1 to
-  the column, its absolute range maps monotonically across the whole travel with margin.
-- **Column lock-to-lock > ~330°** → you are inside the pot's end-stop/dead-band risk, or past
-  one turn entirely. Either take the sensor off a reduced take-off shaft, or switch to the
-  multi-turn magnetic option — the escape hatch in
-  [dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer).
+The steering angle sensor is an **AS5600** (#5), a magnetic encoder that reads the angle of a
+small magnet turning in front of it. It is absolute over **one turn only**. On a shaft that turns
+further than that it wraps, and reports a wrong angle with no error.
 
-> [!NOTE]
-> **The pot's dead-band must sit outside the working range**
->
-> A single-turn pot has a mechanical/electrical dead zone at the ends of its sweep. Mount
-> it so that the **±22.5° road-wheel working range lands near the middle** of the pot's
-> travel, not near either end. You verify this during zeroing in
-> [step 6](06-bench-test.md), but you have to get the mounting clocking approximately right
-> now — rotating a bonded coupler later is unpleasant.
+So the gate is the travel of the shaft the magnet sits on, measured lock to lock:
 
-## 2.4 Mount the steering gearmotor
+- **≤ 340°** → the AS5600 is correct for that shaft.
+- **More than 340°** → choose another shaft, or a different sensor
+  ([dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
 
-The gearmotor drives the column through the existing steering linkage and is driven by
-the **MDDS30's Left channel**. The Teensy commands it as a *signed effort* — the output of the
-position loop — never as an angle
+On this vehicle the shaft is the **kingpin**, the axis the front wheel steers about. It turns
+only as far as the road wheel does, which is a few tens of degrees, and it is on the load side of
+the gearbox and the linkage, so backlash shows up as measured error instead of hidden bias
+([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)).
+
+Two things must be true of the kingpin bolt, and both were checked on vehicle #1 on 2026-10-16:
+
+1. **The bolt head turns with the road wheel.** Put a paint mark on the head and steer.
+2. **It spins on the spot.** A head that orbits as the wheel steers is not on the steering axis,
+   and the magnet cannot stay centered over the sensor.
+
+**Record sheet — steering sensor shaft** · [how to read the Reference column](index.md#reference-and-yours)
+
+| Item | Reference | Yours |
+|---|---|---|
+| Kingpin bolt head turns with the road wheel | Yes *(vehicle #1, 2026-10-16)* | |
+| Head spins on the spot | Yes *(vehicle #1, 2026-10-16)* | |
+| Lock-to-lock travel at the kingpin | **≤ 340°** *(limit)* | ° |
+| Clear height above the bolt head | 100 mm *(vehicle #1)* | mm |
+
+## 2.4 The steering actuator is the one already fitted
+
+**Nothing is bought and nothing is mounted here.** The vehicle comes with a steering gearmotor
+that the parent remote drives. MRider reuses it: the [steering tap](03-electrical.md#33-the-three-taps)
+intercepts its two leads, and the motor driver's first channel takes the place of the stock
+controller when the relay MUX is energized. The Teensy commands it as a *signed effort*, the
+output of the position loop, never as an angle
 ([dbw.md §2.3](../design/dbw.md#23-why-the-motor-driver-receives-an-effort-command)).
 
-1. **Decide the coupling point.** Either directly on the column (simplest, needs a coupler
-   sized to the column diameter) or on the tie-rod arm (more mechanical advantage, more
-   bracket work). Whichever you pick, the sensor and the motor must see a **rigid,
-   backlash-free** path to the road wheels or the position loop will hunt.
-2. **Fabricate or print the motor bracket.** It must resist the *stall* torque of the motor,
-   not its rated torque — a position loop against a limit will apply full effort until the
-   Teensy's stall detector clamps it. Reuse the mrover 3D-print approach
-   (`config/3D_design/v3/`) as a starting point for enclosures.
-3. **Fit the coupler** with set screws onto a flat or D-profile if one exists. If the column
-   is perfectly round, use a clamping-style coupler — set screws on a round shaft will slip,
-   and a slipped steering coupler means your absolute reference silently walks away from
-   center.
-4. **Check for interference through full travel** — turn lock to lock by hand and confirm
-   nothing fouls the body, the linkage, or the wiring.
+Torque is not in question. The vehicle steers under its rated occupant load, which is about four
+times the mass MRider adds ([Order Log, V1](../order-log.md)). **What is not yet known is duty
+cycle**: a position loop makes small corrections continuously, and the stock motor was specified
+for a child's occasional sweeps. That is tested at
+[Stage 1](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited), by watching
+the motor's temperature through a sustained hold. A spare stock motor (#4) is bought only if that
+test fails.
+
+What you do at this step:
+
+1. **Confirm the motor is there**, and that it steers both ways under the parent remote.
+2. **Find its connector and mark polarity** before unplugging it
+   ([§2.2](#22-teardown) records which lead drives left).
+3. **Measure the winding resistance** at the motor's own two leads, with the motor unplugged:
+   several rotor positions, take the lowest, subtract the meter lead resistance. Stall current is
+   the traction voltage divided by that resistance. It sizes the steering-branch fuse
+   ([03-electrical §3.2](03-electrical.md#32-per-rail-fuse-and-gauge-table)).
 
 **Record sheet — steering actuator** · [how to read the Reference column](index.md#reference-and-yours)
 
 | Item | Reference | Yours |
 |---|---|---|
-| Measured peak force `F` at rim, center → lock, stationary, full load | — *(not measured on #1)* | N |
-| Lever radius `r` | — *(not measured on #1)* | m |
-| Computed `τ_column = F × r` | — *(derived)* | N·m |
-| Motor rated torque (through coupling ratio) | from the datasheet of the motor you fitted | N·m |
-| Margin achieved | **≥ 2×** *(target)* | |
-| Coupling point | column / tie-rod arm | |
-| Motor model + gear ratio | — *(your choice)* | |
-| Bracket source | printed / fabricated | *(STL or drawing)* |
+| Stock steering gearmotor present | Yes *(vehicle #1, 2026-10-01)* | |
+| Markings on the motor can | — *(not read on #1)* | |
+| Winding resistance, minimum, leads subtracted | — *(not measured on #1)* | Ω |
+| Implied stall current | — *(derived)* | A |
 
-If you have not yet done the torque measurement, the procedure is
-[dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor) —
-do it **at full load on the target operating surface**, because tire scrub on carpet and on
-asphalt differ enough to change the motor choice.
+> [!NOTE]
+> **If your chassis has no steering motor**
+>
+> Then you are sizing and mounting one, and the procedure is
+> [dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor):
+> measure the force at the rim at full load on the surface you will drive on, and buy a gearmotor
+> with at least twice that torque. This guide does not carry a bracket design for it.
 
 ## 2.5 Mount the absolute angle sensor
 
 This sensor is the authoritative angle source for the entire system
-([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)). Everything downstream —
-the position loop, odometry, the behavior-cloning steering labels — inherits its mounting
-quality.
+([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)). The position loop, odometry and
+the behavior-cloning steering labels all inherit its mounting quality.
 
-1. **Couple it 1:1 to the column** (or to a take-off that sees ≤ one turn).
-2. **Clock it so the working range is centered** in the sensor's sweep (§2.3).
-3. **Mount the body rigidly.** A sensor body that can rotate under vibration produces a slow,
-   invisible calibration drift — the exact failure mode the absolute sensor was chosen to
-   avoid.
-4. **Strain-relieve the wiring.** For the pot fallback, feed it from the Teensy's *regulated* rail so the
-   reading is ratiometric and supply drift cancels
-   ([dbw.md §6 consequences](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
+It is two parts: a **cap** that carries the magnet on the kingpin bolt head, and a **bracket**
+that holds the AS5600 over it.
 
-The gearmotor's own incremental encoder, if it has one, mounts with the motor and is
-auxiliary — it provides velocity and stall detection only.
+[![Steering sensing: the magnet cap on the kingpin bolt head, and the AS5600 on a chassis bracket
+facing it across a small air gap](../images/steering-sensing.svg)](../images/steering-sensing.svg)
+
+**The cap** is [`cad/steering_magnet_cap.scad`](https://github.com/jrkwon/mrider/blob/main/cad/steering_magnet_cap.scad).
+It locates on the six flats of the hex head, so it centers itself and nothing on the vehicle is
+drilled.
+
+1. **Measure the bolt head.** `HEAD_AF` is the distance across the flats. `STACK_H` is the height
+   from the **top face of the washer** to the very top of the bolt, including the small raised
+   pip. Too shallow and the cap rocks on the pip; too deep and it pushes past the washer onto
+   something that may not turn with the wheel.
+2. **Set both in the model and print it**, magnet face down: PETG, 0.2 mm layers, 4 perimeters,
+   40% infill, no supports.
+3. **Bond the magnet** from the AS5600 kit into its pocket with thin cyanoacrylate, after
+   degreasing with isopropyl alcohol. It is a slip fit: do not press a 1.6 mm neodymium disc into
+   a tight pocket, because it chips. The magnet is diametric, so its orientation does not matter.
+4. **Push the cap onto the bolt head by hand.** It should need a push and come off with a pull.
+   No adhesive on the bolt, ever: the cap comes off to return the vehicle to stock.
+
+**The bracket has no model** *(as of 2026-11-29)*. What it must do:
+
+- hold the AS5600 breakout with the chip **on the kingpin axis**, within about 0.25 mm;
+- face the magnet across **0.5 to 3 mm**;
+- be fixed to the **chassis**, not to anything that steers;
+- be rigid. A sensor body that can move under vibration produces a slow calibration drift, which
+  is the failure the absolute sensor was chosen to avoid.
+
+**Set the air gap by reading the sensor, not by eye.** With the `as5600_check` bench sketch
+running, adjust the gap until the AGC value sits near mid-scale, which is about 64 on a 3.3 V
+board. Then turn the steering lock to lock and confirm the angle never wraps.
+
+**Record sheet — steering sensor mount** · [how to read the Reference column](index.md#reference-and-yours)
+
+| Item | Reference | Yours |
+|---|---|---|
+| Bolt head across flats, `HEAD_AF` | 13.3 mm *(vehicle #1, an M8 head)* | mm |
+| Washer top to bolt top, `STACK_H` | — *(not measured on #1; the model's 8.0 is a placeholder)* | mm |
+| Magnet diameter × thickness | 4.04 × 1.63 mm *(the kit's magnet, 2026-10-26)* | mm |
+| Air gap at mid-scale AGC | — *(not built on #1)* | mm |
+| AGC reading at that gap | **40 to 90** *(target, 3.3 V supply)* | |
+
+Strain-relieve the cable at the bracket, and route it away from the steering motor's leads
+([03-electrical §3.5.2](03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v)).
 
 ## 2.6 Mount the drive-shaft encoder
 
@@ -443,8 +498,11 @@ shaft was going to be. The buildable form is specified in full at
 2. **Print the fit mule first** (`PART = "gauge"` in `cad/drive_encoder_carrier.scad`), fit it,
    refit the wheel and **turn one revolution**. Nothing may touch. Do not populate a carrier with
    magnets until a mule has passed on that vehicle.
-3. **Fit the carrier**, rotating it one lobe so the three grub screws drop into lobe gaps rather
-   than onto crests, and tighten them in rotation so the ring centres itself.
+3. **Fit the carrier** so the three grub screws seat on **lobe crests**, and tighten them in
+   rotation, a turn each, so the ring centres itself. The hub diameter is measured across crests
+   and the M3 × 8 screw is sized to reach one. A screw that keeps winding in without going tight
+   is heading into a valley: back it out, rotate the ring, and try again. *(Until 2026-11-29 this
+   step said to seat them in the gaps, which the model withdrew.)*
 4. **Bracket the two Hall latches to something that does not turn**, with both sensors in one
    printed part so their **6.80 mm** spacing is fixed by construction rather than by assembly.
 5. **Route the encoder cable away from the motor leads.** Encoder lines next to a PWM'd motor pick
@@ -517,8 +575,8 @@ mechanically, it just needs a secure, ventilated place to sit.
 > plastic edge — which is where plastic is strong** — and only the lifting side reaches a fastener
 > at all. Simpler and stronger at the same time is rare; take it.
 >
-> **Keep the 250 mm base rail.** The rim fixes the anchoring; the rail stops the post foot crushing
-> a local patch of 12 mm plywood, and it is already part of the 900 mm cut.
+> **Keep the base rail.** The rim fixes the anchoring; the rail stops the post foot crushing
+> a local patch of 12 mm plywood. Its length is set in [§2.7.2](#272-the-layout-and-the-cut-plan).
 >
 > **Three rules, from what the bay turned out to contain.** *(D8, D9 and D10, answered 2026-10-19.)*
 >
@@ -584,6 +642,10 @@ PWM harness out of the box students open every week.
 
 **A 700 mm and a 600 mm length of T-slot profile per vehicle. Three cuts, ₩9,100.**
 
+**This table is the cut list.** The figure above and the two fit-check notes below it were drawn
+for earlier plans (one 900 mm length, a 250 mm rail, then a 210 mm rail) and still show those
+numbers. They record how the sizes were reached. Cut to the table.
+
 | Piece | Length | From | Job |
 |---|---:|---|---|
 | **Post** | 500 mm | the 700 | vertical; carries everything |
@@ -604,7 +666,7 @@ PWM harness out of the box students open every week.
 > **±82.5 lands the rail's ends on the same line as the two seat screws**, which is luck rather
 > than design, but take it. **415 mm of the 600 is used; 185 spare.**
 
-That leaves **180 mm spare per vehicle** — 50 off the 700 and 130 off the 600, enough for a second
+That leaves **235 mm spare per vehicle** — 50 off the 700 and 185 off the 600, enough for a second
 stub if a cut goes wrong.
 
 > [!IMPORTANT]

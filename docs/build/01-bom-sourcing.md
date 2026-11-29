@@ -2,8 +2,8 @@
 
 **Goal:** acquire every part before touching the vehicle, at a known cost.
 
-Order the components for Tier 1 and confirm long-lead items (vehicle, LiDAR, gearmotor) are
-in hand. Cross-check quantities and connectors against the bill of materials.
+Order the components for Tier 1 and confirm long-lead items (vehicle, RC set, signal MUX,
+E-stop button) are in hand. Cross-check quantities and connectors against the bill of materials.
 
 - **Prerequisites:** budget decided; Tier 1 vs. Tier 2 timing understood.
 - **Specification:** [design/bom.md](../design/bom.md)
@@ -12,10 +12,11 @@ in hand. Cross-check quantities and connectors against the bill of materials.
 > [!WARNING]
 > **Draft — not yet validated on hardware**
 >
-> This checklist is derived from [bom.md](../design/bom.md). No MRider build has been
-> sourced yet, so vendor availability, current prices, and connector compatibility are
-> **unconfirmed**. Prices in the BOM are estimates as of July 2026 and vary by retailer,
-> coupon, and stock — verify at purchase.
+> This checklist is derived from [bom.md](../design/bom.md). **The parts have been bought**
+> (three vehicles' worth, fall 2026): what was paid, where, and what each box contained is in the
+> [Order Log](../order-log.md), and that is the page to order from. *Until 2026-11-29 this
+> banner said no build had been sourced.* What is still unvalidated is the build itself. The
+> dollar figures below are the pre-purchase estimates of August 2026.
 
 ---
 
@@ -27,11 +28,12 @@ you have not yet bought Tier 2.
 
 | Tier             | What it covers               | When to order |     Line items | With ~10% contingency |
 | ---------------- | ---------------------------- | ------------- | -------------: | --------------------: |
-| **Tier 1** | Vehicle + DBW core + gamepad | Week 1        |           $678 |                 ~$745 |
+| **Tier 1** | Vehicle + DBW core + gamepad | Week 1        |           $658 |                 ~$725 |
 | **Tier 2** | LiDAR, camera, IMU           | By week 10    |           $168 |                 ~$185 |
-| **Both**   |                              |               | **$846** |       **~$930** |
+| **Both**   |                              |               | **$826** |       **~$910** |
 
-This is down from ~$1,570 in the previous revision. The Tier 1 figure was also **corrected on 2026-08-10** — it had been published as $773 while its line items summed to $638, the vehicle price drop never having been re-added. See
+These are the figures [bom.md § Totals](../design/bom.md#totals) has carried since the motor driver
+changed on 2026-09-29; until 2026-11-29 this table still showed $678, $846 and ~$930. This is down from ~$1,570 in the previous revision. The Tier 1 figure was also **corrected on 2026-08-10** — it had been published as $773 while its line items summed to $638, the vehicle price drop never having been re-added. See
 [bom.md § Change record](../design/bom.md#change-record-why-the-total-fell-from-1570-to-1035)
 for where the money went and what was deferred rather than deleted.
 
@@ -73,19 +75,19 @@ at the hardware store the week you need it. **Vendors and prices are in
 
 | Item | BOM # | Why it waits |
 |------|-------|--------------|
-| Steering gearmotor + encoder | 4 | **Sized from a measurement you cannot take yet** — see §1.3 |
+| Spare of the **stock** steering gearmotor | 4 | Bought only if the stock motor fails the Stage 1 duty test — see §1.3 |
 | Absolute steering angle sensor | 5 | Technology depends on measured shaft travel (§1.3) |
-| Steering shaft coupler / adapter | 13 | Depends on the actual column diameter |
+| Steering magnet mount | 13 | A printed cap sized from the kingpin bolt head; nothing to buy |
 
 === "Anytime (Tier 1)"
 
 | Item | BOM # |
 |------|-------|
 | Motor driver (**Cytron MDDS30**) | 3 |
-| Drive encoder + 3.15→5 mm shaft adapter | 6 |
-| Relay MUX hardware (2× DPDT + sockets + flyback diodes + drive transistors) | 7 |
-| E-stop switch (latching mushroom, traction-rated) | 8 |
-| Isolated logic rail (12 V SLA + charger + 2× DC-DC) | 11 |
+| Drive encoder: 2 Hall latches + 18 magnets, on a printed ring | 6 |
+| Relay MUX hardware (4× SPDT automotive relay + sockets + flyback diodes + one logic-level MOSFET) | 7 |
+| E-stop: a contactor in the traction lead, and a latching button that switches coils only | 8 |
+| Isolated logic rail (LiFePO₄ pack + charger + 2× 5 V UBEC) | 11 |
 | Wiring / connectors / fuses | 12 |
 | Mounts / 3D prints | 14 |
 | USB gamepad (Xbox-layout, teleop) | 15 |
@@ -233,12 +235,13 @@ ordering.**
 
 ### Still unsourced
 
-No usable Korean lead found yet for: **#6** drive encoder + 3.15→5 mm shaft adapter, **#7** relay
-MUX hardware (2× DPDT + sockets + flyback diodes + drive transistors), **#12** wiring / connectors /
-fuses, **#14** 3D-print filament and hardware, **#17** USB 1080p camera.
+**Closed.** When this section was written (2026-09-15) it listed #6, #7, #12, #14 and #17 as
+having no Korean lead. All five have since been bought; vendor, listing and price for each are in
+the [Order Log](../order-log.md). *(Corrected 2026-11-29.)*
 
-Most are commodity and will come from DeviceMart, Eleparts or Coupang; they are listed here so the
-gap is visible rather than assumed closed. **#4, #5 and #13 are deliberately absent** — they are the
+What is still not bought, as of 2026-11-29: **#4**, a spare stock steering motor, which is
+contingent on a test; and **#13**, which became a printed part. What is still not made: the
+printed parts under **#6c** and **#14**. #4, #5 and #13 are the
 [measure-first parts](#13-two-parts-you-must-not-order-blind).
 
 <!-- historical: the Sabertooth sourcing pass of 2026-09-15. The board was CANCELLED
@@ -445,7 +448,9 @@ magnet spacing matters more than magnet count.
 
 #### Branch C in detail — and the one measurement that picks the form
 
-Nothing in **#6a–d is ordered yet**, so the form is still open. Take **one look** before buying:
+*(Written before ordering. #6a, #6b and #6d have since been bought for Branch C; see the
+[Order Log](../order-log.md). On a different chassis the question below still decides the form.)*
+Take **one look** before buying:
 
 > **Is the rear axle end reachable on the rotation centreline — outboard of the wheel, or through
 > the hub bore — with somewhere to fix a magnet concentric to it?**
@@ -2288,26 +2293,19 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 Two line items depend on measurements taken on the vehicle you actually bought. Ordering
 them in week 0 is the most common way to waste money on this build.
 
-**Steering gearmotor (#4)** — sized from the *measured* column torque, with a **≥2× margin**
-at rated (not stall) torque. The measurement procedure is
-[dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor):
-vehicle at full load, on the target surface, spring scale on the rim, record peak force `F`
-to turn lock-to-lock while stationary, then `τ_column = F × r`.
+**Steering gearmotor (#4)** — on this chassis **you do not buy one.** The vehicle arrives with a
+steering gearmotor, and MRider reuses it
+([02-mechanical §2.4](02-mechanical.md#24-the-steering-actuator-is-the-one-already-fitted)).
+The line is kept as a **spare of that stock part**, bought only if the motor overheats under a
+sustained position loop at [Stage 1](../design/safety.md#6-bring-up-protocol-staged-wheels-off-first),
+and only after the firmware remedies in
+[dbw.md §2.2.2](../design/dbw.md#222-if-the-duty-test-fails-the-ladder-cheapest-first) have been
+tried.
 
-> [!NOTE]
-> **Fallback if you cannot source a suitable encoder-gearmotor**
->
-> A **12 V automotive wiper motor** is the documented fallback — high stall torque
-> (typically 10–30 N·m), built-in worm gearing. Two consequences you must accept and
-> re-check against [safety.md](../design/safety.md):
->
-> 1. The worm gear is largely **non-back-drivable**, so on power loss the steering
->    **holds** rather than freewheels. This invalidates the freewheel analysis in
->    [safety.md §4](../design/safety.md#4-steering-motor-power-rail-assignment-and-power-loss-behavior-pinned)
->    and must be re-evaluated before the vehicle touches the ground.
-> 2. Wiper motors rarely have a usable shaft encoder, so the absolute column sensor
->    becomes the **sole** angle source. Acceptable — [ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)
->    already makes it authoritative.
+*Until 2026-11-29 this paragraph told you to size a gearmotor from a spring-scale torque
+measurement, with a wiper motor as the fallback. That is the procedure for a chassis with **no**
+steering motor ([dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor)).
+The wiper fallback is [withdrawn](../design/dbw.md#24-wiper-motor-fallback).*
 
 **Absolute steering angle sensor (#5)** — the default is an **AS5600-class magnetic encoder**
 mounted **load-side**: downstream of the steering gearbox, on the kingpin/road-wheel axis or
@@ -2349,8 +2347,8 @@ rather than invisible bias
 > [쿠팡 8459176702](https://www.coupang.com/vp/products/8459176702), four for ₩34,000, 무료배송 —
 > the same commodity board, the difference is margin. **Five rather than three** so one can be
 > benched before any vehicle is built. **On arrival:** caliper the supplied magnet and set
-> `MAG_D`/`MAG_T` in `cad/steering_magnet_cap.scad` (Ø6 × 2.5 are placeholders; these kits ship
-> Ø6 × 3 as often as not), **confirm the poles are on the RIM and not the faces**, and feed
+> `MAG_D`/`MAG_T` in `cad/steering_magnet_cap.scad` (the kit bought here shipped Ø4.04 × 1.63, measured
+> 2026-10-26, and the model now carries that; other kits ship Ø6 × 3), **confirm the poles are on the RIM and not the faces**, and feed
 > `VCC` from **3.3 V** — the AS5600 is a 3.3 V part and the Teensy is not 5 V tolerant.
 
 ## 1.4 Substitution notes
@@ -2358,7 +2356,7 @@ rather than invisible bias
 | Item                   | Safe to substitute? | Constraint                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ---------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vehicle                | Yes, within class   | Must be **12 V, single-seat, dual rear motors, parent-remote class** ([ADR D-R](../design/vehicle.md#adr-d-r-reversal-to-the-12-v-single-seater-2026-08-08) reversed the original 24 V two-seater call), with an accessible steering column. Run the [vehicle.md §3 verification checklist](../design/vehicle.md) on whatever you buy.                                                                                                                                                                                                                                                                                         |
-| Teensy 4.1             | Not recommended     | A Teensy 4.0 fits the peripheral budget, but 4.1 is $8 more for headroom.**Do not drop to an ESG32/AVR-class part** — the 600 MHz Cortex-M7's timing determinism and 4 hardware quadrature decoders are load-bearing ([dbw.md §9](../design/dbw.md#9-teensy-41-firmware-platform-and-version-pinning)).                                                                                                                                                                                                                                                                                                                     |
+| Teensy 4.1             | Not recommended     | A Teensy 4.0 fits the peripheral budget, but 4.1 is $8 more for headroom.**Do not drop to an ESP32/AVR-class part** — the 600 MHz Cortex-M7's timing determinism and 4 hardware quadrature decoders are load-bearing ([dbw.md §9](../design/dbw.md#9-teensy-41-firmware-platform-and-version-pinning)).                                                                                                                                                                                                                                                                                                                     |
 | **Cytron MDDS30**      | Only within class   | **Do not substitute a bare H-bridge.** It is disqualified on inputs before current even matters: a BTS7960 takes PWM + DIR, so it cannot sit downstream of the [servo-pulse RC MUX](../design/dbw.md#112-hardware-rc-signal-mux-the-d3-condition), and it has no signal-loss timeout to back [failsafe rows 6 and 8](../design/safety.md#2-failsafe-matrix). A smaller *Sabertooth* is a defensible saving; a bare bridge is not. Drive-motor stall current is **unmeasured** — [measure it](../design/vehicle.md#31-drive-motor-stall-current-vs-the-drivers-rating-critical) against 32 A/channel and log the result. |
 | Drive encoder          | Yes                 | Any quadrature/Hall encoder.**Record the actual PPR — do not assume 52.** The source project conflicts with itself (52 PPR in `code.ino:27` vs 16 PPR in its own BOM, finding F7). The roll-out calibration in step 6 bypasses PPR anyway.                                                                                                                                                                                                                                                                                                                                                                                |
 | Camera                 | Yes for semester 1  | A $30 rolling-shutter USB camera is fine for SLAM and teleop.**Behavior cloning (phase 2) needs a global shutter** — rolling shutter smears during turns and corrupts steering labels. Budget +$150 then; do not train on rolling-shutter data and attribute the result to the platform.                                                                                                                                                                                                                                                                                                                                    |
@@ -2602,7 +2600,7 @@ you need all of them before step 3:
 there is a single source of truth for what was actually bought.
 
 It carries the per-batch order tables, the measurement fields that gate the three
-measure-first parts (#4 gearmotor, #5 angle sensor, #13 coupler), a substitution log, and the
+measure-first parts (#4 spare steering motor, #5 angle sensor, #13 magnet mount), a substitution log, and the
 final reconciliation. A second copy of the same table here would only drift out of step with
 it.
 
@@ -2618,7 +2616,7 @@ stamped with date and operator per
 - [ ] Budget approved; Tier 2 timing understood (order by week 10)
 - [ ] All week-0 long-lead items received
 - [ ] Vehicle received and its model/serial recorded
-- [ ] Column torque measured, gearmotor ordered against it with ≥2× margin
+- [ ] Stock steering gearmotor confirmed present and working on the parent remote
 - [ ] **Candidate sensor-shaft travel measured; angle-sensor technology confirmed against the ≤ 340° rule**
 - [ ] **Hardware RC signal MUX in hand** — the safety chain cannot be built without it
 - [ ] Paralleled drive-motor stall current checked against the **MDDS30 30 A/channel continuous** rating
