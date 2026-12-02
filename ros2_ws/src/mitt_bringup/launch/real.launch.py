@@ -47,7 +47,7 @@ IT REFUSES TO START RATHER THAN START HALF A VEHICLE
 ----------------------------------------------------
 Before any node runs it checks, and stops with the reason:
 
-  1. `vehicle:=` is 1, 2 or 3, and ROS_DOMAIN_ID in THIS shell is 10 + vehicle.
+  1. `vehicle:=` is 1, 2, 3 or 88, and ROS_DOMAIN_ID in THIS shell is 10 + vehicle.
      Three vehicles share a room. The firmware of vehicle N asks for domain
      10 + N; a laptop in any other domain sees an empty graph and no error,
      and a laptop in a NEIGHBOUR's domain with localhost-only switched off
@@ -101,7 +101,8 @@ from launch_ros.substitutions import FindPackageShare
 # docs/design/software.md 3.4. The firmware and ros2_ws/setup_env.sh use the
 # same rule; check 25 in scripts/check_docs.sh keeps the copies in step.
 DOMAIN_BASE = vehicle_config.DOMAIN_BASE
-VEHICLES = (1, 2, 3)
+# One list, kept in vehicle_config: 1, 2, 3 and 88 (a build outside the course).
+VEHICLES = vehicle_config.VEHICLES
 
 
 def _only_if_it_worked(what, why, then):
@@ -157,7 +158,7 @@ def _bringup(context, *_args, **_kwargs):
     vehicle = arg("vehicle")
     if vehicle not in [str(v) for v in VEHICLES]:
         problems.append(
-            "vehicle:= must be 1, 2 or 3 - the number on the vehicle you are "
+            "vehicle:= must be 1, 2, 3 or 88 - the number on the vehicle you are "
             f"plugged into (got '{vehicle}'). There is no default on purpose.")
     else:
         want = str(DOMAIN_BASE + int(vehicle))
@@ -383,7 +384,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             "vehicle", default_value="",
-            description="REQUIRED. 1, 2 or 3 - the number on the vehicle. "
+            description="REQUIRED. 1, 2, 3 or 88 - the number on the vehicle. "
                         "Selects ROS domain 10 + vehicle."),
         DeclareLaunchArgument(
             "agent", default_value="true",

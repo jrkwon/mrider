@@ -228,6 +228,12 @@ consume them as feedback — same rule as the shared rear encoder (ADR C).
 | Vehicle 1 | **11** | firmware build for vehicle 1 · `MITT_VEHICLE=1 source ros2_ws/setup_env.sh` |
 | Vehicle 2 | **12** | firmware build for vehicle 2 · `MITT_VEHICLE=2 source ros2_ws/setup_env.sh` |
 | Vehicle 3 | **13** | firmware build for vehicle 3 · `MITT_VEHICLE=3 source ros2_ws/setup_env.sh` |
+| Vehicle 88 | **98** | firmware build for vehicle 88 · `MITT_VEHICLE=88 source ros2_ws/setup_env.sh` |
+
+Vehicles 1 to 3 are the course vehicles. **Vehicle 88 is a vehicle built outside the course**
+([Builder's Path](../build/builders-path.md)), added 2026-11-29. It was given a number of its own
+so that vehicle 0 keeps its one meaning, the unmeasured estimates, which both launch files refuse
+on hardware. Domain 98 is inside the range ROS 2 documents as safe on Linux (0 to 101).
 
 **Why a vehicle needs what the twin does not.** Three vehicles are built and driven in one room.
 `ROS_LOCALHOST_ONLY=1` keeps each laptop's traffic on loopback, and while it is set the domain

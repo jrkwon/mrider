@@ -48,6 +48,10 @@ ros2_ws/src/gz_ros2_control/
 /course/scores-*.tsv
 # Instructor's merge, standup and demo records. Grade data as well.
 /course/records-*.md
+# Submitted files (presentation decks, reports). Student work, and too large for git.
+/course/submissions/
+# Form exports (sign-up sheets, peer evaluations): names and student IDs.
+/course/*.csv
 
 # OpenSCAD build output
 *.stl

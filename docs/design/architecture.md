@@ -178,8 +178,11 @@ flowchart LR
 
 ## 5. Power tree and safety/authority chain
 
-Power and authority are one diagram because the **relay MUX and E-stop sit on the traction
-rail**. Full per-rail current analysis, brownout isolation, and FMEA are in
+Power and authority are one diagram because both live in the traction circuit: the **E-stop
+contactor is in the supply**, ahead of both controllers, and the **relay MUX is on the motor side**,
+between the two controllers and the motors. *(Until 2026-11-29 this diagram drew the MUX on the
+supply side, feeding the controllers. [03-electrical §3.1](../build/03-electrical.md#31-the-two-rails)
+explains why that arrangement is wrong: two powered controllers would share the motor leads.)* Full per-rail current analysis, brownout isolation, and FMEA are in
 [`safety.md`](safety.md); this is the block-level view.
 
 ```mermaid
@@ -188,13 +191,13 @@ flowchart TB
     LOGIC["Isolated logic battery<br/>+ DC-DC rails"]
 
     PACK --> ESTOP["E-stop contactor<br/>(cuts TRACTION only)"]
-    ESTOP --> MUX["Relay / contactor MUX<br/>DPDT per motor circuit<br/>default de-energized = STOCK"]
+    ESTOP --> STOCKRX["Stock parent-remote receiver + ESC"]
+    ESTOP --> SABER["Motor driver<br/>M1 steering / M2 throttle"]
 
-    MUX -- "STOCK (default)" --> STOCKRX["Stock parent-remote receiver + ESC"]
-    MUX -- "DBW (energized)" --> SABER["Motor driver<br/>M1 steering / M2 throttle"]
+    STOCKRX -- "STOCK (default)" --> MUX["Relay MUX<br/>two SPDT relays per motor circuit<br/>default de-energized = STOCK"]
+    SABER -- "DBW (energized)" --> MUX
 
-    STOCKRX --> MOTORS["Steering + traction motors"]
-    SABER --> MOTORS
+    MUX --> MOTORS["Steering + traction motors"]
 
     LOGIC --> TEENSY["Teensy 4.1"]
     LOGIC --> RCRX["RC receiver"]
@@ -209,7 +212,7 @@ flowchart TB
 
 **Authority arbitration (safety-critical).** Four layers, three of them independent of Teensy
 firmware — see the [authority table](dbw.md#113-authority-layers). The stock parent-remote
-receiver and the motor driver must never drive the motors simultaneously; the DPDT relay MUX
+receiver and the motor driver must never drive the motors simultaneously; the relay MUX
 selects one source per motor circuit, **de-energized default = STOCK**.
 
 **Why the hardware RC MUX exists.** Under a single controller, one MCU would otherwise hold

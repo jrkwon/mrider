@@ -103,9 +103,11 @@ nav:
       - Bill of Materials: design/bom.md
   - Build Guide:
       - Overview: build/index.md
+      - Builder's Path (start here): build/builders-path.md
       - 1. BOM & Sourcing: build/01-bom-sourcing.md
       - 2. Vehicle Prep & Mechanical: build/02-mechanical.md
       - 3. Electrical & Wiring: build/03-electrical.md
+      - Board Specification: build/boards.md
       - 4. Firmware Bring-up: build/04-firmware.md
       - 5. Software Install: build/05-software.md
       - 6. Bench Test & Calibration: build/06-bench-test.md
