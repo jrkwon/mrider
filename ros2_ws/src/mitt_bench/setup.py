@@ -22,6 +22,8 @@ setup(
     entry_points={
         'console_scripts': [
             'sim_vs_real = mitt_bench.sim_vs_real:main',
+            'make_course = mitt_bench.course:main',
+            'drive_course = mitt_bench.drive_course:main',
         ],
     },
 )

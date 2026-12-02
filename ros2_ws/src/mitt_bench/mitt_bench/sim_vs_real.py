@@ -78,8 +78,11 @@ def _finite(x):
     return x is not None and math.isfinite(x)
 
 
-def _subscribe_truth(topic, name, sink, log):
-    """Append (t, x, y) of Gazebo entity `name` to sink. Returns the gz node, or None."""
+def _subscribe_truth(topic, name, sink, log, with_yaw=False):
+    """Append (t, x, y) - or (t, x, y, yaw) - of Gazebo entity `name` to sink.
+
+    Returns the gz node, or None.
+    """
     try:
         from gz.msgs10.pose_v_pb2 import Pose_V
         from gz.transport13 import Node as GzNode
@@ -91,7 +94,12 @@ def _subscribe_truth(topic, name, sink, log):
         for pose in msg.pose:
             if pose.name == name:
                 t = msg.header.stamp.sec + msg.header.stamp.nsec * 1e-9
-                sink.append((t, pose.position.x, pose.position.y))
+                if with_yaw:
+                    q = pose.orientation
+                    yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+                    sink.append((t, pose.position.x, pose.position.y, yaw))
+                else:
+                    sink.append((t, pose.position.x, pose.position.y))
                 return
 
     node = GzNode()
