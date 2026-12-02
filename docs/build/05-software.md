@@ -138,11 +138,31 @@ udevadm info -a -n /dev/ttyACM0 | grep -E "idVendor|idProduct|serial" | head
 SUBSYSTEM=="tty", ATTRS{idVendor}=="16c0", ATTRS{serial}=="XXXXXXXX", SYMLINK+="mitt_dbw"
 # LiDAR — fill in from udevadm
 SUBSYSTEM=="tty", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="XXXX", SYMLINK+="mitt_lidar"
+# Front camera (32e6:9221 "Web Camera") — index 0 is the capture node; index 1 is metadata only
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="32e6", ATTRS{idProduct}=="9221", ATTR{index}=="0", SYMLINK+="mitt_camera", RUN+="/usr/bin/v4l2-ctl -d $devnode -c exposure_dynamic_framerate=0 -c power_line_frequency=2"
 ```
 
 ```bash
 sudo udevadm control --reload-rules && sudo udevadm trigger
-ls -l /dev/mitt_dbw /dev/mitt_lidar
+ls -l /dev/mitt_dbw /dev/mitt_lidar /dev/mitt_camera
+```
+
+The camera gets a name for the same reason, plus one more: a laptop with a built-in webcam
+already owns `/dev/video0`, so the external camera lands on `/dev/video2` and a launch that
+defaults to `video0` streams the *webcam* without any error. Check yours with
+`udevadm info -q property -n /dev/videoN | grep -E 'ID_VENDOR_ID|ID_MODEL_ID'`.
+
+The `RUN+=` sets two controls that do not survive a replug, and `usb_cam` sets neither:
+
+- **`exposure_dynamic_framerate=0`.** With it on, the camera lengthens exposure indoors by
+  dropping frames: measured **20.0 fps** at 1280×720 MJPG under the lab's fluorescent lights,
+  **29.96 fps** with it off (2026-12-02, `v4l2-ctl --stream-mmap`). The 10 fps it costs is
+  not a ROS problem, and `ros2 topic hz` cannot tell you that.
+- **`power_line_frequency=2` (60 Hz).** Korea's mains; the camera ships set to 50 Hz, which
+  beats against fluorescent lighting as rolling bands.
+
+```bash
+v4l2-ctl -d /dev/mitt_camera -C exposure_dynamic_framerate,power_line_frequency  # expect 0, 2
 ```
 
 > [!CAUTION]

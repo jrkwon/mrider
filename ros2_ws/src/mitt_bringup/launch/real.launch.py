@@ -25,7 +25,8 @@ the whole design (ADR-SW4, docs/design/software.md 7):
     -----------------------------------  -----------------------------------
     xacro sim:=true                      xacro sim:=false
     controller_manager inside Gazebo     ros2_control_node + mitt_hardware
-    ros_gz_bridge  -> /scan              rplidar_ros      -> /scan
+    ros_gz_bridge  -> /scan              rplidar_ros      -> /scan_raw
+                                         scan_range_fix   -> /scan
                    -> /camera/image_raw  usb_cam          -> /camera/image_raw
                    -> /imu/data          the Teensy, through the agent
     twist_mux, both spawners             the same, from the same files
@@ -203,7 +204,7 @@ def _bringup(context, *_args, **_kwargs):
     if on("lidar"):
         devices.append((arg("lidar_port"), "the LiDAR. udev rule: 05-software 5.6"))
     if on("camera"):
-        devices.append((arg("camera_device"), "the camera. `v4l2-ctl --list-devices`"))
+        devices.append((arg("camera_device"), "the camera. udev rule: 05-software 5.6"))
     for dev, hint in devices:
         if not os.path.exists(dev):
             problems.append(f"{dev} does not exist - {hint}")
@@ -293,6 +294,13 @@ def _bringup(context, *_args, **_kwargs):
     # Topic and frame names are the twin's, not the driver's defaults. A bag
     # recorded on the vehicle and one recorded in the twin must be playable
     # into the same stack.
+    #
+    # The driver publishes /scan_raw and scan_range_fix turns it into /scan.
+    # Found 2026-12-02 on an A1M8 with firmware 1.20: the driver's scan-mode
+    # query comes back empty, so it reports range_max = 0.0 (costmaps would
+    # drop every point) and, with angle_compensate on, aborts with
+    # std::bad_array_new_length. Hence angle_compensate off and the relay.
+    # Newer LiDAR firmware is the real fix; see scripts/scan_range_fix.py.
     if on("lidar"):
         actions.append(Node(
             package="rplidar_ros",
@@ -302,8 +310,17 @@ def _bringup(context, *_args, **_kwargs):
                 "serial_port": arg("lidar_port"),
                 "serial_baudrate": 115200,      # RPLIDAR A1M8
                 "frame_id": "laser_link",
-                "angle_compensate": True,
+                "angle_compensate": False,
             }],
+            remappings=[("scan", "/scan_raw")],
+            output="screen",
+        ))
+        actions.append(Node(
+            package="mitt_bringup",
+            executable="scan_range_fix.py",
+            name="scan_range_fix",
+            parameters=[{"range_min": 0.15, "range_max": 12.0}],
+            remappings=[("scan_raw", "/scan_raw"), ("scan", "/scan")],
             output="screen",
         ))
 
@@ -324,15 +341,17 @@ def _bringup(context, *_args, **_kwargs):
         # empty camera_info and says so; that is the honest state.
         if arg("camera_info_url"):
             camera_params["camera_info_url"] = arg("camera_info_url")
+        # A namespace, not remappings. Remapping image_raw moves the raw topic
+        # only: image_transport's plugin topics are derived from the
+        # UNremapped base name, so compressed stayed on /image_raw/compressed
+        # (measured 2026-12-02). Under /camera all of them line up:
+        # /camera/image_raw, /camera/image_raw/compressed, /camera/camera_info.
         actions.append(Node(
             package="usb_cam",
             executable="usb_cam_node_exe",
             name="camera_front",
+            namespace="camera",
             parameters=[camera_params],
-            remappings=[
-                ("image_raw", "/camera/image_raw"),
-                ("camera_info", "/camera/camera_info"),
-            ],
             output="screen",
         ))
 
@@ -394,7 +413,10 @@ def generate_launch_description():
         DeclareLaunchArgument("lidar", default_value="true"),
         DeclareLaunchArgument("lidar_port", default_value="/dev/mitt_lidar"),
         DeclareLaunchArgument("camera", default_value="true"),
-        DeclareLaunchArgument("camera_device", default_value="/dev/video0"),
+        DeclareLaunchArgument(
+            "camera_device", default_value="/dev/mitt_camera",
+            description="udev symlink, 05-software 5.6. Not /dev/video0: on "
+                        "a laptop with a built-in webcam that is the webcam."),
         DeclareLaunchArgument(
             "camera_info_url", default_value="",
             description="file:///abs/path/camera_front.yaml from the "
