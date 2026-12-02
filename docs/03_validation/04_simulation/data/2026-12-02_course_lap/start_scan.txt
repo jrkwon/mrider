@@ -1,0 +1,7 @@
+frame laser_link, 720 beams, range_max 12.0, finite 720
+    +0 deg: 7.763 m
+   +90 deg: 1.264 m
+   -90 deg: 1.256 m
+  +180 deg: 8.244 m
+  min 1.218 m
+ground truth (x, y): [0.0, 0.0]

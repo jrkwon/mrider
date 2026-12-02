@@ -6,6 +6,8 @@ Gazebo 월드, 정답 지도, 주행 가능성 검사가 모두 나온다. 실�
 - 왜 이렇게 만들었는지: [개발 기록](../../01_development/04_simulation/01_course_world_development.md)
 - 확인 방법과 결과: [검증](../../03_validation/04_simulation/02_course_world.md)
 
+![루프 코스와 트윈의 한 바퀴 주행](../../03_validation/04_simulation/images/course_lap.png)
+
 ## 1. 왜 고리 모양인가
 
 - SLAM 수용 기준은 **30 m 이상의 복도 루프를 닫는 것**이다

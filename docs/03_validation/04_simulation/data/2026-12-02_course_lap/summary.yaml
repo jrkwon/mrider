@@ -1,0 +1,26 @@
+date: '2026-12-02T15:25:42'
+commit: cf0c8fe
+course: loop_course.yaml
+vehicle: 2
+planner_radius_m: 2.26
+path_length_m: 36.12
+laps_asked: 1.0
+completed: true
+driven_m: 36.12
+sim_time_s: 72.21
+speed_cmd_m_s: 0.5
+max_cross_track_m: 0.067
+min_wall_gap_m: 0.516
+tightest_pose:
+- 6.077
+- 5.798
+- 2.319
+footprint:
+- - 0.76
+  - 0.28
+- - 0.76
+  - -0.28
+- - -0.23
+  - -0.28
+- - -0.23
+  - 0.28

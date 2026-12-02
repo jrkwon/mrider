@@ -41,16 +41,23 @@ python3 docs/03_validation/04_simulation/images/plot_course_lap.py \
 
 ## 3. 결과 기록
 
-공식 실행은 커밋한 뒤 한다. 커밋 전 예비 실행 값은 [개발 기록](../../01_development/04_simulation/01_course_world_development.md)에 있다.
+- 측정일: 2026-12-02
+- 커밋: `cf0c8fe` (`summary.yaml`의 `commit`, 커밋하지 않은 변경 없음)
+- 데이터: `docs/03_validation/04_simulation/data/2026-12-02_course_lap/`
+  - `summary.yaml`, `trajectory.csv`
+  - 출발점 LiDAR 거리 `start_scan.txt`
 
-- 측정일:
-- 커밋:
-- 데이터: `docs/03_validation/04_simulation/data/<날짜>_course_lap/`
+![루프 코스 한 바퀴](images/course_lap.png)
 
 | 항목 | 결과 | 판정 |
 |---|---|---|
-| 루프 길이 | | |
-| 벽 간격 (계산) | | |
-| 출발점 LiDAR 거리 | | |
-| 한 바퀴 주행 | | |
-| 기능 테스트 | | |
+| 루프 길이 | 36.1 m (모서리 반경 2.26 m) | 통과 (30 m 이상) |
+| 벽 간격 (계산) | 최소 0.55 m, 안쪽 모서리 | 통과 (0.10 m 이상) |
+| 출발점 LiDAR 거리 | 좌 1.264, 우 1.256, 앞 7.763, 뒤 8.244 m. 예상은 1.25 / 1.25 / 약 7.76 / 약 8.24 m | 통과. 차이는 센서 잡음(표준편차 0.01 m) 범위 |
+| 한 바퀴 주행 | 36.12 m 완주, 72.2 s (sim), 최대 경로 이탈 0.067 m, 벽과 최소 간격 0.516 m | 통과 |
+| 기능 테스트 | `mitt_bench` 28개 통과 (코스 10개 포함) | 통과 |
+| 월드·지도 최신 | 테스트 통과 | 통과 |
+
+- 실제 주행의 최소 간격(0.516 m)이 계산값(0.55 m)보다 작은 것은 달린 경로가 계획 경로에서 최대 6.7 cm 벗어나기
+  때문이다. 가장 가까운 곳은 오른쪽 위 모서리의 안쪽 벽이다.
+- 이 결과는 **코스를 돌 수 있는지**만 보여 준다. 차는 Gazebo 정답 위치로 조향했고, SLAM, 위치 추정, Nav2는 쓰지 않았다.
