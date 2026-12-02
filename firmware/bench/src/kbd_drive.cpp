@@ -58,6 +58,7 @@
 //     합니다 (03-electrical 3.5.3의 2단계).
 //   - 한쪽으로 돌리면 카운트가 오르고 반대로 돌리면 내려가야 합니다. 한쪽으로만 오르면 두 래치가
 //     반 극 간격만큼 떨어져 있지 않은 것입니다. 'w'(전진)에서 오르는지가 부호 확인입니다.
+//     반대로 나오면 ENC_REVERSE를 뒤집습니다.
 //   - 36 cnt/rev와 바퀴 반지름 0.0975 m(vehicle3.yaml)는 실측 보정 전 값입니다 (06-bench-test 6.6).
 
 #include <Arduino.h>
@@ -98,6 +99,10 @@ constexpr uint32_t ENC_VIEW_MS = 100;
 constexpr int32_t  COUNTS_PER_REV  = 36;       // 자석 18개 -> 9주기 -> 네 모서리 = 36. 설계값
 constexpr float    WHEEL_RADIUS_M  = 0.0975f;  // vehicle3.yaml, 2026-11-28 측정 (지름 195 mm)
 constexpr uint32_t SPEED_WINDOW_MS = 250;      // 이 간격의 카운트 차이로 속도를 냅니다
+// 전진에서 count가 늘게 하는 방향 설정. 3호차는 그대로 두면 전진에서 줄어서 뒤집었습니다
+// (2026-11-29). 디코더의 REV 비트를 켜는 것이라 count와 속도가 함께 뒤집힙니다.
+// A/B 신호선을 서로 바꿔 꽂으면 방향도 바뀌므로, 그때는 이 값도 다시 확인하세요.
+constexpr bool ENC_REVERSE = true;
 // ENC1 입력 모니터 레지스터(IMR) 비트, i.MX RT1060 RM: 3 = PHA, 2 = PHB (필터 전 원신호)
 constexpr uint16_t IMR_PHA = 1u << 3;
 constexpr uint16_t IMR_PHB = 1u << 2;
@@ -449,6 +454,7 @@ void setup() {
   drive.writeMicroseconds(NEUTRAL_US);
 
   enc.setInitConfig();
+  enc.EncConfig.enableReverseDirection = ENC_REVERSE;
   enc.init();
 
   analogReadResolution(10);
@@ -464,6 +470,7 @@ void loop() {
 
   const bool connected = Serial;
   if (connected && !wasSerial) {  // 모니터를 연 순간에 도움말과 직전 크래시 정보
+    encView = false;              // 예전에 켠 'v'가 남아 상태줄이 숨는 일이 없게
     printHelp();
     if (CrashReport) Serial.print(CrashReport);
   }
