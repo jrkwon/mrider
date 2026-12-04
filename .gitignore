@@ -1,6 +1,10 @@
 # oh-my-claudecode session state
 .omc/
 
+# Claude Code: personal settings and session worktrees, local to one machine
+/.claude/settings.local.json
+/.claude/worktrees/
+
 # OS / editor
 .DS_Store
 Thumbs.db
