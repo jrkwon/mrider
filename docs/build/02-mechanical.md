@@ -296,7 +296,7 @@ Work in this order and bag-and-tag fasteners by panel.
    > motor. Identify a lead by **which socket it leaves**, and confirm it by **which two wires
    > share a contact**. A colour names a strand, not a circuit.
 
-   **The opposite edge is not a tap.** The yellow 7-pin header (`J1`) carries the thin bundle
+   <a id="the-7-pin-header-is-not-a-tap"></a>**The opposite edge is not a tap.** The yellow 7-pin header (`J1`) carries the thin bundle
    that runs forward to the dash and the headlights, and it is **all logic** — `+BAT`,
    `Power output`, `GND`, `Forward`, `Back`, `High/low speed`. **No motor is on it.** It gets
    mistaken for the steering lead because the dash sits on the steering column; it is not one.
