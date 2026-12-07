@@ -120,7 +120,7 @@
   <text x="632" y="160" font-size="11" fill="#166534">i-BUS ──▶ Teensy serial</text>
   <text x="632" y="178" font-size="11" fill="#166534">PWM ×2 ──▶ MUX slave</text>
   <text x="632" y="196" font-size="11" fill="#166534">1 ch ──▶ MUX SEL</text>
-  <text x="632" y="218" font-size="10.5" font-weight="bold" fill="#b91c1c">check i-BUS level before wiring ④</text>
+  <text x="632" y="218" font-size="10.5" font-weight="bold" fill="#b91c1c">i-BUS metered 3.3 V: no divider ④</text>
 
   <path d="M616,172 L580,172" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#ab)"/>
 
@@ -182,7 +182,7 @@
   <text x="44" y="802" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">①</tspan> The Hall latches are <tspan font-weight="bold">open-drain</tspan>. They need <tspan font-weight="bold">3.3 V pull-ups</tspan>, which §3.5 never mentions — without them the quadrature decoder sees nothing.</text>
   <text x="44" y="824" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">②</tspan> §3.5 still lists <tspan font-style="italic">"steering motor encoder A/B → second QDC channel"</tspan>. <tspan font-weight="bold">There is no such encoder</tspan> — the stock gearmotor has none, and dbw §2.1 says so.</text>
   <text x="44" y="846" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">③</tspan> §3.1 says the angle sensor takes <tspan font-style="italic">"3.3 V from the logic rail"</tspan>. <tspan font-weight="bold">The logic rail is 5 V.</tspan> The 3.3 V comes from the Teensy's own pin — and that needs saying, because it also caps the sensor current.</text>
-  <text x="44" y="868" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">④</tspan> <tspan font-weight="bold">The Teensy 4.1 is not 5 V tolerant.</tspan> i-BUS from a 5 V-powered receiver has to be level-checked before it touches a serial pin. One wire, one meter, one minute.</text>
+  <text x="44" y="868" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">④</tspan> <tspan font-weight="bold">The Teensy 4.1 is not 5 V tolerant.</tspan> The FS-iA6B runs on 5 V, but its i-BUS metered 3.3 V at the bench (2026-12), so it goes straight to the serial pin. Any other receiver is metered again first.</text>
   <text x="44" y="890" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#b91c1c">⑤</tspan> §3.4 says <tspan font-style="italic">"two DPDT relays"</tspan>; what was bought is <tspan font-weight="bold">four 5-pin SPDT per vehicle</tspan>. Same function, different count — and the count is what someone wires.</text>
   <text x="44" y="912" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#15803d">⑥ DECIDED</tspan> — the E-stop contactor coil runs off the <tspan font-weight="bold">LOGIC battery</tspan>. On the traction pack it would <tspan font-weight="bold">chatter during a stall brownout</tspan> — sag drops the coil, which cuts traction, which restores the sag. Cost: no logic battery ⇒ the car is dead, not a stock toy.</text>
   <text x="44" y="934" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#15803d">⑦ DECIDED</tspan> — <tspan font-weight="bold">UBEC A carries the Teensy alone; UBEC B carries the receiver and the MUX. The driver powers its own logic from B+.</tspan> Split by authority layer: a UBEC A failure must not take out the override that exists to survive the Teensy.</text>

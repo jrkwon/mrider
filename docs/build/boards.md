@@ -108,8 +108,8 @@ Carries the Teensy and gives every cable a terminal.
 | R4 | Resistor | 10 kΩ | Pull-up, drive encoder B to 3.3 V |
 | C1 | Ceramic capacitor | 1 nF | Drive encoder A to GND |
 | C2 | Ceramic capacitor | 1 nF | Drive encoder B to GND |
-| R5 | Resistor or wire link | *open* | i-BUS series element. See [Open items](#open-items) |
-| R6 | Resistor or not fitted | *open* | i-BUS to GND. See [Open items](#open-items) |
+| R5 | Wire link | — | i-BUS series element. The FS-iA6B's i-BUS metered 3.3 V at the bench (2026-12), so no divider |
+| R6 | Not fitted | — | i-BUS to GND, the lower leg of a divider that a 3.3 V receiver does not need. Keep both footprints: a different receiver is metered again, and one idling at 5 V takes R5/R6 as a divider |
 | J1 `PWR` | 2-pin pluggable terminal, 5.08 mm | | +5 V, GND |
 | J2 `RELAY` | 2-pin pluggable terminal, 5.08 mm | | GATE, SENSE |
 | J3 `STRS` | 2-pin pluggable terminal, 5.08 mm | | SDA, SCL |
@@ -192,7 +192,6 @@ Nothing below is decided. A PCB layout needs an answer to each.
 
 | Item | What is known |
 |---|---|
-| **R5 and R6 values** | They depend on the receiver's i-BUS idle level, which has not been measured. If it idles at 3.3 V, R5 is a wire link and R6 is not fitted. If it idles at 5 V, they form a divider to 3.3 V. Give the PCB both footprints |
 | **Teensy footprint pin order** | The placement generator's pin order was typed from memory and is marked unverified. Take the footprint from PJRC's pinout card, not from this repository |
 | **Undervoltage monitor** | [safety.md](../design/safety.md) requires the Teensy to monitor the logic battery through a divider into an analog pin. It has no pin in the pin table and no place on either board |
 | **Which E-stop branch is sensed** | The divider is fed from the E-stop's second NC block, which feeds the relay coils. The contactor coil is on the first block. An open circuit in the contactor branch alone is not seen by `SENSE` |

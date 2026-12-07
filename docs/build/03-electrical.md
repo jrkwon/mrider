@@ -818,7 +818,7 @@ there and from the board's own manual, not from another board's table.
 | Absolute angle sensor — **AS5600** | Teensy **I²C** (SDA/SCL) | **3.3 V from the Teensy's own pin, not from the logic rail** — the logic rail is 5 V and the AS5600 is a 3.3 V part. Address is fixed at `0x36`, which is fine because the drive side went to Hall latches, leaving one per bus |
 | Drive encoder A/B — **2 × DRV5013 Hall latch** | Teensy **hardware quadrature decoder** pins | Not software interrupts — the Teensy has 4 dedicated QDC channels. **The latches are OPEN-DRAIN: each output needs a pull-up to 3.3 V.** Without them the decoder sees a line that never rises, which looks exactly like a dead sensor |
 | ~~Steering motor encoder A/B~~ | — | **There is none.** The stock steering gearmotor has no shaft encoder ([dbw.md §2.1](../design/dbw.md#21-actuator)), so the auxiliary incremental channel ADR B specifies does not exist on this vehicle and stall detection moves to the absolute sensor |
-| RC receiver **RC serial (i-BUS)** | Teensy hardware serial RX | Layer A override (closed-loop). **The Teensy 4.1 is NOT 5 V tolerant — meter the i-BUS idle level before it touches a serial pin.** The receiver runs on 5 V; if its signal swings to 5 V it needs a divider or a level shifter. One wire, one meter, one minute, and the alternative is a dead pin on a board that is soldered in |
+| RC receiver **RC serial (i-BUS)** | Teensy hardware serial RX | Layer A override (closed-loop). **The Teensy 4.1 is NOT 5 V tolerant.** The receiver runs on 5 V, but the FS-iA6B's i-BUS was metered at the bench (2026-12) and idles at **3.3 V**, so it goes to the serial pin directly: R5 is a wire link, R6 is not fitted ([§3.5.4](#354-transferring-to-perfboard-three-boards-become-one)). **A different receiver is metered again before it touches the pin** — one swinging to 5 V needs a divider or a level shifter, and the alternative is a dead pin on a board that is soldered in |
 | RC receiver **MUX channel** | Hardware RC signal MUX select | Layer B override — see below |
 | RC receiver PWM out ×2 | RC signal MUX **slave** inputs | Emergency path |
 | Signal MUX outputs ×2 | Motor driver **`RC1`** and **`RC2`** | Whichever source the MUX selects. **Signal and ground only — the centre `+5` wire is not connected** ([§3.5.1](#351-hardware-rc-signal-mux-wire-this-it-is-not-optional)) |
@@ -1194,7 +1194,7 @@ assumed pin order printed along both rows; a 3.3 V bus above it fed from one 3V3
 bare-wire stubs soldered to the pads of pins 0, 1, 18 and 19 so each can carry more than one
 connection; two 4.7 k pull-ups up to the upper 3.3 V bus from the I2C stubs; two 1 nF down to GND
 and two 10 k up to the lower 3.3 V bus from the drive stubs, the 10 k on the reverse side because
-each crosses the GND bus; a level-shift position R5 and R6 in the i-BUS line; eight screw terminals
+each crosses the GND bus; a level-shift position R5 and R6 in the i-BUS line (R5 a wire link, R6 not fitted, for the 3.3 V i-BUS); eight screw terminals
 along the top and bottom edges, the two added for the IMU in the bottom corners with dashed wires
 from the right-hand one up to pins 16 and 17; and three servo headers whose middle +5 pad is drawn hollow and
 marked n/c; and panels on the pin order, the build order and why each passive sits where it
@@ -1253,20 +1253,23 @@ does](../images/signal-board-perfboard-layout.svg)
 > driver directly; that is what makes the RC override a hardware path.*
 
 > [!CAUTION]
-> **R5 and R6 are an i-BUS level-shift position, and which one you fit is a measurement**
+> **R5 and R6 are an i-BUS level-shift position, and which one you fit was a measurement**
 >
 > **The i-BUS signal comes from a receiver on 5 V, and the Teensy 4.1 is not 5 V tolerant.**
-> [§3.4](#34-wire-the-e-stop-and-mux-first) already says to meter the idle level before it touches
-> a serial pin — but no figure had anywhere to *put* the answer, so the wire went straight to
-> pin 15.
+> [§3.5](#35-signal-wiring) says to meter the idle level before it touches a serial pin — but no
+> figure had anywhere to *put* the answer, so the wire went straight to pin 15.
+>
+> **Metered at the bench, 2026-12: the FS-iA6B's i-BUS idles at 3.3 V.** So **R5 is a wire link
+> and R6 is not fitted.**
 >
 > | Metered idle | Fit |
 > |---|---|
-> | **3.3 V** | **R5 is a wire link**, R6 omitted |
+> | **3.3 V** — the FS-iA6B | **R5 is a wire link**, R6 omitted |
 > | **5 V** | **R5 / R6 as a divider** to the measured ratio |
 >
-> *Two holes reserved now cost nothing. Finding out after the header is soldered and the wire is
-> on the pin costs a Teensy — ₩74,250, and the board is in the box.*
+> *The 3.3 V result is for this receiver model. A different receiver is metered again before it
+> touches a Teensy pin, which is why the two holes stay reserved: they cost nothing, and finding a
+> 5 V receiver after the wire is on the pin costs a Teensy — ₩74,250, and the board is in the box.*
 
 > [!NOTE]
 > **Three of those connectors are on the board and not on the bench, and that is on purpose**

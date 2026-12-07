@@ -137,8 +137,10 @@ had not caught up. Check 24 in `scripts/check_docs.sh` now compares the two.*
 > time the receiver is plugged in.* **Serial3 (RX = pin 15) is clear of everything in this
 > table; Serial5 is not, because its TX is the E-stop sense pin.**
 >
-> **Confirm at the bench before soldering**, with the i-BUS idle level metered first — the Teensy
-> 4.1 is not 5 V tolerant ([§3.4](03-electrical.md#34-wire-the-e-stop-and-mux-first)).
+> **Confirm at the bench before soldering.** The i-BUS idle level is already metered: the
+> FS-iA6B idles at 3.3 V (bench, 2026-12), so it lands on pin 15 through a wire link. A
+> different receiver is metered again first — the Teensy 4.1 is not 5 V tolerant
+> ([§3.5](03-electrical.md#35-signal-wiring)).
 
 ---
 
