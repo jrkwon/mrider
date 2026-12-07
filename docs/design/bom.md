@@ -69,8 +69,9 @@ Tier 2 has not been bought yet.
 > Buying only the gamepad leaves the vehicle with no firmware-independent override, which
 > is the condition D3 was adopted under. Buy both.
 >
-> **Get an Xbox-layout pad.** `teleop.launch.py` pins deadman = button 4 (LB),
-> turbo = button 5 (RB), throttle = axis 1, steering = axis 3. A different layout is not a
+> **Get an Xbox-layout pad.** `teleop.launch.py` defaults to deadman = button 4 (LB,
+> `enable_button`), turbo = button 5 (RB, `enable_turbo_button`), throttle = axis 1
+> (`axis_linear`), steering = axis 3 (`axis_angular`). A different layout is not a
 > blocker — the numbers are launch arguments — but you will spend an evening with
 > `ros2 topic echo /joy` working out which is which.
 

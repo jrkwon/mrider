@@ -151,7 +151,7 @@ Answer these in your submission, from what you observed — not from guessing:
 
 ## Part 4 — Make it move
 
-You have no gamepad yet, so command the vehicle the way the joystick would — by publishing to the
+You have no gamepad yet, so command the vehicle the way the gamepad (F710) would — by publishing to the
 mux's high-priority input.
 
 **Terminal 3:**

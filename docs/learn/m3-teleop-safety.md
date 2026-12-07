@@ -288,7 +288,8 @@ Then test. The gap between prediction and observation is the actual learning.
 2. **Energize the MUX** to enter DBW. Confirm on telemetry.
 3. **RC steering sweep**, no throttle. Watch `steering_angle` track `steering_setpoint` in
    `DbwStatus`.
-4. **Joystick teleop** through `ros2_control`. Note that it must have a **dead-man gate** and a
+4. **Gamepad (F710) teleop** through `ros2_control` — the USB pad, not the RC transmitter
+   ([the three input devices](../course/weeks/w13.md#the-three-input-devices)). Note that it must have a **dead-man gate** and a
    **software speed cap** — and note *why* the cap exists (the freewheel argument above only
    holds at walking speed).
 

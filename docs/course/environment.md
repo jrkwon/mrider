@@ -26,7 +26,7 @@ step that can genuinely fail — graphics drivers — is also the one you cannot
 | RAM | 8 GB | 16 GB |
 | Free disk | 25 GB | 50 GB |
 | Graphics | A real GPU with working drivers | dedicated NVIDIA/AMD GPU |
-| Gamepad | — | Any XInput controller (Xbox-style). Shared units available in class |
+| Gamepad | — | Logitech F710, slider in **X** mode (Xbox layout). Class units provided |
 
 > [!CAUTION]
 > **Not WSL. Not a virtual machine.**
