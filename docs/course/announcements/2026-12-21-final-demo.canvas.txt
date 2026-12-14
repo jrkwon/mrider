@@ -20,17 +20,19 @@ Class starts at 13:00 (KST) and runs 3 hours.
 - Presentations: Engineering Building II (제2공학관), Room 311
 - Demo: Chung Mong-Koo Future Automotive Research Center (정몽구미래자동차연구센터), 1st-floor lobby
 
-1. Setup, and the checks before any vehicle moves (20 min)
+1. Laptop setup, in Room 311 (20 min)
 2. Presentations, in Room 311: Team 1, then Team 2, then Team 3 (15 min + 5 min of questions each; 60 min)
 3. Break (10 min)
-4. Everyone walks to the lobby. The two buildings are 2-3 minutes apart (2-3 min)
-5. Demos, in the lobby: Team 1 (vehicle 1), then Team 2 (vehicle 2), then Team 3 (vehicle 3) (15 min each; 45 min)
-6. Across the teams: what differed between three builds of one design (30 min)
-7. What goes to main, and close (15 min)
+4. Everyone walks to the lobby. The two buildings are 2-3 minutes apart (3 min)
+5. Vehicle checks, in the lobby: the checks before any vehicle moves, all three vehicles (5 min)
+6. Demos, in the lobby: Team 1 (vehicle 1), then Team 2 (vehicle 2), then Team 3 (vehicle 3) (15 min each; 45 min)
+7. Across the teams: what differed between three builds of one design (25 min)
+8. What goes to main, and close (12 min)
+Total: 180 min
 
 - Team n is the team on vehicle n.
 - The order is fixed. All three teams present first, in Room 311. Then everyone walks to the lobby together, and the three teams demo in the same order. Teams do not choose the order.
-- Your vehicle is charged and checked before the demos begin, not during your demo.
+- Your vehicle is charged before the demos begin and checked in the lobby, in step 5, right before the demos. It is not checked during your demo.
 
 
 2. WHAT YOU ARE GRADED ON
