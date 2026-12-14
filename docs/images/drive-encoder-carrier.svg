@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 760" width="980" height="760" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <title>Carrier and magnet track - drawn from the printed part</title>
-<desc>Left: end view looking along the axle. A one-piece printed ring on the six-lobe hub, carrying eighteen magnets in alternating polarity, with three recessed grub screws 120 degrees apart dropped into lobe gaps. The two Hall latches sit radially outside the track, HALF a magnet pitch apart, so when A is over a magnet B is over the boundary between two - the angles are computed from the CAD model rather than placed by hand. Right: axial section, with each magnet drawn magnetised radially, poles stacked through the ring wall and the outward face alternating north and south as the carrier turns.</desc>
+<desc>Left: end view looking along the axle. A one-piece printed ring on the six-lobe hub, carrying eighteen magnets in alternating polarity, with three recessed grub screws 120 degrees apart dropped into lobe gaps. The two Hall latches sit radially outside the track, HALF a magnet pitch apart, so when A is over a magnet B is over the boundary between two - the angles are computed from the CAD model rather than placed by hand. Right: axial section, with each magnet drawn magnetized radially, poles stacked through the ring wall and the outward face alternating north and south as the carrier turns.</desc>
 <rect x="0.0" y="0.0" width="980.0" height="760.0" rx="0" fill="#ffffff"/>
 <text x="24.0" y="34.0" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="start">Carrier and magnet track — one piece, nothing standing proud</text>
 <text x="24.0" y="56.0" font-size="12" font-weight="normal" fill="#64748b" text-anchor="start">Every dimension here is read from cad/drive_encoder_carrier.scad, the model that was printed and checked.</text>
@@ -100,7 +100,7 @@
 <text x="552.0" y="592.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">The sensors sit radially OUTSIDE the magnets, not beside</text>
 <text x="552.0" y="610.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">them — so the 8 mm holds the track width and the</text>
 <text x="552.0" y="628.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">sensor's thickness side by side, not stacked.</text>
-<text x="552.0" y="664.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">Each magnet is magnetised RADIALLY — its poles stack</text>
+<text x="552.0" y="664.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">Each magnet is magnetized RADIALLY — its poles stack</text>
 <text x="552.0" y="682.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">through the ring wall, they do not run along it. What the</text>
 <text x="552.0" y="700.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">sensor reads is the OUTWARD face, and THAT is what</text>
 <text x="552.0" y="718.0" font-size="12.5" font-weight="normal" fill="#14532d" text-anchor="start">alternates N, S, N, S.</text>

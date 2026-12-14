@@ -29,7 +29,7 @@ that clip walls; too large and you cannot fit through a doorway you physically f
 
 B-MROVER's value is `0.1397` — which is a *simulation* placeholder, not MRider's chassis
 ([software.md §4.3](../design/software.md#43-nav2-configslamnav2_paramsyaml)). MRider is a
-single-seat ride-on about a metre long. Using the inherited value would let the planner drive you into a wall with
+single-seat ride-on about a meter long. Using the inherited value would let the planner drive you into a wall with
 complete confidence.
 
 ### The parameters you must change before the first goal
@@ -42,7 +42,7 @@ complete confidence.
 | `max_vel_y` | 0.0 | 0.0 in the velocity smoother — keep it | Non-holonomic; sideways motion is impossible |
 
 `robot_radius` is likewise replaced: the costmaps take a rectangular **`footprint`**, measured
-from `base_link` at the rear axle, because a metre-long car is not a circle.
+from `base_link` at the rear axle, because a meter-long car is not a circle.
 
 Also required from M5's measurements: `wheelbase`, track, and wheel radius, which set the
 bicycle-steering controller
@@ -117,15 +117,15 @@ undrivable paths are not in its search space.
 >
 > `allow_reversing: true` was **inert** before the planner swap. RPP only reverses where the
 > *path* reverses, and NavFn never produced such a path. Enabling reversing on the controller
-> while keeping a planner that cannot express a reversing manoeuvre changes nothing at all.
+> while keeping a planner that cannot express a reversing maneuver changes nothing at all.
 >
-> This is worth internalising: a parameter that is switched on but has no effect looks exactly
+> This is worth internalizing: a parameter that is switched on but has no effect looks exactly
 > like a parameter that is working.
 
 **Verified.** An 8.98 m traverse succeeded, stopping 0.44 m from the goal. Then the decisive test:
 a goal **2.5 m directly behind** the vehicle — geometrically impossible forward-only at a 1.6 m
 turning radius. The vehicle reversed 2.1 m in a straight line, heading unchanged at ~3°, and
-arrived 0.40 m from the goal. **Before the swap, that manoeuvre had no solution at all.**
+arrived 0.40 m from the goal. **Before the swap, that maneuver had no solution at all.**
 
 ### Reverse is expensive, not free
 
@@ -277,7 +277,7 @@ Overshoot on a car-like vehicle usually is not a gain problem. Work through thes
 - [ ] Why can Nav2's `spin` recovery never work on MRider?
 - [ ] Why were DWB and NavFn rejected on geometry rather than after a trial run?
 - [ ] Why was `allow_reversing: true` inert until the planner was swapped?
-- [ ] `robot_radius` is left at 0.1397 on a metre-long ride-on. Describe the first crash.
+- [ ] `robot_radius` is left at 0.1397 on a meter-long ride-on. Describe the first crash.
 
 ---
 
@@ -286,7 +286,7 @@ Overshoot on a car-like vehicle usually is not a gain problem. Work through thes
 1. **Hook** — a Nav2 tutorial robot spins in place. Ours cannot. Everything follows from that.
 2. **The four pieces** — costmap, global planner, local controller, recoveries
 3. **Inflation and `robot_radius`** — too small vs. too big
-4. **The inherited-placeholder trap** — 0.1397 on a metre-long car
+4. **The inherited-placeholder trap** — 0.1397 on a meter-long car
 5. **Non-holonomic** — move along heading, turn only while moving
 6. **`R_min = wheelbase / tan(22.5°)`** — do the arithmetic on screen
 7. **Three consequences** — infeasible paths, no in-place spin, reversing matters

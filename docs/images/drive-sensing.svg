@@ -117,7 +117,7 @@
 
   <line x1="741" y1="526" x2="741" y2="546" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
   <rect x="576" y="546" width="330" height="28" rx="5" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.6"/>
-  <text x="590" y="565" font-size="11" fill="#7f1d1d">wheel slip and tyre deformation</text>
+  <text x="590" y="565" font-size="11" fill="#7f1d1d">wheel slip and tire deformation</text>
 
   <line x1="741" y1="574" x2="741" y2="594" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
   <rect x="576" y="594" width="330" height="28" rx="5" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.6"/>
@@ -125,7 +125,7 @@
 
   <line x1="741" y1="622" x2="741" y2="642" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
   <rect x="576" y="642" width="330" height="30" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
-  <text x="741" y="662" font-size="11" fill="#334155" text-anchor="middle">actual distance travelled over ground</text>
+  <text x="741" y="662" font-size="11" fill="#334155" text-anchor="middle">actual distance traveled over ground</text>
 
   <rect x="576" y="682" width="330" height="26" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
   <text x="741" y="700" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">⇒ fused with the IMU in the EKF to bound drift</text>

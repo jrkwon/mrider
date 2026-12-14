@@ -360,7 +360,7 @@ freewheel test, and M3 explains why that behavior was chosen.
 >
 > The MDDS30's logic runs from the motor supply, so restoring power **boots the driver**, and
 > it takes the pulse present at that moment as *stop*. If the loop is still pushing against an
-> error, that pulse is off-centre and every later command carries the offset. Stop the
+> error, that pulse is off-center and every later command carries the offset. Stop the
 > publisher (or reset the Teensy) so the output is neutral, then switch the supply back on.
 
 ### Expected output

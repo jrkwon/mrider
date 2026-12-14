@@ -100,7 +100,7 @@
   <rect x="371" y="534" width="35" height="24" rx="2" fill="#1d4ed8"/>
   <text x="353" y="551" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">N</text>
   <text x="389" y="551" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
-  <text x="326" y="540" font-size="10.5" fill="#334155" text-anchor="end">diametrically magnetised</text>
+  <text x="326" y="540" font-size="10.5" fill="#334155" text-anchor="end">diametrically magnetized</text>
   <text x="326" y="553" font-size="10.5" fill="#334155" text-anchor="end">magnet, bonded</text>
   <text x="326" y="566" font-size="10.5" fill="#334155" text-anchor="end">concentric to the shaft</text>
 

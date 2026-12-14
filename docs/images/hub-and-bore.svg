@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 812" width="980" height="812" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <title>Hub and bore - which diameter is which</title>
-<desc>Three panels. Left: the hub, the lobed rotating boss on the vehicle, an outside diameter measured across two opposite crests. Right: the bore, the hole through the printed carrier, and the carrier’s own larger outside diameter which carries the magnets. Bottom: the two together, the deliberate clearance between them, and the arithmetic showing a grub screw clears the worst-case gap by five hundredths of a millimetre - not by the wide margin an earlier version of this figure claimed.</desc>
+<desc>Three panels. Left: the hub, the lobed rotating boss on the vehicle, an outside diameter measured across two opposite crests. Right: the bore, the hole through the printed carrier, and the carrier’s own larger outside diameter which carries the magnets. Bottom: the two together, the deliberate clearance between them, and the arithmetic showing a grub screw clears the worst-case gap by five hundredths of a millimeter - not by the wide margin an earlier version of this figure claimed.</desc>
 <rect width="980" height="812" fill="#ffffff"/>
 <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Hub and bore — one is on the vehicle, the other is a hole in the print</text>
 <text x="24" y="58" font-size="12" fill="#64748b">Both are diameters near 63 mm, which is why they keep getting swapped. Neither is a fit.</text>
@@ -40,7 +40,7 @@
 <text x="430" y="650.0" font-size="10.5" fill="#b45309">SET_SCREW_L − SPAN_MAX 7.95</text>
 <text x="912" y="650.0" font-size="11.5" font-weight="bold" fill="#7f1d1d" text-anchor="end">0.05 mm  (1.05×)</text>
 <text x="44.0" y="714.0" font-size="12.5" font-weight="bold" fill="#0f172a">Three ways this has already gone wrong</text>
-<text x="44.0" y="734.0" font-size="11" fill="#7f1d1d"><tspan font-weight="bold">• The fixed grey collar around the hub is not the hub.</tspan> It does not rotate — that one takes the sensor bracket.</text>
+<text x="44.0" y="734.0" font-size="11" fill="#7f1d1d"><tspan font-weight="bold">• The fixed gray collar around the hub is not the hub.</tspan> It does not rotate — that one takes the sensor bracket.</text>
 <text x="44.0" y="754.0" font-size="11" fill="#7f1d1d"><tspan font-weight="bold">• Root Ø is not crest Ø.</tspan> The bore has to clear the CRESTS, which is the larger of the two.</text>
 <text x="44.0" y="774.0" font-size="11" fill="#7f1d1d"><tspan font-weight="bold">• A wrap measures π(D + its own thickness).</tspan> A 2 mm wire read 205 mm, put the hub 2.3 mm high, and a ring was printed 4 mm oversize.</text>
 </svg>

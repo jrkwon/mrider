@@ -172,7 +172,7 @@ flowchart LR
   `timestamp, throttle, steer, steer_angle`); MRider extends it with mode and faults.
 - The B-MROVER `WHEEL_DISTANCE` → `/rover` path (`mavlink_bridge.py:231-260`) is **not**
   reused; note in particular its runtime min/max auto-ranging (`:47-50`, `:243-250`), which
-  rescales past values and makes boot centre arbitrary (F4).
+  rescales past values and makes boot center arbitrary (F4).
 
 ---
 
@@ -221,7 +221,7 @@ The MUX moves override out of firmware and into wiring, which is a *stronger* gu
 the software override the superseded PX4 design relied on. The trade: through the MUX,
 override commands raw **effort**, open-loop, rather than an angle. That is acceptable for an
 emergency mode — and it is what B-MROVER does in *normal* operation (F2) — but it is a
-behavioral change to be re-analysed, not assumed.
+behavioral change to be re-analyzed, not assumed.
 
 **E-stop semantics.** The E-stop cuts **traction power only**, and works with the laptop
 powered off and the Teensy hung. The steering column is non-self-centering, so which rail the
@@ -232,6 +232,8 @@ steering motor sits on determines freewheel-vs-hold on power loss — specified 
 logic rail** with its own battery and DC-DC conversion, from day one rather than as a
 retrofit — motor transients must not reset the controller that holds the safety supervisor.
 This replaces the Pixhawk power module's role in the superseded design.
+
+**Charging.** The diagram shows supply, not charging. The traction pack is charged **in place**, through the vehicle's external charge port, with the stock charger and the vehicle safed. Every MRider traction load connects downstream of the E-stop contactor, at the barrier block, and **never by a splice onto the pack's leads**, so the pack stays chargeable without opening the bay ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)). The logic pack is charged with its own charger ([BOM #11](bom.md)).
 
 ---
 

@@ -50,7 +50,7 @@ the motor disconnected until the software is trustworthy.
 > PJRC's wording is that cutting "will isolate the USB power from the rest of the circuit board", so
 > a Teensy on a bench with nothing but a laptop cable is **dead, not broken**. On this project the
 > logic rail has to be up before the board does anything, including being programmed. **Label each
-> board** once cut, because an unlabelled cut Teensy that does not enumerate looks exactly like a
+> board** once cut, because an unlabeled cut Teensy that does not enumerate looks exactly like a
 > failed one, and there are thirteen students and no spare.
 >
 > **It is reversible** — PJRC: "the pads can be soldered together" — so a board that ends up on a
@@ -204,23 +204,23 @@ Wire only: absolute angle sensor (I²C), drive encoder, **E-stop sense**, USB to
 > `ESTOP` and `E-stop released + RC arm` as the only way **out**. Both need this input; it was
 > specified in the state machine and missing from the harness until 2026-10-28.
 >
-> **Read it as a plain digital input — high means the authority chain is energised.** Wiring and the
+> **Read it as a plain digital input — high means the authority chain is energized.** Wiring and the
 > divider are in [§3.5](03-electrical.md#351-hardware-rc-signal-mux-wire-this-it-is-not-optional).
 >
-> **Four behaviours, and the second is the one that matters:**
+> **Four behaviors, and the second is the one that matters:**
 >
 > 1. **Low → enter `ESTOP`.** *Level, not edge: the rules below apply whenever the line is low,
 >    including when `ESTOP` was already entered for some other reason.*
 > 2. **Low → stop running the position loop and emit exactly 1.5 ms on both lines.** *Corrected
->    2026-11-10. This used to say "centre steering" and "freeze the integrator", which leaves the
+>    2026-11-10. This used to say "center steering" and "freeze the integrator", which leaves the
 >    proportional term alive:* the motor is unpowered, the wheels stay where they were, and the
 >    loop goes on emitting `Kp · error` for as long as the button is down. **Releasing the button
 >    powers the driver up, and with `SW6 = 0` the driver takes the pulse it sees at that moment as
 >    "stop"** ([§3.5](03-electrical.md#35-signal-wiring)). Press the E-stop mid-turn and every
 >    command afterwards is offset by that turn — or the driver refuses to start, error LED two
->    blinks. The manual describes both; which one a given off-centre pulse produces has not been
->    observed on this board as of 2026-11-10, and neither is acceptable. *"Centre steering" on entry to `ESTOP` is right for every other cause, where the
->    motor still has power. Here there is nothing to centre with.*
+>    blinks. The manual describes both; which one a given off-center pulse produces has not been
+>    observed on this board as of 2026-11-10, and neither is acceptable. *"Center steering" on entry to `ESTOP` is right for every other cause, where the
+>    motor still has power. Here there is nothing to center with.*
 > 3. **High again → keep emitting 1.5 ms for a hold-off, and zero the loop state before it runs
 >    again.** The driver needs time to boot and calibrate. **Start at 1 s and shorten it only
 >    against a measurement** — the manual gives no boot time, and this repository has not timed
@@ -230,7 +230,7 @@ Wire only: absolute angle sensor (I²C), drive encoder, **E-stop sense**, USB to
 >    drive again?" is policy, and policy is firmware.**
 >
 > **Publish it in `/mitt/dbw/status`.** Thirteen students debugging three vehicles will otherwise
-> spend twenty minutes on what a flag answers in five seconds — and a behaviour-cloning dataset
+> spend twenty minutes on what a flag answers in five seconds — and a behavior-cloning dataset
 > captured through an E-stop event is garbage that nothing else marks.
 >
 > **It is never the thing that stops the vehicle.** The NC contacts and the coils do that, with the
@@ -261,7 +261,7 @@ reading does not shift.
 
 **Set the ROS domain in the firmware, per vehicle.** Vehicle *N* uses domain **10 + *N*** — 11, 12
 or 13 ([software.md §3.4](../design/software.md#34-ros-domain-one-per-vehicle)). A micro-ROS
-client names its own domain when it initialises (`rcl_init_options_set_domain_id`); the agent's
+client names its own domain when it initializes (`rcl_init_options_set_domain_id`); the agent's
 shell does not set it. Make the vehicle number a build flag, so the three boards differ in one
 PlatformIO environment line and nothing else:
 

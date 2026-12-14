@@ -139,7 +139,7 @@ ros2 service call /governor/enable std_srvs/srv/SetBool '{data: false}'
 Answer in your submission:
 
 1. What is the difference between a **parameter** and a **service** here? Both change the node's
-   behaviour at runtime — why would you choose one over the other?
+   behavior at runtime — why would you choose one over the other?
 2. You just built something that can disable a safety limit over the network, with no
    authentication. Name two reasons this pattern is unacceptable as a real safety mechanism on a
    vehicle.

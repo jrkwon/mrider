@@ -118,7 +118,7 @@ not a quote.
 | # | Item | Where | Price | Status |
 |---|------|-------|------:|--------|
 | 1 | Vehicle | [Coupang](https://www.coupang.com/vp/products/9597329401?itemId=28670205397&vendorItemId=95592760206) | ₩229,000 | recorded earlier |
-| 3 | ~~**Sabertooth 2x32**~~ | [Coupang](https://www.coupang.com/vp/products/8926855294?itemId=26092961552&vendorItemId=93333777957) | ~~**₩215,300**~~ | **CANCELLED.** A **Cytron MDDS30** was bought instead on 2026-09-29 at ₩143,440 — [order log #3](../order-log.md#L3), [dbw.md §4.1](../design/dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29) |
+| 3 | ~~**Sabertooth 2x32**~~ | [Coupang](https://www.coupang.com/vp/products/8926855294?itemId=26092961552&vendorItemId=93333777957) | ~~**₩215,300**~~ | **CANCELED.** A **Cytron MDDS30** was bought instead on 2026-09-29 at ₩143,440 — [order log #3](../order-log.md#L3), [dbw.md §4.1](../design/dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29) |
 | 3 | ↳ alternative | [one-stop.co.kr](https://one-stop.co.kr/goods/view?no=11156) | ₩250,000 VAT incl. | verified — ships soon |
 | 3 | ↳ alternative | [Dimension Engineering](https://www.dimensionengineering.com/products/sabertooth2x32) | $124.99 ≈ ₩185,000 landed | verified — ~2 weeks, USPS |
 | 9 | Pololu RC servo MUX #2806 | [DeviceMart 1179242](https://www.devicemart.co.kr/goods/view?no=1179242) | **₩31,680** VAT incl. | verified — ships ~1 week |
@@ -154,7 +154,7 @@ treat these as *this week's* answer and re-check before paying.
 
 | # | Item | Where | Price | Note |
 |---|------|-------|------:|------|
-| **14** | PETG 1 kg × 2 | [올리민 PETG 1.75 mm 1KG](https://www.coupang.com/vp/products/9533639155) | ₩11,900 ea | 무료배송, 62 reviews. **Any colour** — the only colour the project mandates is the yellow below |
+| **14** | PETG 1 kg × 2 | [올리민 PETG 1.75 mm 1KG](https://www.coupang.com/vp/products/9533639155) | ₩11,900 ea | 무료배송, 62 reviews. **Any color** — the only color the project mandates is the yellow below |
 | 14 | *(cheap black)* | [3D고속출력 PETG 1 kg 블랙](https://www.coupang.com/vp/products/9692144600) | ₩10,760 | 무료배송, only 4 reviews |
 | 14 | *(safe black)* | [CaiLab PETG 1.75 mm 1 kg](https://www.coupang.com/vp/products/9320420246) | ₩15,700 | 201 reviews |
 | **14** | **PETG 1 kg, YELLOW** | [Lay1 PETG 1.75 mm 1kg 옐로우](https://www.coupang.com/vp/products/9577432592) | ₩13,900 | **Required, not a preference** — ISO 13850 puts the red actuator on a yellow background, and [§#8](#7-8-11-12-14-what-to-actually-buy) prints that plate rather than buying it. 올리민's yellow is ₩11,900 but 품절임박 |
@@ -244,7 +244,7 @@ contingent on a test; and **#13**, which became a printed part. What is still no
 printed parts under **#6c** and **#14**. #4, #5 and #13 are the
 [measure-first parts](#13-two-parts-you-must-not-order-blind).
 
-<!-- historical: the Sabertooth sourcing pass of 2026-09-15. The board was CANCELLED
+<!-- historical: the Sabertooth sourcing pass of 2026-09-15. The board was CANCELED
      on 2026-09-29 and a Cytron MDDS30 bought instead - see dbw.md 4.1. These blocks
      are kept because the reasoning is the reusable part: a listing title is not an
      order, and the duty-threshold and lead-time arithmetic apply to whatever is
@@ -253,7 +253,7 @@ printed parts under **#6c** and **#14**. #4, #5 and #13 are the
 > **The one-stop.co.kr listing: the title is stale, the product is a 2x32**
 >
 > [one-stop.co.kr #11156](https://one-stop.co.kr/goods/view?no=11156) is titled **"DRI0004
-> Sabertooth Dual 25A"**, which reads like a mislabelled 2x25. It is not. The page body is
+> Sabertooth Dual 25A"**, which reads like a mislabeled 2x25. It is not. The page body is
 > unambiguous:
 >
 > - every datasheet link points at **`Sabertooth2x32.pdf`**, `Sabertooth2x32.doc`, and
@@ -272,7 +272,7 @@ printed parts under **#6c** and **#14**. #4, #5 and #13 are the
 
 <!-- /historical -->
 
-<!-- historical: the Sabertooth sourcing pass of 2026-09-15. The board was CANCELLED
+<!-- historical: the Sabertooth sourcing pass of 2026-09-15. The board was CANCELED
      on 2026-09-29 and a Cytron MDDS30 bought instead - see dbw.md 4.1. These blocks
      are kept because the reasoning is the reusable part: a listing title is not an
      order, and the duty-threshold and lead-time arithmetic apply to whatever is
@@ -452,7 +452,7 @@ magnet spacing matters more than magnet count.
 [Order Log](../order-log.md). On a different chassis the question below still decides the form.)*
 Take **one look** before buying:
 
-> **Is the rear axle end reachable on the rotation centreline — outboard of the wheel, or through
+> **Is the rear axle end reachable on the rotation centerline — outboard of the wheel, or through
 > the hub bore — with somewhere to fix a magnet concentric to it?**
 
 That single answer picks between two builds that differ enormously in how much has to go right.
@@ -479,8 +479,8 @@ the question becomes which sensing technology reads a surface.
 
 | | |
 |---|---|
-| Where it sits | Inside the wheel arch, 8 mm from a tyre, under a vehicle students drive on a floor |
-| What kills it | Dust, water, tyre rubber, gearbox grease — **contamination sits directly in the signal path**, and a disc that is merely dirty reads as a dirty signal rather than as a fault |
+| Where it sits | Inside the wheel arch, 8 mm from a tire, under a vehicle students drive on a floor |
+| What kills it | Dust, water, tire rubber, gearbox grease — **contamination sits directly in the signal path**, and a disc that is merely dirty reads as a dirty signal rather than as a fault |
 | Slot type | Needs a disc through a fork. A fork straddling Ø81 inside a 6 mm slot is not a part anyone is going to print |
 | Reflective type | Needs a printed or stuck black/white pattern to survive the same environment at 1–2 mm |
 | What is actually sold | **Single channel** — see the warning at the end of this section. No direction |
@@ -533,7 +533,7 @@ way round. That is handled below rather than wished away.
 |---|---|---|
 | **A3144 / OH3144 / AH3144** | Unipolar **switch**. The default hit for "홀센서" in Korea | **No** |
 | **US5881** | Unipolar **switch** — and it is stocked domestically | **No.** One digit from US1881 |
-| **49E / SS49E** | **Linear** analogue output, not digital at all | **No** |
+| **49E / SS49E** | **Linear** analog output, not digital at all | **No** |
 | "Omnipolar" / 옴니폴라 | Switch on either pole, release in between | **No** |
 | **US1881** | Bipolar **latch**, TO-92, 3.5–24 V, open-collector | Yes |
 | **DRV5013**`xx`**LPGM** | Bipolar **latch**, TO-92, 2.5–38 V, open-drain | **Yes — buy this** |
@@ -541,7 +541,7 @@ way round. That is handled below rather than wished away.
 > [!IMPORTANT]
 > **Buy DRV5013 in the TO-92 (`LPG`) package**
 >
-> TI's `DRV5013` is a chopper-stabilised digital bipolar latch. It beats the US1881 on the two
+> TI's `DRV5013` is a chopper-stabilized digital bipolar latch. It beats the US1881 on the two
 > things that matter here:
 >
 > - **2.5 V minimum supply**, so it runs **directly from the 3.3 V logic rail** — the US1881 needs
@@ -560,7 +560,7 @@ way round. That is handled below rather than wished away.
 > and costs noise immunity next to a PWM'd motor. `FA/FD` (±1.3 mT) and `AD/ND` (±2.7 mT) are for
 > weak fields; this is not one.
 >
-![Mounting the two Hall latches: the TO-92 package with its three leads named and the flat face identified as the sensing face; both sensors printed into one bracket at 6.80 mm centres with their flat faces toward the magnets and the same way round; a radial section showing the sensor standing 1 to 3 mm off the magnet track with nothing touching; and the wiring — supply and ground shared, two open-drain outputs each pulled up to 3.3 V, four conductors to the Teensy](../images/hall-sensor-mounting.svg)
+![Mounting the two Hall latches: the TO-92 package with its three leads named and the flat face identified as the sensing face; both sensors printed into one bracket at 6.80 mm centers with their flat faces toward the magnets and the same way round; a radial section showing the sensor standing 1 to 3 mm off the magnet track with nothing touching; and the wiring — supply and ground shared, two open-drain outputs each pulled up to 3.3 V, four conductors to the Teensy](../images/hall-sensor-mounting.svg)
 
 **Yes, wires solder to the three legs**, and two of the three are shared between the pair, so the
 cable carries **four conductors: 3.3 V, GND, OUT A, OUT B.** The outputs are open-drain and each
@@ -583,9 +583,9 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 > | Terms | **반품 불가.** Buy **twenty**: six fitted, fourteen spare. The extra ten cost ₩7,800 and the part is soldered by thirteen students onto a package where reversed `VCC`/`GND` destroys it — spares turn a wiring mistake into a lost part rather than a lost week |
 >
 > **In hand 2026-10-17 — twenty pieces, five days door to door, ₩19,860 all in.** The route is
-> proven: a 디바이스마트 catalogue item sourced on the DigiKey channel cost **ex-VAT × 1.1 plus
+> proven: a 디바이스마트 catalog item sourced on the DigiKey channel cost **ex-VAT × 1.1 plus
 > ordinary domestic carriage and nothing else** — no 해외구매 수수료. That now holds for every
-> overseas line on this build, not just this one. **Keep the parts in their labelled bag:** TI
+> overseas line on this build, not just this one. **Keep the parts in their labeled bag:** TI
 > marks a TO-92 body with an abbreviated code rather than the full part number, so loose parts
 > are unidentifiable and `BC` (±12 mT) and `AG` (±6 mT) look identical.
 >
@@ -593,7 +593,7 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 > 디바이스마트's 마그네틱스위치 category with **품절 and 해외구매 both excluded**, searched for `latch`,
 > returns **0 results**. Plenty of A3144-class *switches* are stocked here; latches are not.
 >
-> **Two traps found the hard way.** The obvious catalogue page for this part —
+> **Two traps found the hard way.** The obvious catalog page for this part —
 > [13173897](https://www.devicemart.co.kr/goods/view?no=13173897), `DRV5013BCQLPGQ1` — shows 995 in
 > stock and four tiers of bulk pricing and is **판매중지**; the buy button is dead and nothing above
 > it says so. And the Element14 row in the realtime search looks cheapest at ₩970, but **Element14
@@ -602,13 +602,13 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 >
 > **Answered at the till, 2026-10-12: there is no 해외구매 수수료 on this route.** Twenty came to
 > **₩17,160 incl. VAT plus ₩2,700 of ordinary carriage — ₩19,860**, against Element14's ₩29,700 for
-> ten. A 디바이스마트 catalogue item sourced through DigiKey costs **ex-VAT × 1.1 and domestic postage,
+> ten. A 디바이스마트 catalog item sourced through DigiKey costs **ex-VAT × 1.1 and domestic postage,
 > nothing else**, and that is worth carrying forward: **Element14's ₩20,000 is specific to Element14**,
 > not a property of buying from abroad, and the next overseas line should not be priced as if it were.
 >
 > **The route deliberately not taken:** `US1881` from AliExpress, about ₩3,000 for ten with no fee —
 > a tenth of the price. It costs **2–4 weeks**, it needs a 5 V feed rather than the 3.3 V rail, and
-> Hall sensors are a category where relabelled parts are common, so a "latch" that turns out to be a
+> Hall sensors are a category where relabeled parts are common, so a "latch" that turns out to be a
 > switch would be found only by testing. Against ₩378,534 of headroom, ₩20,000-odd buys three weeks
 > of schedule and a part whose provenance is not in question.
 >
@@ -616,7 +616,7 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 > point. **US1881 (TO-92, marked `U18` / `OH188`)** stays the fallback if lead time bites, at the
 > cost of the 5 V feed.
 
-##### C-abs — AS5600 on the axle centreline *(withdrawn — see the figure)*
+##### C-abs — AS5600 on the axle centerline *(withdrawn — see the figure)*
 
 > [!CAUTION]
 > **Proposed 2026-10-02 and withdrawn the same day. Recorded rather than deleted.**
@@ -624,7 +624,7 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 > Asked where the sensor would actually bolt, the answer turned out not to exist. The motor side is
 > a 2 mm shaft carrying a pinion into a sealed gearbox — **the reason branches A and B failed**. The
 > wheel side ends at the **outer face of the wheel**, where a bracket must arch around the outside
-> of a turning wheel: long, flexible, and the most exposed part of the vehicle to kerbs.
+> of a turning wheel: long, flexible, and the most exposed part of the vehicle to curbs.
 >
 > The attraction was real — one magnet and one chip instead of a ring, two sensors, a phase offset
 > and an alternating-polarity assembly, reusing the part #5 already brings. It fails on geometry,
@@ -633,8 +633,8 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 
 | | |
 |---|---|
-| Parts | **AS5600 breakout** + **diametrically-magnetised magnet**, typically Ø6 × 2.5 mm |
-| Mount | Magnet bonded to the axle end, **concentric within ~0.25 mm**. Sensor on a bracket, 0.5–3 mm air gap, die centred on the magnet |
+| Parts | **AS5600 breakout** + **diametrically-magnetized magnet**, typically Ø6 × 2.5 mm |
+| Mount | Magnet bonded to the axle end, **concentric within ~0.25 mm**. Sensor on a bracket, 0.5–3 mm air gap, die centered on the magnet |
 | Output | **12-bit absolute within a turn** — 0.088°, far finer than any magnet ring |
 | Direction | **Inherent.** Angle rises or falls; there is nothing to phase |
 
@@ -659,7 +659,7 @@ This is the plan already in the BOM, made specific. Three choices decide whether
 
 **The hub measures 63.0 mm across opposite lobe crests (2026-10-08), and that settles the build.**
 
-![Hub and bore defined: left, the six-lobe rotating boss on the vehicle, whose Ø62.82 is measured across two opposite lobe crests and is not the smaller root diameter; middle, the printed carrier, whose Ø63.9 bore faces the hub while its Ø77.9 outside diameter is the magnet track; bottom, the two assembled with the deliberate 0.60 mm per-side clearance drawn magnified, and the three mistakes already made — taking the fixed grey collar for the hub, taking root Ø for crest Ø, and wrapping with something whose own thickness was never subtracted](../images/hub-and-bore.svg)
+![Hub and bore defined: left, the six-lobe rotating boss on the vehicle, whose Ø62.82 is measured across two opposite lobe crests and is not the smaller root diameter; middle, the printed carrier, whose Ø63.9 bore faces the hub while its Ø77.9 outside diameter is the magnet track; bottom, the two assembled with the deliberate 0.60 mm per-side clearance drawn magnified, and the three mistakes already made — taking the fixed gray collar for the hub, taking root Ø for crest Ø, and wrapping with something whose own thickness was never subtracted](../images/hub-and-bore.svg)
 
 **Two diameters near 63 mm, and they are not the same thing.** The **hub** is on the vehicle, it
 rotates, and you *measure* it — across two opposite lobe crests, which works because six is an even
@@ -672,11 +672,11 @@ count. The **bore** is the hole in the printed carrier, and you *print* it. The 
 > [!IMPORTANT]
 > **Magnet spec, fixed independently of everything still open**
 >
-> **18 × Ø5 × 2 mm, axially magnetised, neodymium N35 or better, NiCuNi.** 54 for three vehicles.
+> **18 × Ø5 × 2 mm, axially magnetized, neodymium N35 or better, NiCuNi.** 54 for three vehicles.
 >
 > It is worth saying why this could be ordered while the mount was still unsettled. **The count
 > survives any carrier diameter** — at Ø70 the pitch is still 12.2 mm against the 7 mm the magnets
-> need, and 18 divides by 2, 3, 6 and 9, so "half a pitch from its neighbours" holds for any
+> need, and 18 divides by 2, 3, 6 and 9, so "half a pitch from its neighbors" holds for any
 > plausible screw count. **The size survives any air gap** the mount could plausibly force: a Ø5 × 2
 > N35 disc puts 232 mT on axis at 1 mm and still **28 mT at 5 mm**, against a ±12 mT threshold.
 >
@@ -689,9 +689,9 @@ count. The **bore** is the hole in the printed carrier, and you *print* it. The 
 > cannot sit in. Against a ₩12,000 line and ₩398,424 of headroom, that risk is cheaper to carry
 > than the lead time.
 >
-> **AXIAL magnetisation is the specification that matters.** The flat faces must be the poles, so
+> **AXIAL magnetization is the specification that matters.** The flat faces must be the poles, so
 > that a disc lying in a radial pocket throws its field outward at the sensor. A **diametrically**
-> magnetised disc of the same dimensions is useless here and is sold alongside it. `D5x2T` discs are
+> magnetized disc of the same dimensions is useless here and is sold alongside it. `D5x2T` discs are
 > axial by default, but confirm it on the listing.
 >
 > **Buy well over 54.** Neodymium is brittle and these snap together hard enough to chip; a magnet
@@ -716,12 +716,12 @@ with surface-mount parts, and 15.8 mm/count clears the **≤ 2 % over 20 m** gat
 order of magnitude — resolution was never the constraint here.
 
 **Sixteen is not on that list, and the reason is the screws.** The three grub screws that hold the
-ring have to sit **exactly half a pitch** from their neighbouring magnets, which means the magnet
+ring have to sit **exactly half a pitch** from their neighboring magnets, which means the magnet
 count must divide by the screw count. 16 ÷ 3 does not, 18 ÷ 3 does. The file `assert`s it.
 
 **Three things decide whether this is reliable rather than merely specified:**
 
-**1 — A multipole ring was the plan and does not survive the diameter.** A single ring magnetised
+**1 — A multipole ring was the plan and does not survive the diameter.** A single ring magnetized
 with alternating poles would remove spacing, polarity and placement at once, which is why it was
 specified. At a **64 mm bore** those are industrial parts, not commodity ones. So: **discrete
 magnets in a printed carrier**, which is where this started, with the polarity risk handled below
@@ -781,8 +781,8 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 > | **Clear bore + 3 grub screws** | **Needs one diameter, loosely.** One print fits all three vehicles, and a hub 0.5 mm off nominal only changes how far the screws go in |
 >
 > **Three screws, not four.** Three points determine a circle — a four-point grip over-constrains
-> it, and tightened unevenly pushes the ring off centre. Run them down **in rotation**, a turn each,
-> so the ring centres itself. Blue threadlocker.
+> it, and tightened unevenly pushes the ring off center. Run them down **in rotation**, a turn each,
+> so the ring centers itself. Blue threadlocker.
 >
 > **Do not drill the hub.** The thought comes up because a grub screw looks like it wants a dimple
 > to sit in, and on a metal shaft it often would. Three reasons not to here:
@@ -821,7 +821,7 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 > it, and **nine `assert`s** catch the ways the parameters can be made impossible: carrier wider
 > than the axial gap, magnet wider than the carrier, pocket deeper than the wall, magnets too close,
 > a magnet count that does not divide by the screw count, a screw hole that would run into its
-> neighbouring magnets, no pilot left between insert and bore, a grub screw too short to cross the
+> neighboring magnets, no pilot left between insert and bore, a grub screw too short to cross the
 > worst-case slack, and the ring-plus-sensor radial clearance once it is measured.
 > Build with `openscad -o carrier.stl cad/drive_encoder_carrier.scad` — the default `PART = "ring"`
 > is **the file you slice**. `PART = "gauge"` is the bore check below.
@@ -869,7 +869,7 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 >
 > **The flank is the case that bites.** A screw part-way down one **does** clamp, but at a smaller
 > radius — and because six lobes at 60° against three screws at 120° is exactly two lobe pitches,
-> **all three share the phase and push the ring off centre together.** An eccentric ring is a
+> **all three share the phase and push the ring off center together.** An eccentric ring is a
 > varying air gap, which is how a Hall latch starts dropping out over part of a revolution.
 >
 > **Point form, with the seat understood: `DIN 913` flat is acceptable.** On a **convex** crest a
@@ -906,7 +906,7 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 > is the check that matters on this part: nothing stands proud of the surface the sensor faces.
 >
 > **It is the check that was missing.** Two faults got through without it. The clamp ears above were
-> one. The other was quieter: the index mark was a Ø2 through-hole centred at `OD/2 - 1.0` with a
+> one. The other was quieter: the index mark was a Ø2 through-hole centered at `OD/2 - 1.0` with a
 > radius of `1.0`, which put it exactly **tangent** to the outer surface — zero wall at the tangent
 > point, a feather edge pointed straight at the sensor. It is now a groove in one *face*, ending
 > 1 mm short of the magnet pocket floor, so it cannot reach the track by construction.
@@ -916,7 +916,7 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 >
 > `PART = "gauge"` is the carrier's **real bore, real outside diameter and real width** with none
 > of the features — about 12 g. Print it at `GAUGE_DELTA = 0`; go to **+0.4** if it will not go on,
-> **−0.4** if it sits visibly off centre.
+> **−0.4** if it sits visibly off center.
 >
 > **It is supposed to rattle.** The screws remove the rattle, not the bore. If even +0.4 will not go
 > on, `HUB_D` is wrong — re-measure before committing 20 g of carrier. Add the winning delta to
@@ -938,7 +938,7 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 >
 > | | |
 > |---|---|
-> | `205/π = 65.25` | Ignores that **the wire has thickness**. Its centreline stands half a wire-diameter off the surface, so what you measure is `π(D + d_wire)`, not `πD`. A 2 mm wire gives **65.25 − 2.0 = 63.25** against the **63.0** later measured across. That is the whole discrepancy |
+> | `205/π = 65.25` | Ignores that **the wire has thickness**. Its centerline stands half a wire-diameter off the surface, so what you measure is `π(D + d_wire)`, not `πD`. A 2 mm wire gives **65.25 − 2.0 = 63.25** against the **63.0** later measured across. That is the whole discrepancy |
 > | a polygon "chord" correction, +0.75 | Argued on top of it, pushing the figure to 66.0 — **in the wrong direction**, and for a crest form this hub does not have |
 >
 > **Net: `HUB_D` was carried 2.3 mm too large, the bore came out 4 mm oversize, and a 20 g ring was
@@ -1004,7 +1004,7 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 >
 > Work out the load before choosing an adhesive. A Ø5 × 2 disc weighs **0.3 g**, and at a walking
 > pace the wheel turns about 2.6 rev/s, so the centrifugal force at R 39.5 mm is **0.003 N — a
-> third of a gramme-force**. Nothing structural is being asked of this joint. What the adhesive
+> third of a gram-force**. Nothing structural is being asked of this joint. What the adhesive
 > actually has to do is stop a magnet **creeping out of a plastic pocket over a semester** and keep
 > moisture off the nickel. The press fit does the holding; the adhesive locks and seals it.
 >
@@ -1040,9 +1040,9 @@ the transitions. **Print both sensors into one bracket** so the spacing is fixed
 > alternating pattern pushes each one toward the orientation that is wrong. It is the opposite.**
 > *Corrected 2026-10-08.* Side-by-side dipoles prefer to sit **antiparallel**, and alternating
 > radial poles on a ring is exactly that arrangement — it is the low-energy state, which is why a
-> magnetised ring adopts it on its own. Summing the neighbour field at one magnet's seat over the
+> magnetized ring adopts it on its own. Summing the neighbor field at one magnet's seat over the
 > whole ring gives **+2.57 mT pointing outward**, aligned with that magnet's own moment. **A
-> correctly fitted magnet is held correct by its neighbours.**
+> correctly fitted magnet is held correct by its neighbors.**
 >
 > Two things follow, and both make assembly easier rather than harder:
 >
@@ -1076,7 +1076,7 @@ oval gearbox body and it is not the lobed hub itself. **The one-finger test sett
 finger on it and turn the wheel. What turns is the hub and takes the carrier; what stays still is
 the nose and takes the bracket.
 
-![The drive gearbox off the vehicle, held in one hand. The white six-lobe hub stands proud at the output end with the axle bore at its centre; the grey housing it emerges from finishes in a short collar concentric with that hub, and that collar is the nose. The oval gearbox body behind it is not the nose, and the lobed white boss itself is not the nose](../images/photos/drive-gearbox-hub-and-nose.jpg)
+![The drive gearbox off the vehicle, held in one hand. The white six-lobe hub stands proud at the output end with the axle bore at its center; the gray housing it emerges from finishes in a short collar concentric with that hub, and that collar is the nose. The oval gearbox body behind it is not the nose, and the lobed white boss itself is not the nose](../images/photos/drive-gearbox-hub-and-nose.jpg)
 
 *Vehicle #1, 2026-11-04 ([provenance](../images/photos/MANIFEST.md)). **This settles which ring
 is which, and nothing else.** The nose diameter is still unmeasured, and reading one off this
@@ -1112,7 +1112,7 @@ diameter.** That is why this is one number and not a tolerance.
 
 **And it is not a blank parameter in an existing file.** `cad/` holds the carrier and the magnet
 cap; **there is no bracket model, and nothing in `cad/` contains a nose dimension.** The carrier
-could be modelled because the hub was measured first — and even then it cost four wasted prints,
+could be modeled because the hub was measured first — and even then it cost four wasted prints,
 because the first hub figure came off a wire wrap and was 2.3 mm high. **A nose diameter read off a
 photograph is the same mistake with the same cost.**
 
@@ -1140,14 +1140,14 @@ Both forms need the hub measured; C-inc needs it to size the ring and the pitch 
 |---|---|
 | **Axial clearance, gearbox rotating part → wheel** | **≥ 8 mm** — *measured on the delivered vehicle and **this is what decided Branch C**. It was not written down at the time; recorded 2026-10-03.* |
 | **Smallest obstruction radius in that 8 mm slice** | **≥ 46.01 mm needed** — ring (39.01) + air gap (3) + sensor (4). *Open, but **do not measure it** — print the fit mule, refit the wheel and turn it. `RADIAL_ROOM` stays negative in the model until something settles it, and says so on every build.* |
-| Hub lobe-crest Ø, across opposite crests | **63.0 mm** *(2026-10-08, three positions).* **Three methods now disagree by about a millimetre:** wire wrap less its thickness **63.25**, tape across crests **63.00**, thin paper wrap less its thickness **61.97** (2026-10-12). The wraps err both ways — thickness pushes them high, chording across the six gaps pushes them low, and 35–40° gaps would account for the whole spread. **The across-crests figure has no chord term and is kept.** It does not reach the part: see below. |
+| Hub lobe-crest Ø, across opposite crests | **63.0 mm** *(2026-10-08, three positions).* **Three methods now disagree by about a millimeter:** wire wrap less its thickness **63.25**, tape across crests **63.00**, thin paper wrap less its thickness **61.97** (2026-10-12). The wraps err both ways — thickness pushes them high, chording across the six gaps pushes them low, and 35–40° gaps would account for the whole spread. **The across-crests figure has no chord term and is kept.** It does not reach the part: see below. |
 | Hub form | **Six broad lobes, narrow gaps** *(2026-10-06 photographs — not a fine spline, which is why no chord correction applies)* |
 | **Does the lobed boss stand clear of the housing end?** | **Yes — about 10 mm of it** *(2026-10-08 side view). This was the risk that could have killed Branch C: an end-on photograph made the hub look recessed inside the housing collar, and a Ø81 ring cannot reach a hub sunk inside a ~Ø72 bore. It is not sunk. The 6 mm ring goes on with room to spare — and therefore does not locate itself, so see the assembly note.* |
 | **Gearbox housing nose — diameter and reachable length** | *(Open. **This is what the sensor bracket needs** — it replaces the screw-boss question, which the nose clamp makes unnecessary)* |
 
 ![The drive gearbox held in the hand with its output end towards the camera. The white hub
-stands proud of the grey housing as six broad lobes separated by six narrow gaps, a bearing and
-an open bore at its centre; a red wire lies in the gaps where it was wrapped to measure the
+stands proud of the gray housing as six broad lobes separated by six narrow gaps, a bearing and
+an open bore at its center; a red wire lies in the gaps where it was wrapped to measure the
 circumference](../images/photos/drive-hub-lobes-end-on.jpg)
 
 *Six lobes, six gaps — 2026-10-06, the photographs the form row cites. **This settles the form
@@ -1155,12 +1155,12 @@ and nothing else.** The red wire is the circumference measurement the reading hi
 threw out, and the bore is empty because the gearbox is off the vehicle.*
 
 ![The same gearbox from the side, lying in the chassis with a tape measure along it. The white
-hub leaves the end of the grey housing as a separate step standing clear of it, between the
+hub leaves the end of the gray housing as a separate step standing clear of it, between the
 housing and the wheel face](../images/photos/drive-gearbox-nose-side-view.jpg)
 
 *The 2026-10-08 side view that answered the row above it: the lobed boss **stands clear**, it is
 not sunk inside the housing bore. **Not evidence for the 10 mm** — that is a tape read against a
-curved grey step, and the fit mule is what confirms it.*
+curved gray step, and the fit mule is what confirms it.*
 
 > [!IMPORTANT]
 > **8 mm is an AXIAL budget, and it is more comfortable than it first looked**
@@ -1175,7 +1175,7 @@ curved grey step, and the fit mule is what confirms it.*
 >
 > **So take TO-92, and that reverses what this page used to say.** Surface mount was preferred only
 > while the axial budget looked tight; the budget was never tight, and the preference had no other
-> leg to stand on. Two TO-92 bodies (4 × 3 × 1.5 mm) at 6.80 mm centres leave **2.80 mm of air**
+> leg to stand on. Two TO-92 bodies (4 × 3 × 1.5 mm) at 6.80 mm centers leave **2.80 mm of air**
 > between them, which is comfortable.
 >
 > **What TO-92 buys is the whole of the difference.** SOT-23 means a PCB: a layout, a fab order, a
@@ -1192,7 +1192,7 @@ curved grey step, and the fit mule is what confirms it.*
 >
 > "Hub outside diameter" means the **rotating output of the gearbox that drives the wheel** — the
 > part [photographed at teardown](../images/photos/drive-hub-lobes-end-on.jpg) as a splined
-> plastic boss with a bore through its centre, which the axle runs through once the gearbox
+> plastic boss with a bore through its center, which the axle runs through once the gearbox
 > is back in the vehicle. *(That photograph shows the bore **empty**; until 2026-11-09 this
 > sentence said “with the axle through its bore”, which is not what it shows.)*
 >
@@ -1220,7 +1220,7 @@ curved grey step, and the fit mule is what confirms it.*
 > **HC-020K** (~₩8,800) and the LM393 slot-type speed modules are the obvious hits when searching for
 > a motor encoder, and they are **one channel**. They measure speed, not direction.
 >
-> They are usable only in pairs, mounted with a quarter-slot offset to synthesise A/B — which is
+> They are usable only in pairs, mounted with a quarter-slot offset to synthesize A/B — which is
 > fiddly to align and easy to get wrong. If the budget allows, a purpose-built quadrature part is
 > the better buy at this scale. ₩25,000 per vehicle covers it.
 
@@ -1322,7 +1322,7 @@ things that decide whether the camera is usable are the format and the frame rat
 >
 > **Outcome for the 2026 cohort's camera:** fixed focus, confirmed 2026-09-30. `--list-ctrls`
 > exposes no focus unit at all while listing other controls as `inactive`, so nothing is being
-> hidden. The intrinsics are stable and §3/§4 are unaffected — this risk did not materialise.
+> hidden. The intrinsics are stable and §3/§4 are unaffected — this risk did not materialize.
 >
 > Run all of this on **one unit before buying three**. It is also the natural `Secured` check for
 > this row.
@@ -1341,7 +1341,7 @@ things that decide whether the camera is usable are the format and the frame rat
 >
 > | Driver | MJPEG? | Default `pixel_format` |
 > |---|---|---|
-> | **`v4l2_camera`** | **No** — YUYV / UYVY / GREY only | **`YUYV`** |
+> | **`v4l2_camera`** | **No** — YUYV / UYVY / GRAY only | **`YUYV`** |
 > | **`usb_cam`** | **Yes** — `mjpeg2rgb`, `raw_mjpeg` | — |
 >
 > So `ros2 run v4l2_camera v4l2_camera_node` at its defaults asks this camera for **YUYV at 10 fps**
@@ -1358,7 +1358,7 @@ things that decide whether the camera is usable are the format and the frame rat
 > [!NOTE]
 > **Phase 2 will need a different camera, and that is already decided**
 >
-> Behaviour cloning needs a **global shutter** — rolling shutter smears during turns and corrupts
+> Behavior cloning needs a **global shutter** — rolling shutter smears during turns and corrupts
 > the steering labels. [sensors.md](../design/sensors.md) pre-registers an **Arducam AR0234** class
 > part (~$160–180) for that phase.
 >
@@ -1428,7 +1428,7 @@ separately replaceable.
 | 1 | 100 Ω resistor, ¼ W — **Teensy pin to gate, in series** | Limits the current into the gate capacitance on each switching edge, protecting the Teensy pin |
 | 4 | **1N4007** flyback diode, one across each coil | **Required even on coils that already carry a parallel resistor** — see below |
 | 1 | **Perfboard (만능기판), soldered** | **Not a solderless breadboard** — see the warning below |
-| — | **Hookup wire, 22–24 AWG**, two or three colours | Board-level wiring. The 1.5 mm² silicone of [#12](#7-8-11-12-14-what-to-actually-buy) is power cable and will not route on a board |
+| — | **Hookup wire, 22–24 AWG**, two or three colors | Board-level wiring. The 1.5 mm² silicone of [#12](#7-8-11-12-14-what-to-actually-buy) is power cable and will not route on a board |
 | 2–3 | **Screw terminal block, 2–3 way, 5 mm pitch** | Where the off-board wires land: Teensy gate line, 12 V, GND, four coil pairs. Lets a harness be unplugged without desoldering, and takes wire movement off the solder joints |
 | 1 | Small enclosure | Can be printed off [#14](#7-8-11-12-14-what-to-actually-buy) |
 
@@ -1481,7 +1481,7 @@ floating gate can partially enhance.
 >
 > **Under two nanocoulombs.** With the pulldown in place that charge has somewhere to go. With the
 > leg open it has nowhere — the gate holds what it has and keeps collecting more by capacitive
-> coupling from the 12 V coil bus running a few millimetres away.
+> coupling from the 12 V coil bus running a few millimeters away.
 >
 > **And partial enhancement is worse than fully on.** Fully on is DBW, which is at least a
 > *defined* state. Partial puts the coils near their drop-out voltage, so the contacts chatter
@@ -1561,8 +1561,8 @@ floating gate can partially enhance.
 | 1 | **22 mm latching mushroom with 2a2b contacts** — 한국미스미 **`MRE-RR2R`** | **Verified 2026-10-01.** Decodes as `R` protruding Ø22 / `R` push-lock turn-reset / **`2` = 2a2b** / `R` red. The two **b접점 (NC)** are the ones that matter; the two a접점 go unused. Snap-action, IP65, screw terminals.
 
 > `2a2b` arrives as **two stacked `1a1b` blocks**, not one block with four contacts — so the two NC you need sit on **different blocks**, one each. Identify them by the terminal marking before wiring; taking both circuits off one block gets you one NC and one NO, and the NO half of the E-stop would then do nothing until pressed and nothing at all if its wiring failed. |
-| 1 | **The same 80 A SPDT relay as [#7](#7-8-11-12-14-what-to-actually-buy)**, wired `30→87`, `87a` unused | A dedicated SPST-NO part (e.g. Foocle `FLS820-012-1A`) also works, but standardising on one relay across the build is worth more than the saving |
-| 1 | **1N4007 across the contactor coil** | Arc suppression, so the E-stop contact is not eroded by breaking an inductive DC load. It delays drop-out by tens of ms, which is centimetres at walking pace |
+| 1 | **The same 80 A SPDT relay as [#7](#7-8-11-12-14-what-to-actually-buy)**, wired `30→87`, `87a` unused | A dedicated SPST-NO part (e.g. Foocle `FLS820-012-1A`) also works, but standardizing on one relay across the build is worth more than the saving |
+| 1 | **1N4007 across the contactor coil** | Arc suppression, so the E-stop contact is not eroded by breaking an inductive DC load. It delays drop-out by tens of ms, which is centimeters at walking pace |
 
 > [!IMPORTANT]
 > **Three things decide this part, and the amp figure is the least of them**
@@ -1601,7 +1601,7 @@ floating gate can partially enhance.
 >   one title — *"24V 100A 12V … SPDT 80A"* — and the title is not the order. This project has
 >   already been bitten twice by trusting a listing title over its specification table: the
 >   Sabertooth 2x25/2x32 SKU and the FS-iA6/iA6B bundle. **Read the option you select, not the
->   headline.** *The Sabertooth was cancelled over exactly that ambiguity and a Cytron MDDS30
+>   headline.** *The Sabertooth was canceled over exactly that ambiguity and a Cytron MDDS30
 >   bought instead — [dbw.md §4.1](../design/dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29).*
 > - **Do not expect the listing to tell you the contact rating.** See the box below: on the part
 >   actually evaluated, neither the title nor the description was trustworthy. Design so it does
@@ -1652,16 +1652,16 @@ floating gate can partially enhance.
 > (`KKA V4`, `012-1H-12`), exactly as its listing said, and the resistive-break argument below is
 > unaffected.
 >
-> ![The 5-pin relay's moulding, photographed close. It reads KKA B8, COIL:12VDC, 0121Z23, 70A/14VDC, 40A/28VDC, RoHS, CE, IATF 16949, above a moulded schematic whose common terminal 30 goes to a changeover pair 87a and 87, with the coil across 85 and 86](../images/photos/relay-5-pin-body.jpg)
+> ![The 5-pin relay's molding, photographed close. It reads KKA B8, COIL:12VDC, 0121Z23, 70A/14VDC, 40A/28VDC, RoHS, CE, IATF 16949, above a molded schematic whose common terminal 30 goes to a changeover pair 87a and 87, with the coil across 85 and 86](../images/photos/relay-5-pin-body.jpg)
 >
-> ![The 4-pin relay's moulding. It reads KKA V4, 012-1H-12, JD1912 and NO 40A 14VDC, above a schematic with four terminals only: 30 to 87 through a normally-open contact, and the coil across 85 and 86 — there is no 87a](../images/photos/relay-4-pin-body.jpg)
+> ![The 4-pin relay's molding. It reads KKA V4, 012-1H-12, JD1912 and NO 40A 14VDC, above a schematic with four terminals only: 30 to 87 through a normally-open contact, and the coil across 85 and 86 — there is no 87a](../images/photos/relay-4-pin-body.jpg)
 >
 > *Both vehicle #1's parts, 2026-10-26 ([provenance](../images/photos/MANIFEST.md)). These are the
 > photographs this answer was read off. The 5-pin's **87a** is visible in its schematic and absent
 > from the 4-pin's, which is the difference the authority MUX depends on.*
 >
 > *The lesson is small and repeatable: three listings could not answer this and one photograph of
-> the moulding did. **Read the part, not the page.***
+> the molding did. **Read the part, not the page.***
 >
 > Chasing it is the wrong move. **Constrain the system instead**, so any rating in this class is
 > sufficient:
@@ -1721,7 +1721,7 @@ floating gate can partially enhance.
 > **Do not order the `1` contact option** (`1a1b`) — it carries only **one** NC, and this design
 > needs two independent ones. In the `MRE` series that is the third character: `MRE-RR**2**R`.
 >
-> **And `MRF` is not `MRE`.** Same manufacturer, adjacent catalogue pages, one letter apart:
+> **And `MRF` is not `MRE`.** Same manufacturer, adjacent catalog pages, one letter apart:
 >
 > | | series | latching option |
 > |---|---|---|
@@ -1743,12 +1743,12 @@ floating gate can partially enhance.
 > **The actuator must be RED, on a YELLOW background. This is not cosmetic.**
 >
 > `ISO 13850` requires the emergency-stop actuator to be **red**, with the surface immediately
-> around it **yellow**. Catalogue codes carry the colour as a trailing letter and the correct type
-> is available in the wrong colour — e.g. `KGE-H4R2**G**` is a conforming Ø22 push-lock turn-reset
+> around it **yellow**. Catalog codes carry the color as a trailing letter and the correct type
+> is available in the wrong color — e.g. `KGE-H4R2**G**` is a conforming Ø22 push-lock turn-reset
 > with 2a2b contacts, and **green**.
 >
 > **Green means start.** Thirteen students will operate three vehicles, and under stress a person
-> reaches for the colour, not the shape. A green mushroom is the one control that could be pressed
+> reaches for the color, not the shape. A green mushroom is the one control that could be pressed
 > *expecting* motion. Order the `…R` variant.
 >
 > The yellow half costs nothing here: **print the E-stop's mounting plate in yellow PETG** off
@@ -1775,7 +1775,7 @@ floating gate can partially enhance.
 > silently disabling the stop. Wired through an **NO** contact, the E-stop does nothing at all
 > until pressed — and nothing when its wiring fails, with no indication. This is why every
 > industrial E-stop uses NC contacts, and it rules out the hobby "mushroom switch" parts sold with
-> a single NO contact for signalling a microcontroller input.
+> a single NO contact for signaling a microcontroller input.
 >
 > **An AC-only contact rating is acceptable on this button — and the reason is not "the current is
 > small".** Blocks in this class are rated e.g. *6 A 250 V a.c.* with no DC figure at all, which
@@ -1947,7 +1947,7 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 > **2–3 Ah covers a session.** The SLA buys runtime nobody needs and spends **2.5 kg** doing it —
 > against a [C1 kit budget](../design/vehicle.md) of ~6 kg total, of which the control box,
 > battery and wiring share 3–4 kg. The logic battery alone would take most of that bucket, and
-> `vehicle.md` names **centre of mass** rather than mass as the real tip-over risk: a 2.5 kg brick
+> `vehicle.md` names **center of mass** rather than mass as the real tip-over risk: a 2.5 kg brick
 > on the deck is the worst single item to place.
 >
 > **The rail tolerates a wide window**, so chemistry is a free choice: the bucks accept a range and
@@ -1989,13 +1989,13 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 |---|---|
 | **Traction wire** | **AWG 14** (≈2.1 mm²) silicone, **red + black**. AWG 12 for margin. *Corrected 2026-10-02 — see below; 1.5 mm² was sized on voltage drop alone* |
 | **Logic wire** | **AWG 18–20** (≈0.5–0.8 mm²) silicone, **red + black** |
-| **Signal / board wire** | **AWG 22–24**, two or three colours — **anything but red or black** |
+| **Signal / board wire** | **AWG 22–24**, two or three colors — **anything but red or black** |
 
 > [!NOTE]
 > **Red and black on both power rails — and what they do *not* mean on a motor lead**
 >
 > Both packs get **red = +, black = −**. Keeping one polarity convention everywhere matters more
-> than distinguishing the two rails by colour, because **reversed polarity kills a board while a
+> than distinguishing the two rails by color, because **reversed polarity kills a board while a
 > crossed rail merely loses isolation** — and the two rails are already told apart by gauge, AWG 14
 > against AWG 18–20.
 >
@@ -2058,13 +2058,13 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 > to fit all three vehicles and keep spares. **Confirm 5 A and 25 A are among the ten values**, and
 > that the holders bought are the same family.
 >
-> Verify by colour rather than by the printed number, which is small and wears: in the standard
+> Verify by color rather than by the printed number, which is small and wears: in the standard
 > code **5 A is tan/beige** and **25 A is clear**.
 
 > [!CAUTION]
 > **Check that the silicone wire is copper, not CCA**
 >
-> Cheap silicone wire is often **copper-clad aluminium**, sold at the same AWG number. CCA carries
+> Cheap silicone wire is often **copper-clad aluminum**, sold at the same AWG number. CCA carries
 > roughly **61 %** of copper's conductivity, so AWG 14 CCA behaves about like AWG 16 copper — which
 > is exactly the gauge this page just rejected for sitting under a 25 A fuse. Listings say
 > **순동 / 무산소동 / OFC** when it is real copper, and often say nothing at all when it is not.
@@ -2151,7 +2151,7 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 > If the bought female mates with the module header, that header is of the bought series; the
 > vehicle's plug mates with that header, so it is of the series too; so the bought male takes it.
 > **Buy both genders from one series and try only the awkward one** — the female entering a
-> shroud moulded into the module's case. A housing sliding over a header is the forgiving direction.
+> shroud molded into the module's case. A housing sliding over a header is the forgiving direction.
 >
 > **And the male half is NOT wire-to-board.** The earlier reading of this — that a pin family's
 > male half exists only as a PCB header, so the end receiving the vehicle's plug would have to be
@@ -2209,7 +2209,7 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 >
 > *Plus spares on every line: these are crimps made by hand, by students, once.*
 >
-> **Buy UNINSULATED.** The module's tabs sit inside a moulded shroud, and a sleeved terminal
+> **Buy UNINSULATED.** The module's tabs sit inside a molded shroud, and a sleeved terminal
 > very likely will not enter it. Most assortment kits on the shelf are insulated — check the
 > listing says 비절연 / uninsulated, and seal with the 3:1 heatshrink already bought. *Whether
 > a bought receptacle actually clears the shroud is the one thing to try on vehicle #1 before
@@ -2236,7 +2236,7 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 > the driver's limit against the conductor, not against the plug.*
 >
 > **Blue appears on two different circuits** on this vehicle — steering and right rear. Choosing
-> or terminating a lead by colour is how the wrong pair ends up on the relay.
+> or terminating a lead by color is how the wrong pair ends up on the relay.
 >
 > **That choice also makes the families self-enforcing.** XT60, XT30 and a small 2-pin cannot mate
 > with each other — different shells, different sizes — so no extra discipline is needed.
@@ -2264,8 +2264,8 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 >
 > | | Chosen | Why not the alternative |
 > |---|---|---|
-> | **Mast** | **2020 aluminium T-slot profile**, 700 + 600 mm per vehicle | A 0.65 m printed tube delaminates along its layer lines under bending, and that flex lands in the camera↔LiDAR extrinsics. The **T-slot** also makes sensor height adjustable without reprinting a bracket |
-> | **Plate** | **12 mm birch plywood**, cut to the seat footprint | A 30–40 cm span is past most printer beds, and a split print puts a glue joint under the mast base. Aluminium needs a cutting shop and a metal drill to move a hole; plywood needs a cordless drill, which is what thirteen students changing the layout actually need. It damps better than aluminium too, and [sensors.md §5](../design/sensors.md#5-mounting-mast-concept) makes vibration an IMU and camera problem |
+> | **Mast** | **2020 aluminum T-slot profile**, 700 + 600 mm per vehicle | A 0.65 m printed tube delaminates along its layer lines under bending, and that flex lands in the camera↔LiDAR extrinsics. The **T-slot** also makes sensor height adjustable without reprinting a bracket |
+> | **Plate** | **12 mm birch plywood**, cut to the seat footprint | A 30–40 cm span is past most printer beds, and a split print puts a glue joint under the mast base. Aluminum needs a cutting shop and a metal drill to move a hole; plywood needs a cordless drill, which is what thirteen students changing the layout actually need. It damps better than aluminum too, and [sensors.md §5](../design/sensors.md#5-mounting-mast-concept) makes vibration an IMU and camera problem |
 > | **Enclosures** | **two printed boxes** — power and logic | [safety.md §5](../design/safety.md#5-power-rail-isolation-and-brownout-protection)'s rail isolation is a claim in a document until two boxes make it visible. It also keeps a 30 A PWM harness out of the box students open weekly |
 >
 > **Buy per vehicle:** 2020 extrusion ~0.7 m, four corner brackets, M5 T-nuts and bolts, one
@@ -2276,7 +2276,7 @@ by the separate battery. Galvanic isolation downstream of it buys nothing here.
 > **`DF2020 … 프로파일` is the T-slot extrusion. `앵글 DAB 2020` is an L-angle.**
 >
 > One 쿠팡 seller lists both, **both carry `DF2020-xxxmm` part numbers**, and both come back from
-> the same search. The angle is cheaper per millimetre and **useless here** — no T-slot means no
+> the same search. The angle is cheaper per millimeter and **useless here** — no T-slot means no
 > T-nuts, no sliding brackets, no way to clamp the boom. The first sourcing pass quoted two angle
 > SKUs by mistake and then reasoned about why the price ladder looked irregular; it was not
 > irregular, it was **two products read as one**. Profile lengths that exist: **50 · 80 · 100 ·
@@ -2339,9 +2339,9 @@ rather than invisible bias
 > during bench validation.
 > 
 > **Sourced and ordered 2026-10-19 — and the magnet is not a separate purchase.** Every AS5600
-> breakout ships with its own diametrically magnetised disc, because the module cannot work
+> breakout ships with its own diametrically magnetized disc, because the module cannot work
 > without one; buying the pair together is also the only reliable way to get a *diametric*
-> magnet rather than guessing magnetisation off a listing. **Taken:**
+> magnet rather than guessing magnetization off a listing. **Taken:**
 > [(PP-A818) 쿠팡 9158383428](https://www.coupang.com/vp/products/9158383428), ₩2,500 each,
 > **five for ₩12,500** plus ₩3,000 carriage, against an ₩81,000 line. Better-reviewed fallback:
 > [쿠팡 8459176702](https://www.coupang.com/vp/products/8459176702), four for ₩34,000, 무료배송 —
@@ -2397,7 +2397,12 @@ you need all of them before step 3:
 > type — and MRider inserts without cutting anything. Unplug it, plug the stock pair back
 > together, and the vehicle is factory-stock exactly.
 >
-> **The drive motors are connectorised too** (photographed 2026-10-02 — a white 2-pin carrying the
+> **And the pack keeps its charge path.** It is charged in place through the vehicle's external
+> charge port with the stock charger, which comes with the vehicle and is not bought here. Nothing
+> on this list connects to the charge-port lead, and nothing is spliced onto the pack's leads
+> ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
+>
+> **The drive motors are connectorized too** (photographed 2026-10-02 — a white 2-pin carrying the
 > red/green motor pair), so **the throttle tap is an unplug as well.** Almost nothing on this
 > vehicle has to be cut.
 >
@@ -2432,7 +2437,7 @@ you need all of them before step 3:
 > **1 — A floor, for free.** The manufacturer put it on a circuit protected at **10 A**. Nobody
 > fits a 3 A connector to a 10 A circuit, so **≥ 10 A** without measuring anything.
 >
-> **2 — Pin pitch names the family.** Measure centre-to-centre with calipers: `2.5 mm` is
+> **2 — Pin pitch names the family.** Measure center-to-center with calipers: `2.5 mm` is
 > JST-SM class, ~3 A · `3.96 mm` is VH class, ~10 A · `4.2 mm` is Mini-Fit class, ~10–13 A ·
 > anything larger is a power family. One measurement, and it either confirms step 1 or contradicts
 > it.
@@ -2477,7 +2482,7 @@ you need all of them before step 3:
   **AWG 14** version so at least the gauges match; AWG 12 pigtail forces a step-down splice.
   Soldering them wants a hot iron — the cups are a thermal mass — so pre-tin both cup and wire.
 - **Decide the orientation by what stays live.** When the tap is unplugged the **battery half is
-  still energised**, so it must be the half whose contacts are recessed rather than exposed. Check
+  still energized**, so it must be the half whose contacts are recessed rather than exposed. Check
   the two halves in hand before soldering. This matters for the XT60 specifically **because it is a
   connector MRider adds** — the vehicle's own terminals are insulated and its connectors keyed, so
   this is the one place in the traction path where a live contact could be left exposed.
@@ -2515,7 +2520,7 @@ you need all of them before step 3:
   > | size | **`250`** | `6.3` returns nothing |
   > | female | **리셉터클**, `REC` | |
   > | male | **탭**, `TAB` | |
-  > | uninsulated | **나단자**, **비절연** | **`PG`**, **풀리** (= fully insulated), and **colour words** — 빨강/파랑 name the insulation sleeve |
+  > | uninsulated | **나단자**, **비절연** | **`PG`**, **풀리** (= fully insulated), and **color words** — 빨강/파랑 name the insulation sleeve |
   >
   > **Or skip the crimping: an automotive relay socket arrives with `.250` receptacles already
   > crimped to wire.** [#7](../order-log.md#L7)'s relays carry `.250` terminals — that is what
@@ -2534,7 +2539,7 @@ you need all of them before step 3:
   > | | required | why |
   > |---|---|---|
   > | size | `6.3 × 0.8` | measured 2026-11-06 |
-  > | insulation | **none** | a sleeved terminal will not enter the module's moulded shroud |
+  > | insulation | **none** | a sleeved terminal will not enter the module's molded shroud |
   > | **gauge** | **16–14 AWG (1.5–2.1 mm²)** | **the two taps run different wire** |
   >
   > **The gauge is the trap, and it is specific to this tap pair.** The drive tap's wire matches

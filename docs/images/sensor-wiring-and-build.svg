@@ -100,7 +100,7 @@
   <rect x="658" y="370" width="544" height="118" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
   <text x="672" y="392" font-size="12.5" font-weight="bold" fill="#92400e">The escape hatch is already inside the chip: use its PWM output</text>
   <text x="672" y="412" font-size="11.5" fill="#78350f">The AS5600's <tspan font-weight="bold">OUT pin can be configured as PWM</tspan> instead of analog. One wire, timing-based,</text>
-  <text x="672" y="428" font-size="11.5" fill="#78350f">and <tspan font-weight="bold">far more robust over a metre of cable than I²C</tspan> — a corrupted bit becomes a slightly wrong</text>
+  <text x="672" y="428" font-size="11.5" fill="#78350f">and <tspan font-weight="bold">far more robust over a meter of cable than I²C</tspan> — a corrupted bit becomes a slightly wrong</text>
   <text x="672" y="444" font-size="11.5" fill="#78350f">angle rather than a hung bus.</text>
   <text x="672" y="466" font-size="11.5" fill="#78350f"><tspan font-weight="bold">Bench it on I²C, keep PWM in reserve.</tspan> Configuring it is an I²C register write, so prove the bus</text>
   <text x="672" y="481" font-size="11.5" fill="#78350f">works on the desk first — you need it once, to turn it off.</text>

@@ -6,7 +6,7 @@ URDF, Xacro, and TF2 — how a robot knows the shape of itself, and what goes wr
 about that.
 
 You will add a sensor to MRider's description, watch it appear in the transform tree and in RViz, and
-then move it a few centimetres and see how thoroughly that ruins everything downstream.
+then move it a few centimeters and see how thoroughly that ruins everything downstream.
 
 > [!NOTE]
 > **Two labs in flight**
@@ -196,7 +196,7 @@ Write down:
 > |---|---|---|
 > | 1 | An unsourced terminal | Most of the graph invisible — 7 topics instead of 21 |
 > | 3 | QoS incompatibility | Connection silently never forms |
-> | 4 | Steering clamp | A command honoured as a different command, with no warning |
+> | 4 | Steering clamp | A command honored as a different command, with no warning |
 > | 5 | Wrong extrinsic | Everything runs, and the output is quietly wrong |
 >
 > The MRider acceptance gate for mapping is that repeated observations of the same wall agree

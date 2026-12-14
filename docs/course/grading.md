@@ -103,7 +103,7 @@ timestamp** is what that is read from, so a pushed commit alone is not a submiss
 | | |
 |---|---|
 | **3** | Every block carries real, complete output, and it **corroborates the Measurements block** |
-| **2** | Present but thin — trimmed to the one good line, or summarised instead of pasted |
+| **2** | Present but thin — trimmed to the one good line, or summarized instead of pasted |
 | **1** | Present but does not support the claim: the output disagrees with the report's own numbers, or has clearly been retyped |
 | **0** | Assertions only |
 
@@ -233,7 +233,8 @@ These weights are inherited deliberately from the
 > The [staged bring-up protocol](../design/safety.md) is: **bench before vehicle; wheels-off before
 > wheels-on; walking pace before anything faster.** No stage begins until the previous one passes.
 >
-> A team that skips a stage does not lose 10 points. It does not demo. This vehicle is heavy enough
+> A team that skips a stage does not lose 10 points. **It does not drive.** It presents, and it
+> demonstrates on stands ([Week 15](weeks/w15.md#the-demo)). This vehicle is heavy enough
 > to hurt someone, and the protocol exists so that a class can work on it safely without an
 > instructor watching every single action.
 

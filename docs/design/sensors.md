@@ -212,7 +212,7 @@ Teensy over I²C**. The firmware publishes `sensor_msgs/Imu` on `/imu/data` over
 >   holds the safety supervisor. The rule that keeps that acceptable is in
 >   [build step 4](../build/04-firmware.md#bring-up-the-imu): an IMU read may never delay the
 >   steering loop, and is covered by [FMEA row 13](safety.md#7-fmea-lightweight).
-> - **The IMU has to sit within an I²C cable of the Teensy** — a few tens of centimetres. It can
+> - **The IMU has to sit within an I²C cable of the Teensy** — a few tens of centimeters. It can
 >   no longer be placed wherever the vibration is lowest and reached by a USB lead.
 >
 > **Open as of 2026-11-16.** Whether the breakout in hand carries its own pull-ups on SDA/SCL
@@ -285,8 +285,8 @@ carry the sensor-selection weight.
 >
 > **A 1.0–1.2 m mast does not belong on a 47 cm tall, 56 cm wide, 10 kg chassis.** With
 > ~6 kg of equipment already riding high on the plate, a mast that tall puts the combined
-> centre of mass well above the roofline on a track of only ~46 cm. That is a tip-over
-> risk in exactly the manoeuvre the vehicle performs most — a full-lock turn.
+> center of mass well above the roofline on a track of only ~46 cm. That is a tip-over
+> risk in exactly the maneuver the vehicle performs most — a full-lock turn.
 >
 > **Mast total height is now ~0.65 m**, giving roughly 0.55 m for the camera and LiDAR
 > above the plate. Every height figure below should be read against that.
@@ -304,7 +304,7 @@ carry the sensor-selection weight.
 > **Mast and plate materials decided — 2026-10-19**
 >
 > This section says *"mast"* throughout without ever saying what it is made of. It is **2020
-> aluminium extrusion**, ~0.7 m: a printed tube of that length delaminates under bending, and the
+> aluminum extrusion**, ~0.7 m: a printed tube of that length delaminates under bending, and the
 > rigidity requirement below is this section's own. The **T-slot** also makes the camera and LiDAR
 > heights adjustable without reprinting a bracket, which matters because both are re-calibrated at
 > [step 6](../build/06-bench-test.md) regardless.
@@ -315,9 +315,9 @@ carry the sensor-selection weight.
 >
 > **The geometry is still unmeasured.** [V4 in the Order Log](../order-log.md) carries the
 > measurement set, including the question that decides whether the mast may bolt to the seat holes
-> at all: whether those bolts thread into a **metal frame or into moulded body plastic**.
+> at all: whether those bolts thread into a **metal frame or into molded body plastic**.
 >
-> **And the answer came back plastic — 2026-10-19.** The seat bolts thread into the moulded body,
+> **And the answer came back plastic — 2026-10-19.** The seat bolts thread into the molded body,
 > not a steel frame, so the mast stands on a **250 mm fore-aft base rail** that turns its moment
 > into a push-pull couple, on a plate that extends past the bolt pattern to bear on the tub shell.
 > The arithmetic is in [02-mechanical §2.7.2](../build/02-mechanical.md#272-the-layout-and-the-cut-plan):
@@ -338,7 +338,7 @@ carry the sensor-selection weight.
 >
 > The cost is camera height, ~390 mm instead of ~550 mm. That is acceptable because this section's
 > own concern is that a policy trained at one height does not transfer — which is an argument for
-> **recording** the height, not for maximising it. **Record the final figures in
+> **recording** the height, not for maximizing it. **Record the final figures in
 > [calibration.md](calibration.md)** before the first behavior-cloning capture.
 >
 > ![Mast layout: LiDAR on a printed cap at the top of a 500 mm post with a clear scan plane, camera on a 150 mm forward boom below it, on a 250 mm base rail bolted through the plywood plate](../images/sensor-mast-layout.svg)
@@ -395,3 +395,31 @@ real constraints.
 GPU, ≥16 GB RAM, ≥3 USB3 ports, and ≥2 h battery. Treated in [bom.md](bom.md) as
 **existing/reuse (lab-supplied)** rather than a purchased line item, since the
 lab already runs the mrover/OSCAR stack on such a machine.
+
+### 6.1 Mounting the laptop on the vehicle (open, for the next revision)
+
+*Added 2026-12-14, as a lesson from the first build.* The design selected the laptop (§6) and
+counted it in the payload budget (about 2 kg of the ~6 kg in
+[vehicle.md C1](vehicle.md#1-selection-criteria)). **It never planned where the laptop goes.** As of
+2026-12-14 none of these pages draws a laptop location, mount or cable route. The table above asks
+only for a *"secure mount"*, and [vehicle.md ADR D-R](vehicle.md#adr-d-r-reversal-to-the-12-v-single-seater-2026-08-08)
+left *"whether the laptop still fits once the seat is removed"* as an unchecked item. Each team
+improvised. The next revision has to decide the questions below, and record each answer as a
+dimensioned drawing or a measured number, not a sentence.
+
+| Decide | What constrains it | Already in the design |
+|---|---|---|
+| **Location** | The seat is gone and the bay lid is the equipment plate. The lid is **320 × 215 mm** with the mast on it, which is smaller than a typical 15-inch laptop's base (about 36 × 25 cm), so the laptop does not simply sit on the lid. The footwell holds the MDDS30, and the **charge port's approach must stay clear**. Nothing may sit in the LiDAR's scan plane: a raised screen beside the mast can blank a sector | Lid size: [02-mechanical §2.7.3](../build/02-mechanical.md#273-the-lid). Charge port: [vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable). Scan coverage behind the vehicle: [build step 8 §8.4](../build/08-autonomous.md#84-phase-c-nav2-goals) |
+| **Mounting and strapping** | Positive retention on every side, plus a strap. Nothing adhesive on a lab-owned laptop. Quick release, because the laptop leaves the vehicle to charge and for lab work. Size the hold-down for the same load cases the mast was designed for: braking and a curb strike | Mast load cases: [02-mechanical §2.7.2](../build/02-mechanical.md#272-the-layout-and-the-cut-plan) |
+| **Vibration** | Ride-on drivetrains are buzzy (§5). Isolate the tray. **The USB connectors are the weak point, not the laptop**: a Teensy link that drops under vibration stops the vehicle | Failsafe row 2: [safety.md §2](safety.md#2-failsafe-matrix). Acceptance gate: **zero USB session dropouts over ≥ 30 min** ([software.md §8](software.md#8-semester-1-scope-and-software-acceptance-gates)), so measure it with the laptop mounted as driven |
+| **Cable routing** | Three USB runs: the camera (USB3) and the LiDAR (USB-serial) at the top of the mast, and the **Teensy on a direct port, not a hub**, in the logic box. Plan each length, add strain relief at both ends and a service loop, keep the runs away from the motor leads and clear of the steering linkage and wheels, and route nothing across the E-stop or the charge port | Ports: §6 above. Teensy link: [dbw.md](dbw.md). Runs away from motor leads: [03-electrical §3.5.2](../build/03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v) |
+| **Weight and center of mass** | About 2 kg is a third of the equipment payload. Keep it low and central. The track is narrow and the worst case is a full-lock turn. If the laptop is not where the twin assumes, update the twin's mass model so the tip-over margin it shows is still the real one | Payload: [vehicle.md C1](vehicle.md#1-selection-criteria). Mast and center of mass: §5. The twin's 6 kg plate link: [software.md §8](software.md#8-semester-1-scope-and-software-acceptance-gates) |
+| **Cooling** | Sustained GPU load without thermal throttling (§6). Keep the intake and exhaust vents unblocked by the tray, foam or straps. **Never inside the bay**, which already holds the traction pack and the stock controller and is a thermal enclosure once the lid is on | §6 *Ruggedness/thermals*. Bay venting: [02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds) |
+| **Access while driving** | The engineer is the only person who sends commands ([W15 roles](../course/weeks/w15.md#roles)). Decide whether the engineer works at the on-board screen while walking alongside, or through a remote session from a second machine. Then say what happens when that session drops | Laptop-side staleness handling: [safety.md §2](safety.md#2-failsafe-matrix) |
+| **E-stop reach** | The spotter's hand stays on the E-stop for the whole run. The laptop, its tray and its cables must not cover the button or make anyone reach across them to press it. The button stays reachable from outside the vehicle | §5 *E-stop & control box*. [safety.md §3](safety.md#3-e-stop-semantics) |
+
+**Acceptance for the revision that closes this.** The laptop's location, its retention and its
+cable routes are drawn to scale. The vehicle passes the 30-minute USB dropout gate with the laptop
+mounted and the vehicle driving. `/scan` shows no sector blanked by the laptop. The charge port and
+the E-stop are both reachable with the laptop in place. The twin's mass model matches where the
+laptop actually rides.

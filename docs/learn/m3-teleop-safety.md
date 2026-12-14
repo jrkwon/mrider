@@ -85,7 +85,7 @@ This is the most important thing in the module, and it comes from a real argumen
 
 MRider puts the steering loop, the throttle output, RC override, and arming **all on one
 MCU**. The obvious objection: a firmware hang loses all four at once. Under the earlier
-Pixhawk design, a hung Arduino still left PX4 able to cut throttle and honour RC.
+Pixhawk design, a hung Arduino still left PX4 able to cut throttle and honor RC.
 
 That objection is **only fatal if the override lives in software on that same MCU.** So it
 does not:
@@ -130,12 +130,12 @@ laptop separately sees stale status and halts Nav2.
 > Under the earlier design, unplugging USB left **steering still tracking**, because the
 > setpoint arrived on a separate wire from PX4. Now it stops the vehicle.
 >
-> Which is safer? The design argues the new behaviour is: a stale setpoint driving a live
+> Which is safer? The design argues the new behavior is: a stale setpoint driving a live
 > actuator is worse than a stop, and now there is **one link with one timeout** instead of a
 > fault that manifests differently depending on which of two paths died.
 >
 > But notice the real lesson: **the same physical action — pulling a cable — produced
-> opposite behaviours under two reasonable designs.** An operator who learned one and is
+> opposite behaviors under two reasonable designs.** An operator who learned one and is
 > working with the other will do the wrong thing. This is why you exercise the matrix on a
 > bench rather than reading it, and why changing a failsafe means retraining the humans.
 
@@ -147,11 +147,11 @@ rail. The steering motor loses power and the **column freewheels**.
 >
 > The MDDS30's own logic runs from the traction supply, downstream of the contactor. So when
 > the latch is released the driver does not resume — it **boots**, and it takes whatever pulse
-> it sees at that moment as *stop*. A pulse that is off-centre then becomes an offset on every
+> it sees at that moment as *stop*. A pulse that is off-center then becomes an offset on every
 > later command.
 >
 > Two things must therefore be true before release: the firmware is holding both lines at
-> exactly neutral, and the **transmitter sticks are centred, hands off** — with the signal MUX
+> exactly neutral, and the **transmitter sticks are centered, hands off** — with the signal MUX
 > on the receiver, the sticks *are* the pulse
 > ([safety.md §2](../design/safety.md#2-failsafe-matrix)). Recovery from a stop is part of the
 > stop's design, and it is the part people rehearse least.
@@ -337,7 +337,7 @@ For rows 4, 5 and 7, use the bench supply, the E-stop, and a commanded over-trav
    traction dead · MUX shows STOCK · steering motor de-energized · **column turns freely by
    hand** with light force.
 3. Measure the hand-steer force at the rim with a spring scale: *(measure)* N.
-4. **Before releasing the E-stop: transmitter sticks centred, hands off.** Releasing it boots
+4. **Before releasing the E-stop: transmitter sticks centered, hands off.** Releasing it boots
    the motor driver, which reads the pulse present at that instant as *stop* (see the lecture).
 
 ### Part 5 — Authority ladder
@@ -400,7 +400,7 @@ Verify the priority order holds, from the bottom up:
 5. **Two override layers** — RC serial for control, hardware MUX for survival
 6. **Converting a software guarantee into a physical one** — what must be executing for this to work?
 7. **Reading a failsafe matrix** — rows 1, 2, 5 in detail; why releasing the E-stop is a power-up
-8. **Row 2 reversed** — the same cable pull, opposite behaviour, under two reasonable designs
+8. **Row 2 reversed** — the same cable pull, opposite behavior, under two reasonable designs
 9. **Rail assignment decides freewheel vs. hold** — and the conditions that make freewheel OK
 10. **Safety claims are conditional** — change the speed cap, break the argument
 11. **FMEA** — rows 8, 9 and 10; a hang is not a reset; independence of mitigations

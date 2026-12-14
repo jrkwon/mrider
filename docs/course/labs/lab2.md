@@ -198,7 +198,7 @@ Answer in your submission:
 >
 > On the real vehicle, both rear motors are wired in parallel to a **single** driver channel, and
 > only **one** of them carries an encoder ([ADR C](../../design/dbw.md)). So the measurement is
-> taken at one motor shaft — upstream of the gearbox backlash, upstream of tyre slip, and blind to
+> taken at one motor shaft — upstream of the gearbox backlash, upstream of tire slip, and blind to
 > the fact that in a turn the two rear wheels travel different distances.
 >
 > See the diagram in [M5](../../learn/m5-slam.md). This is exactly why odometry gets fused with an
@@ -229,7 +229,7 @@ Write down:
 
 - What you observed.
 - Which parameter caused it, and what it does.
-- Why this behaviour is **correct** — why a controller that keeps executing the last command it
+- Why this behavior is **correct** — why a controller that keeps executing the last command it
   received would be a serious defect on a real vehicle.
 
 > [!CAUTION]
@@ -251,11 +251,11 @@ Set the timer back to `0.1` before submitting.
 ## Check yourself
 
 - [ ] My package builds with `colcon build` and runs with `ros2 run`
-- [ ] The vehicle drives a recognisable square
+- [ ] The vehicle drives a recognizable square
 - [ ] I can explain why `linear.x` must stay non-zero during the turn
 - [ ] I recorded drift after one and three squares
 - [ ] I can name where the odometry number physically comes from, and what it cannot see
-- [ ] I reproduced the stale-command stall and can explain why the behaviour is correct
+- [ ] I reproduced the stale-command stall and can explain why the behavior is correct
 
 ---
 

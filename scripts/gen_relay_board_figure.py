@@ -481,7 +481,7 @@ y2 = panel(24, y + 16, 556, SIDE_H, "#eff6ff", "#1d4ed8",
 panel(600, y + 16, 556, SIDE_H, "#f5f3ff", "#7c3aed",
       "Reading the drawing",
       "#5b21b6", [
-    "**Thick coloured runs** are bare tinned wire soldered",
+    "**Thick colored runs** are bare tinned wire soldered",
     "  along the holes: three buses and the GND spine.",
     "**Thin runs** are insulated hookup wire, 22&#8211;24 AWG.",
     "**Dashed** means route it on the reverse side &#8212; it",

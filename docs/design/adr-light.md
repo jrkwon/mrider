@@ -57,6 +57,8 @@ to hand, the parts the full design already bought make a coil version with no lo
 contactor #8a in the `+` lead, its coil fed from the traction pack through button #8b. That is an
 E-stop again in everything but name, which is fine; it is just more than this variant asks for.
 
+**Placing the switch must not cost the pack its charge path.** The traction pack is charged in place through the vehicle's external charge port, and the switch goes into MRider's traction adapter lead, never spliced into the pack's own leads ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)). Where the charge-port lead joins the circuit is open as of 2026-12-14. If it joins downstream of the switch, the pack charges only with the switch closed, and that has to be known before this variant is built.
+
 ## What this waives, stated plainly
 
 **D3 was adopted on the condition that a human can take the vehicle back with the firmware dead**
@@ -71,7 +73,7 @@ What stops the vehicle, failure by failure:
 | USB cable out, laptop dead | Teensy loses power → pulses stop → driver timeout, 100 ms | **nothing** |
 | Firmware hang | watchdog reset → pulses stop → driver timeout | armed once, at boot |
 | **Firmware alive and wrong** — a sign error, a stuck setpoint | **the operator:** release the deadman, pull the USB cable, open the switch | **nothing** — but it needs the operator |
-| Angle sensor fault | plausibility check → neutral, de-energise | alive and correct |
+| Angle sensor fault | plausibility check → neutral, de-energize | alive and correct |
 | Short or sustained overcurrent | 25 A fuse | nothing |
 | Pack sags under the driver's floor | driver drops out; the Teensy, on USB, does not | nothing |
 
@@ -132,7 +134,7 @@ it is for.
   motor commanded; until that test is run, "USB out stops the vehicle" is an expectation.
 - ~~**Whether the driver's signal header needs an external 5 V.**~~ **Answered the same day, by inference: it
   does not, and should not be given one.** The manual's own RC drawing powers a receiver from
-  that header with nothing but the pack attached, so the centre pin is the board's supply coming out
+  that header with nothing but the pack attached, so the center pin is the board's supply coming out
   ([03-electrical §3.5.1](../build/03-electrical.md#351-hardware-rc-signal-mux-wire-this-it-is-not-optional)).
   Light connects signal and ground to that header and nothing else. The full design's "motor
   driver signal logic on UBEC B" was an error, corrected with this.

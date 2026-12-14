@@ -10,7 +10,7 @@
 <title>mrider</title>
 <polygon fill="#ffffff" stroke="transparent" points="-4,4 -4,-887 2658,-887 2658,4 -4,4"/>
 <text text-anchor="middle" x="1327" y="-863" font-family="DejaVu Sans" font-size="20.00">MRider — the whole vehicle, and what joins it to what</text>
-<text text-anchor="middle" x="1327" y="-841" font-family="DejaVu Sans" font-size="20.00">Grey is the vehicle as delivered. Nothing grey is cut; every tap is an unplug.</text>
+<text text-anchor="middle" x="1327" y="-841" font-family="DejaVu Sans" font-size="20.00">Gray is the vehicle as delivered. Nothing gray is cut; every tap is an unplug.</text>
 <text text-anchor="middle" x="1327" y="-819" font-family="DejaVu Sans" font-size="20.00"> </text>
 <g id="clust1" class="cluster">
 <title>cluster_stock</title>
@@ -40,7 +40,7 @@
 <g id="clust6" class="cluster">
 <title>cluster_legend</title>
 <path fill="#ffffff" stroke="#cbd5e1" d="M2478,-143C2478,-143 2634,-143 2634,-143 2640,-143 2646,-149 2646,-155 2646,-155 2646,-780 2646,-780 2646,-786 2640,-792 2634,-792 2634,-792 2478,-792 2478,-792 2472,-792 2466,-786 2466,-780 2466,-780 2466,-155 2466,-155 2466,-149 2472,-143 2478,-143"/>
-<text text-anchor="middle" x="2556" y="-778.4" font-family="DejaVu Sans" font-size="12.00" fill="#64748b">what the colours mean</text>
+<text text-anchor="middle" x="2556" y="-778.4" font-family="DejaVu Sans" font-size="12.00" fill="#64748b">what the colors mean</text>
 </g>
 <!-- pack -->
 <g id="node1" class="node">

@@ -148,7 +148,7 @@
   <!-- ============ bottom cautions ============ -->
   <rect x="24" y="826" width="1132" height="172" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
   <text x="44" y="854" font-size="14.5" font-weight="bold" fill="#14532d">Four things the breadboard could not teach you</text>
-  <text x="44" y="882" font-size="12.5" fill="#166534"><tspan font-weight="bold">Pin assignment freezes here.</tspan> On a breadboard you move a wire; on perfboard you desolder. <tspan font-weight="bold">Finalise the pins at the bench and write</tspan></text>
+  <text x="44" y="882" font-size="12.5" fill="#166534"><tspan font-weight="bold">Pin assignment freezes here.</tspan> On a breadboard you move a wire; on perfboard you desolder. <tspan font-weight="bold">Finalize the pins at the bench and write</tspan></text>
   <text x="58" y="900" font-size="12.5" fill="#166534"><tspan font-weight="bold">them into 04-firmware before you solder anything.</tspan> The pins live in one table in 04-firmware; the bench board and this one use the same numbers.</text>
   <text x="44" y="924" font-size="12.5" fill="#166534"><tspan font-weight="bold">Strain relief.</tspan> Cable movement must pull on a tie or a bracket, never on a terminal. This is what kills hand-built boards — not the</text>
   <text x="58" y="942" font-size="12.5" fill="#166534">soldering, the five hundred times a loom gets tugged.</text>
@@ -162,7 +162,7 @@
   <text x="58" y="1092" font-size="12.5" fill="#1d4ed8">gate out. Relay board 6 — 12 V in, gate in, a pair to each of four coils. <tspan font-weight="bold">30 two-pin were bought</tspan>, so the 10 three-pin make</text>
   <text x="58" y="1110" font-size="12.5" fill="#1d4ed8">up the difference with one way spare on each. <tspan font-weight="bold">40 against 36 — it covers, but it is not generous.</tspan></text>
   <text x="44" y="1138" font-size="12.5" fill="#1d4ed8"><tspan font-weight="bold">A supply bypass cap at each Hall latch was never bought.</tspan> TI's datasheet asks for one close to the device, and a sensor on</text>
-  <text x="58" y="1156" font-size="12.5" fill="#1d4ed8">the end of a metre of cable beside a PWM'd motor is exactly the case it is for. <tspan font-weight="bold">100 nF is standard; the 1 nF just bought is</tspan></text>
+  <text x="58" y="1156" font-size="12.5" fill="#1d4ed8">the end of a meter of cable beside a PWM'd motor is exactly the case it is for. <tspan font-weight="bold">100 nF is standard; the 1 nF just bought is</tspan></text>
   <text x="58" y="1174" font-size="12.5" fill="#1d4ed8"><tspan font-weight="bold">better than nothing but not the right value.</tspan> Check the lab drawer before ordering — every lab has 100 nF ceramics.</text>
   <text x="44" y="1196" font-size="12" font-style="italic" fill="#1e40af">Soldered at the bracket, across the latch's own VCC and GND. Not at the board end, where it does nothing for the sensor.</text>
 
@@ -172,6 +172,6 @@
   <text x="44" y="1280" font-size="12.5" fill="#7f1d1d">It carries 600 mA of coil current and the MOSFET gate pulldown, and <tspan font-weight="bold">neither may ever sit in a spring clip.</tspan> So it is built from</text>
   <text x="44" y="1298" font-size="12.5" fill="#7f1d1d">the schematic straight onto perfboard — <tspan font-weight="bold">solder the 10 kΩ gate pulldown FIRST</tspan>, before the MOSFET, because a floating gate</text>
   <text x="44" y="1316" font-size="12.5" fill="#7f1d1d">chatters the relays between STOCK and DBW. <tspan font-weight="bold">Then meter gate-to-GND for 10 kΩ before a single coil is connected.</tspan></text>
-  <text x="44" y="1334" font-size="12" font-style="italic" fill="#b91c1c">De-energise-to-safe is a property of that one resistor, so it is tested on its own. The reading is of the two joints and the two holes, not of the</text>
+  <text x="44" y="1334" font-size="12" font-style="italic" fill="#b91c1c">De-energize-to-safe is a property of that one resistor, so it is tested on its own. The reading is of the two joints and the two holes, not of the</text>
   <text x="44" y="1352" font-size="12" font-style="italic" fill="#b91c1c">resistor — a meter could check the part in your hand. With nothing else fitted, a wrong number has exactly one suspect.</text>
 </svg>

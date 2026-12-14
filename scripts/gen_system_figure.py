@@ -159,7 +159,7 @@ def build():
         '  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.4, ranksep=0.7,'
         '         bgcolor="#ffffff", compound=true, labelloc=t, fontsize=20,'
         '         label="MRider \u2014 the whole vehicle, and what joins it to what\\n'
-        'Grey is the vehicle as delivered. Nothing grey is cut; every tap is an unplug.\\n "];',
+        'Gray is the vehicle as delivered. Nothing gray is cut; every tap is an unplug.\\n "];',
         '  node [shape=box, style="filled,rounded", fontname="DejaVu Sans",'
         '        fontsize=11, margin="0.16,0.10"];',
         '  edge [fontname="DejaVu Sans", fontsize=9.5];',
@@ -184,7 +184,7 @@ def build():
                    f' style={style}, arrowsize=0.7{l}];')
 
     out.append('  subgraph cluster_legend {')
-    out.append('    label="what the colours mean"; fontsize=12; style=rounded;')
+    out.append('    label="what the colors mean"; fontsize=12; style=rounded;')
     out.append('    color="#cbd5e1"; fontcolor="#64748b";')
     prev = None
     for i, (col, text) in enumerate(LEGEND):
