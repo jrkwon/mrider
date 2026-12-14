@@ -106,6 +106,21 @@ ADR in the linked document below.
   the subsystems this scope leaves open.
   → [software.md §8](software.md#8-semester-1-scope-and-software-acceptance-gates)
 
+## Open design issues for the next revision
+
+These came out of the first build (Fall 2026). Neither is a decision yet. Each has its own page
+section, which lists what has to be decided and what is already known.
+
+- **Laptop mounting.** The laptop was selected and budgeted for, but the design never planned
+  where it rides: its location, retention, vibration isolation, cable routes, center of mass,
+  cooling, access while driving and E-stop reach.
+  → [sensors.md §6.1](sensors.md#61-mounting-the-laptop-on-the-vehicle-open-for-the-next-revision)
+- **The stock traction pack's charge path.** The pack is charged in place through the vehicle's
+  own port, and no load may be spliced onto its leads. Still open as of 2026-12-14: where the
+  charge-port lead joins the circuit, and so whether MRider's fuse, XT60 and E-stop contactor sit
+  in the charge path.
+  → [vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)
+
 ## Documents
 
 ### Design

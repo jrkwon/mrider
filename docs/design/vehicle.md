@@ -474,6 +474,9 @@ simulation rather than discovered on the floor.
       [angle-sensor choice](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer).
 - [ ] Whether the laptop still fits once the seat is removed, or whether an SBC is warranted.
       This one may reopen a stated requirement in [overview.md](overview.md).
+      *2026-12-14: still open after the first build, and broader than fit.* Location, mounting,
+      vibration, cables, center of mass, cooling, access and E-stop reach are listed in
+      [sensors.md §6.1](sensors.md#61-mounting-the-laptop-on-the-vehicle-open-for-the-next-revision).
 
 **Consequences.**
 - Paralleled dual-motor draw must be verified against the ~~32 A/channel Sabertooth~~
