@@ -2397,6 +2397,11 @@ you need all of them before step 3:
 > type — and MRider inserts without cutting anything. Unplug it, plug the stock pair back
 > together, and the vehicle is factory-stock exactly.
 >
+> **And the pack keeps its charge path.** It is charged in place through the vehicle's external
+> charge port with the stock charger, which comes with the vehicle and is not bought here. Nothing
+> on this list connects to the charge-port lead, and nothing is spliced onto the pack's leads
+> ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
+>
 > **The drive motors are connectorized too** (photographed 2026-10-02 — a white 2-pin carrying the
 > red/green motor pair), so **the throttle tap is an unplug as well.** Almost nothing on this
 > vehicle has to be cut.

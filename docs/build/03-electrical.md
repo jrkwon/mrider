@@ -179,6 +179,81 @@ by [`scripts/gen_harness.sh`](https://github.com/jrkwon/mrider/blob/main/scripts
 > project has made in prose more than once. Here the drawing and the count come from the same
 > four lines of YAML, so they cannot disagree.
 
+### Keep the stock pack chargeable
+
+> [!CAUTION]
+> **Never splice into the traction pack's leads. Loads connect at the barrier block, and nowhere
+> else.**
+>
+> The traction pack is charged **in place**, through the vehicle's own external charge port and
+> with the vehicle's own charger. The port is on the wall between the bay and the footwell. That
+> has to keep working with MRider fully installed, with no panel, lid or connector removed. The
+> facts, the rules and the open questions are in
+> [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable).
+> For this page that comes down to:
+>
+> - **Every MRider traction load hangs off the barrier block**, downstream of the 25 A fuse, the
+>   XT60 and the E-stop contactor, and reaches the pack only through the traction adapter lead and
+>   the pack's own keyed connector. No load is connected upstream of the fuse.
+> - **No cut, strip, solder joint, piggy-back spade or T-tap** on the pack's pigtail, on the stock
+>   lead to the ECU, or on the charge-port lead. A load spliced onto the pack's leads is unfused,
+>   the E-stop cannot cut it, and it drains the pack between sessions. Nothing on this vehicle
+>   protects the traction pack from being flattened (the MDDS30's battery monitor warns and does
+>   not cut, [§3.5](#35-signal-wiring)), and a lead-acid pack that is held flat stops accepting a
+>   normal charge.
+> - **The charge port and the plug's approach stay clear**: no cable across the port, and no box
+>   in front of it.
+> - **Charge with the vehicle safed** (E-stop latched, logic battery disconnected). If the pack
+>   will not charge that way, do not release the E-stop or bridge the XT60 to make it charge. Stop
+>   and tell the instructor.
+>
+> The **charge-path check** in vehicle.md §3.1.2 is part of [§3.8](#38-first-power-on-of-the-traction-rail)
+> and is repeated after any change to the traction harness.
+
+> [!NOTE]
+> **Neither power figure on this page draws the charge port**
+>
+> [power-wiring.svg](../images/power-wiring.svg) and
+> [traction-supply.svg](../images/traction-supply.svg) both start at the pack and stop at the
+> loads. The stock charge port is absent from both because where its lead joins the traction
+> circuit was not recorded as of 2026-12-14. It could join on the pack side of the pack's keyed
+> connector, or on the ECU side of MRider's interception, which would put the fuse, the XT60 and
+> the contactor in the charge path. **Read both figures as incomplete on this one point.** They are
+> not redrawn here. Once the lead has been traced, add it to
+> [`harness/traction-supply.yml`](https://github.com/jrkwon/mrider/blob/main/harness/traction-supply.yml)
+> and regenerate, so the drawing and the BOM still come from one source.
+
+### If your team already spliced into the pack's leads
+
+*For the Fall 2026 teams, added 2026-12-14.* Some teams tapped power by splicing onto the pack's
+leads, and now their pack is hard to charge. Do these steps in this order, and before the final
+demo:
+
+1. **Stop using the vehicle.** Do not drive it and do not charge it until the steps below are
+   done. Safe it: E-stop latched, logic battery disconnected, XT60 unplugged.
+2. **Treat the splice as live.** None of those three actions removes power from a splice on the
+   pack's leads. Unplugging the pack's own keyed connector isolates a splice made on the stock
+   harness side of it. A splice on the sealed pigtail itself cannot be de-energized at all. Do not
+   cut, unsolder or unwrap a splice while it is live, and keep tools from bridging the two leads.
+3. **Disconnect the spliced wire at its load end, not at the splice.** Insulate its free end at
+   once, because it is live, and tie it back so it cannot touch anything. Nothing then draws from
+   the pack.
+4. **Record what was done.** Photograph it, then write down which lead was spliced, where (pack
+   side or ECU side of the keyed connector), how it was joined, the wire gauge, whether there was
+   a fuse, what it fed, and when it was done. This is a failure-analysis entry for your
+   [final report](../course/final-report.md): *Observed, Subsystem, Evidence, Change, Outcome*.
+5. **Tell the instructor before anyone repairs it.** Students do not repair a cut or soldered pack
+   lead. The instructor decides whether the lead is re-terminated with a mating keyed connector or
+   the pigtail or pack is replaced. *(TODO, instructor: the repair policy and whether a spare pack
+   is available.)*
+6. **Rewire the loads to the barrier block**, as this section and
+   [builder's path Phase 8](builders-path.md#phase-8-wiring) describe, once the splice is dealt
+   with.
+7. **Check that the pack takes a charge.** Run the
+   [charge-path check](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable),
+   then charge fully with the stock charger. If the pack has been held flat it may not recover. If
+   it still will not charge, tell the instructor. Do not try a different charger.
+
 ## 3.2 Per-rail fuse and gauge table
 
 Fuse for the **stall** current, not the nominal draw, and size wire for the fuse.
@@ -1725,6 +1800,11 @@ Only after §3.6 and §3.7 pass.
 5. Measure the logic rail while someone forces a stock steering stall. **The logic rail must
    not sag.** If it does, your isolation is inadequate — add hold-up capacitance before
    continuing.
+6. **Run the charge-path check** from
+   [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable):
+   vehicle safed, XT60 unplugged, stock charger on the external port, and the pack-side XT60
+   reading must rise. If it does not, the charge path runs through MRider's switched branch.
+   Stop and report it ([§3.1](#keep-the-stock-pack-chargeable)).
 
 **Record sheet — rail measurements** · [how to read the Reference column](index.md#reference-and-yours)
 
@@ -1743,6 +1823,8 @@ Only after §3.6 and §3.7 pass.
 - [ ] Fuse table complete with measured values; every holder populated
 - [ ] Paralleled drive-motor stall current measured and confirmed **< 30 A/channel continuous** (MDDS30)
 - [ ] Three keyed taps installed; no stock wire cut
+- [ ] **No splice on the traction pack's leads**; every traction load hangs off the barrier block,
+      and the pack passes the charge-path check with MRider installed (§3.8 step 6)
 - [ ] E-stop hardwired in the traction path, latching, drops the MUX coil
 - [ ] MUX defaults to STOCK de-energized; verified 10× without chatter
 - [ ] All flyback diodes present and correctly oriented

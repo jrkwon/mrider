@@ -180,7 +180,8 @@ drill, M3 tap with a 2.5 mm drill, a 3D printer, and
 
 ## Phase 3 — tear down and measure
 
-Disconnect the battery first. Photograph every connector before you unplug it.
+Disconnect the battery first, at the pack's own keyed connector. Never cut or splice the pack's
+leads. Photograph every connector before you unplug it.
 Procedure: [step 2 §2.2](02-mechanical.md#22-teardown).
 
 Fill this table. The reference column is vehicle #1. Your vehicle may differ, and each row says
@@ -314,6 +315,12 @@ Procedure: [step 3](03-electrical.md). The whole vehicle on one drawing:
 **Two rails that never share a positive.** The stock pack drives the motors. The LiFePO₄ pack
 drives the logic. They meet at one ground point, at the motor driver.
 
+**The stock pack stays chargeable in place.** It is charged through the vehicle's external charge
+port with the vehicle's own charger, and that must still work with everything below installed. So
+**nothing is spliced onto the pack's leads**: every traction load hangs off the barrier block, and
+the charge port and the plug's approach stay clear.
+Rules and open questions: [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable).
+
 Wire in this order:
 
 1. **Traction adapter lead**, built on the bench as one piece:
@@ -351,6 +358,7 @@ Then test, in this order:
 | Continuity, battery disconnected | Traction `+` to logic `+` reads open. Relays at rest connect the stock controller to the motors | [§3.6](03-electrical.md#36-continuity-and-isolation-checks-before-any-power) |
 | Relay MUX on a current-limited supply | Rest is STOCK. Energize gives DBW. Logic loss gives STOCK. E-stop cuts traction. Ten cycles with no chatter | [§3.7](03-electrical.md#37-relay-mux-bench-test-procedure) |
 | First traction power-on, wheels off the ground | The stock remote drives the vehicle normally | [§3.8](03-electrical.md#38-first-power-on-of-the-traction-rail) |
+| Charge-path check, vehicle safed, XT60 unplugged | With the stock charger on the external port, the pack-side XT60 reading rises | [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable) |
 
 **This is as far as `main` takes you today.** The vehicle is fully fitted and still drives stock.
 

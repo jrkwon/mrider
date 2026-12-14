@@ -219,6 +219,102 @@ off this label; the table exists so that nobody has to squint at the photograph,
 distinct **standby/float** voltage is a lead-acid signature: lithium chemistries are not float
 charged, a 12 V LiFePO₄ ends at 14.6 V with no float stage, and a 3S LiPo tops out at 12.6 V.*
 
+### 3.1.2 Charging the traction pack, and keeping it chargeable
+
+*Added 2026-12-14.* Until this section existed, none of these pages said how the stock pack is
+charged. Teams wired MRider's loads straight onto the pack's leads, and those packs became hard to
+charge. **This section is the authoritative record for charging.** The build pages cite it and
+do not restate it.
+
+> [!IMPORTANT]
+> **The traction pack is charged in place, through the vehicle's own charge port, with the
+> vehicle's own charger. Nothing MRider adds may change that.**
+>
+> With MRider fully installed (bay lid fitted, mast on the lid, power box in the footwell), the
+> stock charger must plug into the external port and charge the pack. You should not have to
+> remove a panel, lift the lid, unplug a connector or take the pack out.
+
+**What is recorded:**
+
+| | | Source |
+|---|---|---|
+| **Where it is charged** | **In place.** An **external charge port** sits on the wall between the bay and the footwell, so the bay does not open to charge | [Order log V4 `D8`](../order-log.md), answered 2026-10-19 · [02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds) rule 1 |
+| **Removed to charge?** | **No.** The pack stays in the bay, in air. A VRLA vents under charge, so it is never charged inside a closed box | §3.1.1, the label's *"Do not charge in a sealed container"* |
+| **Charger** | **The vehicle's own 12 V charger**, supplied with the vehicle | Maker's spec sheet, [order log #1](../order-log.md#L1), recorded 2026-10-13 |
+| **What a correct charger delivers** | Cycle charge **14.4–15.0 V**, initial current **< 1.1 A**. Float **13.6–13.8 V** | The pack's label, §3.1.1 |
+| **Temperature** | **≤ 55 °C** | The pack's label, §3.1.1 |
+| **The pack's own leads** | A sealed pigtail ending in a keyed `.250` two-way receptacle. **Permanently live**, with no switch and no fuse upstream | [01-bom-sourcing §1.5](../build/01-bom-sourcing.md#15-connector-and-consumable-list) · [02-mechanical §2.2](../build/02-mechanical.md#22-teardown) |
+
+> [!WARNING]
+> **TODO (instructor): not recorded in this repository as of 2026-12-14**
+>
+> - **Charger:** model, output rating and its plug type. The spec sheet says only *"12 V charger"*.
+> - **Charge port:** its connector type.
+> - **Where the charge port's lead joins the traction circuit.** It could join on the pack side of
+>   the pack's keyed connector, or downstream of it on the stock harness. The teardown photograph
+>   shows a *"charge pigtail"* running between the pack and the stock controller
+>   ([02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds)), but nothing traces it electrically. **This
+>   is the open question that matters.** MRider puts its 25 A fuse, XT60 and E-stop contactor in
+>   the pack's `+` lead, upstream of the stock ECU
+>   ([03-electrical §3.1](../build/03-electrical.md#31-the-two-rails)). If the charge lead joins
+>   on the ECU side of that interception, charge current has to pass through MRider's switched
+>   branch: the pack would not charge with the E-stop latched or the XT60 unplugged. The
+>   charge-path check below detects this case. Fixing it is a design decision and is left open
+>   here.
+> - **Whether the stock 10 A protector is in the charge path.**
+> - **The maker's procedure:** charge time, what the charger's indicator means, whether the
+>   vehicle's power switch must be off while charging, and the longest a charger may stay
+>   connected.
+
+**The rules.** These apply to every team now and to every future revision of the design.
+
+1. **Chargeable without disassembly.** This is the requirement stated in the box above, and it is
+   the test any wiring change must pass.
+2. **Never splice into the pack's leads, the pack's pigtail or the charge-port lead.** That means
+   no cutting, stripping, soldering, piggy-back spades, T-taps or insulation-displacement
+   connectors, and no second wire under an existing terminal. These leads are always live and have
+   no fuse upstream. A load spliced there is unfused, the E-stop cannot cut it, and unplugging the
+   XT60 does not remove it.
+3. **Connect loads only at MRider's distribution point.** That point is the barrier block. MRider's
+   traction adapter lead mates with the pack's own keyed connector and runs through the 25 A fuse,
+   the XT60 and the E-stop contactor to reach it
+   ([03-electrical §3.1](../build/03-electrical.md#31-the-two-rails)). Nothing connects upstream
+   of the fuse. Connected this way, every load is fused, the E-stop cuts it, unplugging the XT60
+   removes it, and it is **off the pack whenever the vehicle is safed**, so it cannot drain the
+   pack between sessions.
+4. **Charge with the vehicle safed:** E-stop latched, logic battery disconnected, nobody operating
+   the vehicle, and the charger unplugged before the vehicle moves. If the pack will not charge
+   in that state, **do not work around it** by releasing the E-stop or bridging the XT60 or the
+   contactor. Stop and tell the instructor: it is the open case in the TODO above.
+5. **Keep the port and the plug's approach clear.** The bay lid stops at the rim on every edge,
+   the MDDS30 is not mounted in the plug's approach, and no cable is routed across the port
+   ([02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds) rule 1).
+6. **Each pack is charged only by its own charger.** The logic pack's `SLC 1202` (14.6 V, 2 A,
+   [BOM #11](bom.md)) is not a VRLA charger, and 2 A exceeds this pack's < 1.1 A initial-current
+   limit. The stock charger is not a LiFePO₄ charger.
+7. **The vent stays open.** The bay is a thermal enclosure once the lid is on, and the vent over
+   the controller is also where the charging pack breathes.
+
+**Charge-path check.** Run this at
+[03-electrical §3.8](../build/03-electrical.md#38-first-power-on-of-the-traction-rail), and again
+after any change to the traction harness:
+
+1. Safe the vehicle: E-stop latched, logic battery disconnected. Then **unplug the XT60**, which
+   isolates all of MRider's traction branch from the pack.
+2. Meter the XT60's **pack-side** half, `+` to `−`. Its contacts are live and recessed, so probe
+   with care. Note the resting reading.
+3. Connect the stock charger to the external charge port.
+4. **Pass:** the reading rises above the resting reading, toward the cycle-charge band in
+   §3.1.1. **Fail:** it does not rise. Either the charge path runs through MRider's switched
+   branch, or something upstream is damaged. Disconnect the charger, plug nothing back in, and
+   report it.
+
+The check confirms only that charge current reaches the pack. It says nothing about the charger's
+end-of-charge behavior, which is on the TODO list above.
+
+**If your team has already spliced into the pack's leads**, follow the remediation steps in
+[03-electrical §3.1](../build/03-electrical.md#if-your-team-already-spliced-into-the-packs-leads).
+
 ### 3.2 OEM motor voltage configuration (critical)
 
 "24 V" ride-ons are built two ways, and it changes how the driver's B+ and

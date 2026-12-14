@@ -643,6 +643,8 @@ Following mrover's connector-tap approach (`vehicle_setup.md:5-23`), three inlin
 
 All three are keyed inline connectors so the stock wiring is restorable without cutting. Unplug the three taps and the vehicle is factory-stock.
 
+**The power tap is the only place MRider meets the traction pack.** It mates with the pack's own keyed connector. Nothing is spliced onto the pack's leads or the charge-port lead, and the pack is still charged in place through the vehicle's external charge port ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)). *Open as of 2026-12-14:* where the charge-port lead joins the circuit, and so whether this tap's fuse, XT60 and contactor sit in the charge path.
+
 ---
 
 ## 12. Numeric interface contract

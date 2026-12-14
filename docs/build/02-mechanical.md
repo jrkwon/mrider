@@ -51,7 +51,11 @@ in person. Specifically confirm:
 > **Disconnect the battery before disassembly**
 >
 > The traction pack is live at the motor terminals even with the vehicle "off" on many
-> ride-on models. Pull the pack or the main fuse first.
+> ride-on models. Pull the pack or the main fuse first. On this vehicle that means unplugging the
+> pack's own keyed connector, by its housing.
+> **Never cut or splice the pack's leads to isolate it**, here or later. The pack is charged in
+> place through the vehicle's external charge port, and it has to stay chargeable that way
+> ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
 
 ## 2.2 Teardown
 
@@ -584,7 +588,9 @@ mechanically, it just needs a secure, ventilated place to sit.
 >    on the wall between the bay and the footwell**, so the bay never has to be opened to charge —
 >    *as long as nothing covers that port*. Overhang the footwell edge and the charge port ends up
 >    buried under a plate with a mast bolted to it. The same applies on the floor: **do not park the
->    MDDS30 in the plug's approach.**
+>    MDDS30 in the plug's approach.** The full set of charging rules, including *never splice the
+>    pack's leads*, is in
+>    [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable).
 > 2. **Put the vent opening directly over the controller.** The bay is now a thermal enclosure and
 >    needs venting anyway — and the **controller's top is flat and flush with the rim**, which would
 >    otherwise mean the lid lands on it. A controller is an electronic part, not a structural one.
@@ -959,6 +965,9 @@ controller at the right rear where the vent must go.
 Before moving to electrical, satisfy yourself that this is still a stock vehicle underneath:
 
 - [ ] No stock harness wire has been **cut** — all interception is at inline connectors
+- [ ] Nothing is spliced onto the traction pack's leads or the charge-port lead, and the charge
+      port and the plug's approach are clear, so the pack still charges in place
+      ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable))
 - [ ] All removed trim and fasteners are bagged, tagged, and photographed
 - [ ] The stock steering path still functions mechanically if the gearmotor is unbolted
 - [ ] You can describe, out loud, how to return this vehicle to factory condition

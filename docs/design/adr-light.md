@@ -57,6 +57,8 @@ to hand, the parts the full design already bought make a coil version with no lo
 contactor #8a in the `+` lead, its coil fed from the traction pack through button #8b. That is an
 E-stop again in everything but name, which is fine; it is just more than this variant asks for.
 
+**Placing the switch must not cost the pack its charge path.** The traction pack is charged in place through the vehicle's external charge port, and the switch goes into MRider's traction adapter lead, never spliced into the pack's own leads ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)). Where the charge-port lead joins the circuit is open as of 2026-12-14. If it joins downstream of the switch, the pack charges only with the switch closed, and that has to be known before this variant is built.
+
 ## What this waives, stated plainly
 
 **D3 was adopted on the condition that a human can take the vehicle back with the firmware dead**

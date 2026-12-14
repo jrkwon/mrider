@@ -168,7 +168,9 @@ changed, whether it worked. Include failures you **did not** fix, and say why.
 **The day before**
 
 - [ ] Full dry run, end to end, on the actual course
-- [ ] Batteries charged: vehicle pack, **logic battery**, laptop, **RC transmitter**
+- [ ] Batteries charged: vehicle pack, **logic battery**, laptop, **RC transmitter**. The vehicle
+      pack is charged in place through its external charge port
+      ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable))
 - [ ] Reproduction package committed and pushed
 - [ ] Slides done
 - [ ] Someone else has run your package from the README alone

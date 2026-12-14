@@ -233,6 +233,8 @@ logic rail** with its own battery and DC-DC conversion, from day one rather than
 retrofit — motor transients must not reset the controller that holds the safety supervisor.
 This replaces the Pixhawk power module's role in the superseded design.
 
+**Charging.** The diagram shows supply, not charging. The traction pack is charged **in place**, through the vehicle's external charge port, with the stock charger and the vehicle safed. Every MRider traction load connects downstream of the E-stop contactor, at the barrier block, and **never by a splice onto the pack's leads**, so the pack stays chargeable without opening the bay ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)). The logic pack is charged with its own charger ([BOM #11](bom.md)).
+
 ---
 
 ## 6. Timing / heartbeat contract
