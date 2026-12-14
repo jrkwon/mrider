@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1470" width="1180" height="1470" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <title>Bench breadboard layout, drawn to a real 400-point half-size board</title>
-<desc>Three 400-point half-size breadboards, 30 columns by 10 rows plus four power rails. Board A carries the Teensy 4.1 straddling the centre channel, with rail-bridge jumpers taking its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns and 4.7k on the I2C columns. Board B carries the two Hall latches, board C the AS5600.</desc>
+<desc>Three 400-point half-size breadboards, 30 columns by 10 rows plus four power rails. Board A carries the Teensy 4.1 straddling the center channel, with rail-bridge jumpers taking its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns and 4.7k on the I2C columns. Board B carries the two Hall latches, board C the AS5600.</desc>
 <defs><marker id="ab2" markerWidth="10" markerHeight="10" refX="9" refY="3.2" orient="auto"><path d="M0,0 L0,6.4 L9,3.2 z" fill="#1d4ed8"/></marker></defs>
 <rect width="1180" height="1470" fill="#ffffff"/>
 <text x="24" y="34" font-size="20" font-weight="bold" fill="#0f172a">Bench layout — drawn to a real 400-point half-size board</text>
@@ -1346,7 +1346,7 @@
 <text x="898" y="200" font-size="11.5" fill="#1d4ed8">10 kΩ from the coil node, 2.7 kΩ</text>
 <text x="898" y="217" font-size="11.5" fill="#1d4ed8">on to GND. The junction is the pin.</text>
 <text x="898" y="241" font-size="11.5" fill="#1d4ed8">High while the authority chain is</text>
-<text x="898" y="258" font-size="11.5" fill="#1d4ed8">energised. Pressed, broken wire,</text>
+<text x="898" y="258" font-size="11.5" fill="#1d4ed8">energized. Pressed, broken wire,</text>
 <text x="898" y="275" font-size="11.5" fill="#1d4ed8">blown coil fuse, dead logic pack</text>
 <text x="898" y="292" font-size="11.5" font-weight="bold" fill="#1e3a8a">all read low.</text>
 <text x="898" y="307" font-size="11" font-weight="bold" fill="#b91c1c">METER IT before it touches the pin.</text>

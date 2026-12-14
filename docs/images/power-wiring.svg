@@ -75,7 +75,7 @@
   <text x="892" y="210" font-size="11" fill="#9a3412">MUX breaks both motor conductors. <tspan font-weight="bold">It disagreed</tspan></text>
   <text x="892" y="226" font-size="11" font-weight="bold" fill="#9a3412">with itself. The pole count settles it: four.</text>
 
-  <text x="876" y="240" font-size="10.5" fill="#7f1d1d"><tspan font-weight="bold">87 is normally OPEN</tspan> — closed only while the coil is energised.</text>
+  <text x="876" y="240" font-size="10.5" fill="#7f1d1d"><tspan font-weight="bold">87 is normally OPEN</tspan> — closed only while the coil is energized.</text>
 
   <text x="44" y="258" font-size="12" fill="#7f1d1d"><tspan font-weight="bold">Both forks are fed together — a TEE, not a changeover.</tspan> One master cut: opening the contactor kills the driver <tspan font-weight="bold">and the stock ECU</tspan>. Choosing between them is row 2.</text>
 
@@ -104,7 +104,7 @@
   <text x="425" y="364" font-size="11" fill="#6b21a8" text-anchor="middle">2 poles per motor circuit</text>
   <text x="425" y="384" font-size="10.5" fill="#6b21a8" text-anchor="middle">K1·K2 steering · K3·K4 drive</text>
   <text x="425" y="404" font-size="10.5" fill="#6b21a8" text-anchor="middle">which lead is which: §3.4</text>
-  <text x="425" y="428" font-size="11" font-weight="bold" fill="#7e22ce" text-anchor="middle">de-energised = 87a = STOCK</text>
+  <text x="425" y="428" font-size="11" font-weight="bold" fill="#7e22ce" text-anchor="middle">de-energized = 87a = STOCK</text>
   <text x="425" y="446" font-size="10.5" fill="#7e22ce" text-anchor="middle">coils: see relay-driver board</text>
 
   <g stroke="#b91c1c" stroke-width="6" fill="none">
@@ -128,13 +128,13 @@
   <text x="892" y="450" font-size="11.5" font-weight="bold" fill="#991b1b">its own body diodes.</text>
 
   <text x="44" y="488" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">The fuse goes AT the pack, not at the load.</tspan> It protects everything downstream and nothing upstream, so the unprotected stub is</text>
-  <text x="44" y="507" font-size="12.5" fill="#7f1d1d">a few centimetres of lead. <tspan font-weight="bold">Panel holder, labelled, location recorded</tspan> — a fuse nobody can find is a fuse nobody checks, and a blown</text>
+  <text x="44" y="507" font-size="12.5" fill="#7f1d1d">a few centimeters of lead. <tspan font-weight="bold">Panel holder, labeled, location recorded</tspan> — a fuse nobody can find is a fuse nobody checks, and a blown</text>
   <text x="44" y="526" font-size="12.5" fill="#7f1d1d">one then reads as a dead controller.</text>
 
   <text x="44" y="556" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">One motor branch IS fused: steering.</tspan> Its tap is AWG 20 behind the 25 A fuse, and the MDDS30 has no</text>
   <text x="44" y="575" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">settable current limit.</tspan> Inline fuse between the driver's Left output and the relay. Corrected 2026-11-10.</text>
 
-  <text x="44" y="605" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">The steering motor is on the traction rail on purpose</tspan> — so an E-stop de-energises it and the column freewheels. On the logic rail it</text>
+  <text x="44" y="605" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">The steering motor is on the traction rail on purpose</tspan> — so an E-stop de-energizes it and the column freewheels. On the logic rail it</text>
   <text x="44" y="624" font-size="12.5" fill="#7f1d1d">would brown out the Teensy on a stall, and leave a live actuator after an emergency stop. <tspan font-weight="bold">Do not "improve" this.</tspan></text>
 
   <!-- ============ LOGIC ============ -->

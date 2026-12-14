@@ -103,7 +103,7 @@ timestamp** is what that is read from, so a pushed commit alone is not a submiss
 | | |
 |---|---|
 | **3** | Every block carries real, complete output, and it **corroborates the Measurements block** |
-| **2** | Present but thin — trimmed to the one good line, or summarised instead of pasted |
+| **2** | Present but thin — trimmed to the one good line, or summarized instead of pasted |
 | **1** | Present but does not support the claim: the output disagrees with the report's own numbers, or has clearly been retyped |
 | **0** | Assertions only |
 

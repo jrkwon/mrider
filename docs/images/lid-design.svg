@@ -154,8 +154,8 @@
   <text x="662" y="578" font-size="11.5" fill="#166534">Four pieces stack in a <tspan font-weight="bold">320 × 860</tspan> column of the 600 × 1200 board,</text>
   <text x="662" y="595" font-size="11.5" fill="#166534">so 280 × 1200 of offcut survives for enclosure backing and test cuts.</text>
 
-  <text x="662" y="624" font-size="12" font-weight="bold" fill="#14532d">If the cut comes out a millimetre proud, sand it.</text>
-  <text x="662" y="642" font-size="11.5" fill="#166534">A millimetre undersize is harmless — the rim is 10–20 mm wide, so the</text>
+  <text x="662" y="624" font-size="12" font-weight="bold" fill="#14532d">If the cut comes out a millimeter proud, sand it.</text>
+  <text x="662" y="642" font-size="11.5" fill="#166534">A millimeter undersize is harmless — the rim is 10–20 mm wide, so the</text>
   <text x="662" y="659" font-size="11.5" fill="#166534">lid still bears. Oversize is the only error that stops it dropping in.</text>
 
   <line x1="662" y1="676" x2="1136" y2="676" stroke="#bbf7d0" stroke-width="1.5"/>

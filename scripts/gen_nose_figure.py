@@ -136,7 +136,7 @@ e(f'  <line x1="{AX_X0}" y1="{AX_Y-56}" x2="{AX_X0}" y2="{AX_Y+56}" stroke="#0f1
 e(f'  <text x="{AX_X0}" y="{AX_Y+76}" font-size="11.5" font-weight="bold" fill="#0f172a" '
   'text-anchor="middle">axle</text>')
 e(f'  <text x="{AX_X0}" y="{AX_Y+91}" font-size="11.5" font-weight="bold" fill="#0f172a" '
-  'text-anchor="middle">centre</text>')
+  'text-anchor="middle">center</text>')
 e(f'  <text x="{AX_X1+26}" y="{AX_Y+5}" font-size="11.5" fill="#475569">radius, mm</text>')
 
 # ticks that matter, alternating above/below so labels never collide
@@ -341,7 +341,7 @@ for col, name, body in files:
     yy += 48
 
 e(f'  <text x="652" y="{P3Y+218}" font-size="12.5" font-weight="bold" fill="#991b1b">'
-  'The carrier could be modelled because the hub was measured first.</text>')
+  'The carrier could be modeled because the hub was measured first.</text>')
 e(f'  <text x="652" y="{P3Y+238}" font-size="11.5" fill="#7f1d1d">'
   'It still cost four wasted prints, because the first hub figure came off a wire</text>')
 e(f'  <text x="652" y="{P3Y+256}" font-size="11.5" fill="#7f1d1d">'

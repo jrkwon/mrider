@@ -46,7 +46,7 @@ bash scripts/lab.sh grade 1 --zips ~/Downloads/lab1
 ```
 
 **Grade the archive, not the branch.** The LMS upload is the authoritative submission, so `--zips`
-checks the artefact that actually counts. The archive is cut from the commit with `git archive`, so
+checks the artifact that actually counts. The archive is cut from the commit with `git archive`, so
 it agrees with the branch unless someone has gone out of their way.
 
 `--roster course/roster-2026-fall.txt` runs identical checks against git instead. It is the faster

@@ -152,7 +152,7 @@ The test that could not be done on a stand:
 5. Repeat at least three times — straight, mid-left-turn, mid-right-turn.
 
 **Record sheet — E-stop under motion** — *a worksheet: three trials of the same test. The
-acceptance criterion is the behaviour column and the note below, not a reference per trial.*
+acceptance criterion is the behavior column and the note below, not a reference per trial.*
 
 | Trial | Condition | Speed (m/s) | Coast-down distance (m) | Hand-steer force at rim (N) | Behavior |
 |---|---|---|---|---|---|
@@ -204,7 +204,7 @@ stands for the whole checklist.
 
 - [ ] **X/D slider on the back set to X.** D mode reorders the axes wholesale, and a pad in D mode
       looks exactly like a broken teleop node.
-- [ ] **Each pad stays with its own 2.4 GHz dongle.** Keep them bagged and labelled as pairs
+- [ ] **Each pad stays with its own 2.4 GHz dongle.** Keep them bagged and labeled as pairs
       ([order log #15](../order-log.md#L15)).
 - [ ] **Batteries** in, and the pad powers up and pairs with its dongle.
 - [ ] **Read the map.** Start the launch above, then in a second terminal run
@@ -263,7 +263,7 @@ The point of this whole architecture, verified with the vehicle moving. Priority
 
 Also verify under motion:
 
-- [ ] **Command loss:** kill the shim while moving → throttle → 0, steering **centres, then de-energises** ([failsafe row 1](../design/safety.md#2-failsafe-matrix))
+- [ ] **Command loss:** kill the shim while moving → throttle → 0, steering **centers, then de-energizes** ([failsafe row 1](../design/safety.md#2-failsafe-matrix))
 - [ ] **RC loss:** power off the transmitter while moving → Teensy enters `ESTOP`
 - [ ] **USB loss:** unplug the Teensy while moving → **the vehicle stops** (`ESTOP`: throttle
       zeroed, steering centered). Autonomy safe-stops. Note this is the *opposite* of the older design, where

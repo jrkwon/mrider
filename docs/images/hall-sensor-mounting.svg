@@ -2,7 +2,7 @@
      font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
   <title>Mounting the two Hall latches — package, spacing, air gap and wiring</title>
   <desc>Four panels. Top left: the TO-92 package, its three leads and which face senses. Top
-  middle: the pair printed into one bracket at 6.80 mm centres with both flat faces turned toward
+  middle: the pair printed into one bracket at 6.80 mm centers with both flat faces turned toward
   the magnets. Top right: a radial section showing the sensor standing 1 to 3 mm off the magnet
   track. Bottom: the wiring — supply and ground shared, two open-drain outputs pulled up to 3.3 V,
   four conductors to the Teensy — and the three rules that decide whether it works.</desc>

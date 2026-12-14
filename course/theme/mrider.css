@@ -8,11 +8,11 @@
  * list.
  *
  * NOTE ON FIDELITY: the source deck was read through the Drive text export,
- * which carries no fonts, colours, or master layouts. Type scale and spacing
+ * which carries no fonts, colors, or master layouts. Type scale and spacing
  * here are reconstructed; the palette is the official University of Michigan
  * Blue/Maize, which is a defensible default rather than a match. To make this
  * exact, drop the original deck at course/reference/template.pptx and its
- * ppt/theme/theme1.xml gives the real typeface and colour values.
+ * ppt/theme/theme1.xml gives the real typeface and color values.
  *
  * Classes:
  *   <!-- _class: title   -->  course title + presenter block
@@ -38,10 +38,10 @@ section {
   width: 1280px;
   height: 720px;
   padding: 56px 72px 64px;
-  /* Marp's default theme centres content vertically, which on a heading-plus-
+  /* Marp's default theme centers content vertically, which on a heading-plus-
      body slide leaves a large gap above the title and strands the content in
      the middle. Anchor to the top so headings sit consistently across slides;
-     the .title/.section/.quote classes re-centre themselves explicitly. */
+     the .title/.section/.quote classes re-center themselves explicitly. */
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

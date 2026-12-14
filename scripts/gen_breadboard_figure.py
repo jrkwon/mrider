@@ -97,7 +97,7 @@ Cc_t=(1082,1102); Cc_b=(1376,1398); C_A=[1136,1156,1176,1196,1216]; C_F=[1256,12
 e(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">')
 e('<title>Bench breadboard layout, drawn to a real 400-point half-size board</title>')
 e('<desc>Three 400-point half-size breadboards, 30 columns by 10 rows plus four power rails. '
-  'Board A carries the Teensy 4.1 straddling the centre channel, with rail-bridge jumpers taking '
+  'Board A carries the Teensy 4.1 straddling the center channel, with rail-bridge jumpers taking '
   'its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns and 4.7k on '
   'the I2C columns. Board B carries the two Hall latches, board C the AS5600.</desc>')
 e('<defs><marker id="ab2" markerWidth="10" markerHeight="10" refX="9" refY="3.2" orient="auto"><path d="M0,0 L0,6.4 L9,3.2 z" fill="#1d4ed8"/></marker></defs>')
@@ -194,7 +194,7 @@ e('<text x="898" y="176" font-size="13.5" font-weight="bold" fill="#1e3a8a">E-ST
 e('<text x="898" y="200" font-size="11.5" fill="#1d4ed8">10 kΩ from the coil node, 2.7 kΩ</text>')
 e('<text x="898" y="217" font-size="11.5" fill="#1d4ed8">on to GND. The junction is the pin.</text>')
 e('<text x="898" y="241" font-size="11.5" fill="#1d4ed8">High while the authority chain is</text>')
-e('<text x="898" y="258" font-size="11.5" fill="#1d4ed8">energised. Pressed, broken wire,</text>')
+e('<text x="898" y="258" font-size="11.5" fill="#1d4ed8">energized. Pressed, broken wire,</text>')
 e('<text x="898" y="275" font-size="11.5" fill="#1d4ed8">blown coil fuse, dead logic pack</text>')
 e('<text x="898" y="292" font-size="11.5" font-weight="bold" fill="#1e3a8a">all read low.</text>')
 e('<text x="898" y="307" font-size="11" font-weight="bold" fill="#b91c1c">METER IT before it touches the pin.</text>')
@@ -296,7 +296,7 @@ panel(24,376,1132,300,'#f8fafc','#94a3b8','Prove it in this order — each step 
 panel(24,706,1132,186,'#fef2f2','#ef4444','Before a single wire goes in','#991b1b',[
  '<tspan font-weight="bold">The TO-92 pin order is not guessable.</tspan> Reversed V<tspan font-size="9">CC</tspan>/GND destroys the part — that is what the fourteen spares are for, and it is',
  '~a far cheaper lesson on a breadboard than on a soldered board. <tspan font-weight="bold">Bend the legs out to 2.54 mm</tspan> before inserting.',
- '<tspan font-weight="bold">Keep them in the labelled bag until each one is fitted.</tspan> TI marks a TO-92 body with an abbreviated code, so loose parts are',
+ '<tspan font-weight="bold">Keep them in the labeled bag until each one is fitted.</tspan> TI marks a TO-92 body with an abbreviated code, so loose parts are',
  '~unidentifiable and <tspan font-weight="bold">BC looks exactly like AG</tspan>.',
  '<tspan font-weight="bold">Beep the three boards\' − rails together before powering up.</tspan> A missing ground reads as a dead sensor, and on the vehicle',
  '~this same joint becomes the star ground at the motor driver.',

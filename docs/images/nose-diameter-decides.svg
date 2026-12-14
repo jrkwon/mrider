@@ -22,7 +22,7 @@
   <line x1="120" y1="236" x2="1140" y2="236" stroke="#0f172a" stroke-width="2.4" marker-end="url(#ar)"/>
   <line x1="120" y1="180" x2="120" y2="292" stroke="#0f172a" stroke-width="3"/>
   <text x="120" y="312" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">axle</text>
-  <text x="120" y="327" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">centre</text>
+  <text x="120" y="327" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">center</text>
   <text x="1146" y="241" font-size="11.5" fill="#475569">radius, mm</text>
   <line x1="748.2" y1="228" x2="748.2" y2="170" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3"/>
   <circle cx="748.2" cy="236" r="4.5" fill="#b45309"/>
@@ -111,7 +111,7 @@
   <text x="652" y="1042" font-size="11.5" fill="#334155">the kingpin cap. Finished except STACK_H.</text>
   <text x="652" y="1072" font-size="12.5" font-family="DejaVu Sans Mono, monospace" font-weight="bold" fill="#b91c1c">cad/drive_encoder_bracket.scad</text>
   <text x="652" y="1090" font-size="11.5" fill="#334155">DOES NOT EXIST. Nothing in cad/ contains a nose dimension.</text>
-  <text x="652" y="1132" font-size="12.5" font-weight="bold" fill="#991b1b">The carrier could be modelled because the hub was measured first.</text>
+  <text x="652" y="1132" font-size="12.5" font-weight="bold" fill="#991b1b">The carrier could be modeled because the hub was measured first.</text>
   <text x="652" y="1152" font-size="11.5" fill="#7f1d1d">It still cost four wasted prints, because the first hub figure came off a wire</text>
   <text x="652" y="1170" font-size="11.5" fill="#7f1d1d">wrap and was 2.3 mm high. N1 off a photograph would be the same mistake.</text>
 </svg>

@@ -169,11 +169,11 @@
 
   <rect x="636" y="608" width="470" height="48" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
   <text x="650" y="627" font-size="11.5" font-weight="bold" fill="#991b1b">Relay MUX = FOUR 5-pin SPDT per vehicle, not two DPDT ⑤</text>
-  <text x="650" y="644" font-size="10.5" fill="#7f1d1d">two poles per motor × two motors. De-energised = STOCK, always.</text>
+  <text x="650" y="644" font-size="10.5" fill="#7f1d1d">two poles per motor × two motors. De-energized = STOCK, always.</text>
 
   <rect x="636" y="668" width="470" height="48" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
   <text x="650" y="687" font-size="11.5" font-weight="bold" fill="#14532d">Every coil runs off the LOGIC battery, so logic dead = STOCK + traction cut</text>
-  <text x="650" y="704" font-size="10.5" fill="#166534">De-energise-to-safe, and it is free: it falls out of where the coils are fed from.</text>
+  <text x="650" y="704" font-size="10.5" fill="#166534">De-energize-to-safe, and it is free: it falls out of where the coils are fed from.</text>
 
   <!-- ============ FINDINGS ============ -->
   <rect x="24" y="750" width="1192" height="304" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
@@ -187,7 +187,7 @@
   <text x="44" y="912" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#15803d">⑥ DECIDED</tspan> — the E-stop contactor coil runs off the <tspan font-weight="bold">LOGIC battery</tspan>. On the traction pack it would <tspan font-weight="bold">chatter during a stall brownout</tspan> — sag drops the coil, which cuts traction, which restores the sag. Cost: no logic battery ⇒ the car is dead, not a stock toy.</text>
   <text x="44" y="934" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#15803d">⑦ DECIDED</tspan> — <tspan font-weight="bold">UBEC A carries the Teensy alone; UBEC B carries the receiver and the MUX. The driver powers its own logic from B+.</tspan> Split by authority layer: a UBEC A failure must not take out the override that exists to survive the Teensy.</text>
   <text x="44" y="956" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#1d4ed8">⑧ ADDED 2026-10-28</tspan> — <tspan font-weight="bold">the E-stop sense wire.</tspan> dbw §10.3 has always had E-stop as a transition in, and &#8220;E-stop released + RC arm&#8221;</text>
-  <text x="58" y="973" font-size="12" fill="#334155">as the only way out, with no wire ever specified. Both coils run through the NC contacts, so resetting the button re-energises both at once while</text>
+  <text x="58" y="973" font-size="12" fill="#334155">as the only way out, with no wire ever specified. Both coils run through the NC contacts, so resetting the button re-energizes both at once while</text>
   <text x="58" y="990" font-size="12" fill="#334155">the Teensy — which never noticed — is still commanding. <tspan font-weight="bold">Hardware owns stopping; firmware owns not restarting by accident.</tspan></text>
   <text x="44" y="1012" font-size="12" fill="#334155"><tspan font-weight="bold" fill="#1d4ed8">⑨ ADDED 2026-11-16</tspan> — <tspan font-weight="bold">the IMU is on the Teensy, not the laptop</tspan>: second I²C bus, pins 17/16. Its own bus, so a hung IMU cannot take the steering angle with it.</text>
   <text x="44" y="1038" font-size="12" font-weight="bold" fill="#15803d">None of these is expensive to fix now. All of them are expensive to find at Stage 2 with thirteen students waiting.</text>

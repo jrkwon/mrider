@@ -51,7 +51,7 @@ fi
 
 # Chromium runs sandboxed by default and fails inside containers and some CI
 # images. Only relax that when we are actually root, where the sandbox cannot
-# initialise anyway - never on a normal desktop session.
+# initialize anyway - never on a normal desktop session.
 MARP_ENV=()
 if [ "$(id -u)" = "0" ]; then
     MARP_ENV=(env CHROME_PATH="${CHROME_PATH:-}" MARP_USER=root:root:root)

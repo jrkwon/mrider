@@ -172,7 +172,7 @@ flowchart LR
   `timestamp, throttle, steer, steer_angle`); MRider extends it with mode and faults.
 - The B-MROVER `WHEEL_DISTANCE` → `/rover` path (`mavlink_bridge.py:231-260`) is **not**
   reused; note in particular its runtime min/max auto-ranging (`:47-50`, `:243-250`), which
-  rescales past values and makes boot centre arbitrary (F4).
+  rescales past values and makes boot center arbitrary (F4).
 
 ---
 
@@ -221,7 +221,7 @@ The MUX moves override out of firmware and into wiring, which is a *stronger* gu
 the software override the superseded PX4 design relied on. The trade: through the MUX,
 override commands raw **effort**, open-loop, rather than an angle. That is acceptable for an
 emergency mode — and it is what B-MROVER does in *normal* operation (F2) — but it is a
-behavioral change to be re-analysed, not assumed.
+behavioral change to be re-analyzed, not assumed.
 
 **E-stop semantics.** The E-stop cuts **traction power only**, and works with the laptop
 powered off and the Teensy hung. The steering column is non-self-centering, so which rail the

@@ -212,7 +212,7 @@ Teensy over I²C**. The firmware publishes `sensor_msgs/Imu` on `/imu/data` over
 >   holds the safety supervisor. The rule that keeps that acceptable is in
 >   [build step 4](../build/04-firmware.md#bring-up-the-imu): an IMU read may never delay the
 >   steering loop, and is covered by [FMEA row 13](safety.md#7-fmea-lightweight).
-> - **The IMU has to sit within an I²C cable of the Teensy** — a few tens of centimetres. It can
+> - **The IMU has to sit within an I²C cable of the Teensy** — a few tens of centimeters. It can
 >   no longer be placed wherever the vibration is lowest and reached by a USB lead.
 >
 > **Open as of 2026-11-16.** Whether the breakout in hand carries its own pull-ups on SDA/SCL
@@ -285,8 +285,8 @@ carry the sensor-selection weight.
 >
 > **A 1.0–1.2 m mast does not belong on a 47 cm tall, 56 cm wide, 10 kg chassis.** With
 > ~6 kg of equipment already riding high on the plate, a mast that tall puts the combined
-> centre of mass well above the roofline on a track of only ~46 cm. That is a tip-over
-> risk in exactly the manoeuvre the vehicle performs most — a full-lock turn.
+> center of mass well above the roofline on a track of only ~46 cm. That is a tip-over
+> risk in exactly the maneuver the vehicle performs most — a full-lock turn.
 >
 > **Mast total height is now ~0.65 m**, giving roughly 0.55 m for the camera and LiDAR
 > above the plate. Every height figure below should be read against that.
@@ -304,7 +304,7 @@ carry the sensor-selection weight.
 > **Mast and plate materials decided — 2026-10-19**
 >
 > This section says *"mast"* throughout without ever saying what it is made of. It is **2020
-> aluminium extrusion**, ~0.7 m: a printed tube of that length delaminates under bending, and the
+> aluminum extrusion**, ~0.7 m: a printed tube of that length delaminates under bending, and the
 > rigidity requirement below is this section's own. The **T-slot** also makes the camera and LiDAR
 > heights adjustable without reprinting a bracket, which matters because both are re-calibrated at
 > [step 6](../build/06-bench-test.md) regardless.
@@ -315,9 +315,9 @@ carry the sensor-selection weight.
 >
 > **The geometry is still unmeasured.** [V4 in the Order Log](../order-log.md) carries the
 > measurement set, including the question that decides whether the mast may bolt to the seat holes
-> at all: whether those bolts thread into a **metal frame or into moulded body plastic**.
+> at all: whether those bolts thread into a **metal frame or into molded body plastic**.
 >
-> **And the answer came back plastic — 2026-10-19.** The seat bolts thread into the moulded body,
+> **And the answer came back plastic — 2026-10-19.** The seat bolts thread into the molded body,
 > not a steel frame, so the mast stands on a **250 mm fore-aft base rail** that turns its moment
 > into a push-pull couple, on a plate that extends past the bolt pattern to bear on the tub shell.
 > The arithmetic is in [02-mechanical §2.7.2](../build/02-mechanical.md#272-the-layout-and-the-cut-plan):
@@ -338,7 +338,7 @@ carry the sensor-selection weight.
 >
 > The cost is camera height, ~390 mm instead of ~550 mm. That is acceptable because this section's
 > own concern is that a policy trained at one height does not transfer — which is an argument for
-> **recording** the height, not for maximising it. **Record the final figures in
+> **recording** the height, not for maximizing it. **Record the final figures in
 > [calibration.md](calibration.md)** before the first behavior-cloning capture.
 >
 > ![Mast layout: LiDAR on a printed cap at the top of a 500 mm post with a clear scan plane, camera on a 150 mm forward boom below it, on a 250 mm base rail bolted through the plywood plate](../images/sensor-mast-layout.svg)

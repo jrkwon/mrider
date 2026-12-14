@@ -19,12 +19,12 @@ arbitrary — each covers the other's blind spot.
 
 | | Camera | 2D LiDAR |
 |---|---|---|
-| Measures | Colour and texture, projected | Range, directly |
+| Measures | Color and texture, projected | Range, directly |
 | Depth | Not directly (mono) | Metric, per beam |
 | Field of view | Narrow-ish, forward | Typically 360° |
 | Sees in the dark | No | Yes |
 | Sees glass, black surfaces | Yes | Poorly or not at all |
-| Sees lane markings, signs, colour | Yes | No |
+| Sees lane markings, signs, color | Yes | No |
 | Data rate | High (megapixels × fps) | Low (a few hundred ranges × scan rate) |
 | Good for | Behavior cloning, classification | Mapping, obstacle avoidance, localization |
 

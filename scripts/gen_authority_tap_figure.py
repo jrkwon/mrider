@@ -198,7 +198,7 @@ def build():
                            "gender opposite to the thing it mates", 18, "bold"))
     out.append(
         f'<text x="24" y="58" font-size="12.5" fill="#475569">'
-        f'<tspan font-weight="bold" fill="{STOCK}">Grey = the vehicle\u2019s own parts.</tspan>'
+        f'<tspan font-weight="bold" fill="{STOCK}">Gray = the vehicle\u2019s own parts.</tspan>'
         f'<tspan font-weight="bold" fill="{NEW}">  Green = what MRider buys.</tspan>'
         f'<tspan font-weight="bold" fill="{DRIVER}">  Purple = the motor driver.</tspan>'
         f'  Coil off \u2192 30 sits on 87a \u2192 the vehicle is factory stock.</text>')
@@ -288,10 +288,10 @@ def build():
 
 
 def check(svg):
-    assert svg.count("STOCK \u2014 coil off") == 4, "the de-energised path must reach STOCK on every row"
+    assert svg.count("STOCK \u2014 coil off") == 4, "the de-energized path must reach STOCK on every row"
     assert svg.count("coil on") == 4
     assert "STOCK \u2014 coil on" not in svg and "DBW" not in svg.replace("coil on", ""), (
-        "de-energise-to-safe inverted - safety.md's failsafe matrix inverts with it")
+        "de-energize-to-safe inverted - safety.md's failsafe matrix inverts with it")
 
     relays = [r for tap in TAPS for r, *_ in tap["rows"]]
     assert svg.count(">FEMALE<") == len(relays) and svg.count(">MALE<") == len(relays)

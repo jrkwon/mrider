@@ -216,7 +216,7 @@ submission.
 1. **Declare it.** Say what tool you used and for what, in your submission. Every lab report has
    an `## AI assistance` section, and [`lab.sh check`](submission.md) refuses a report that leaves
    it empty. Writing `none` is a complete answer if it is a true one.
-2. **Own it.** You are responsible for every line you submit. "The AI wrote it" is not a defence for
+2. **Own it.** You are responsible for every line you submit. "The AI wrote it" is not a defense for
    code you cannot explain — and in the demo, I will ask you to explain it.
 
 Using an assistant to write code you understand is engineering. Using one to produce code you cannot

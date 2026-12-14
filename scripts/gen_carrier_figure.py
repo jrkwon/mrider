@@ -115,7 +115,7 @@ def build(d):
          'latches sit radially outside the track, HALF a magnet pitch apart, so when A '
          'is over a magnet B is over the boundary between two - the angles are computed '
          'from the CAD model rather than placed by hand. Right: axial section, with each '
-         'magnet drawn magnetised radially, poles stacked through the ring wall and the '
+         'magnet drawn magnetized radially, poles stacked through the ring wall and the '
          'outward face alternating north and south as the carrier turns.</desc>',
          rect(0, 0, W, H, "#ffffff"),
          txt(24, 34, "Carrier and magnet track — one piece, nothing standing proud",
@@ -249,7 +249,7 @@ def build(d):
             f"them — so the {d['AXIAL_GAP']:.0f} mm holds the track width and the",
             "sensor's thickness side by side, not stacked.",
             "",
-            "Each magnet is magnetised RADIALLY — its poles stack",
+            "Each magnet is magnetized RADIALLY — its poles stack",
             "through the ring wall, they do not run along it. What the",
             "sensor reads is the OUTWARD face, and THAT is what",
             "alternates N, S, N, S."]):
@@ -276,7 +276,7 @@ def check(svg, d):
         f"sensor B is {b_off:.3f} deg from A; half a pitch is {step / 2:.3f}"
     # A must be ON a magnet: magnets sit at multiples of step from zero.
     assert abs((d["A_DEG"] / step) - round(d["A_DEG"] / step)) < 1e-9, \
-        f"sensor A is at {d['A_DEG']:.2f} deg, which is not a magnet centre"
+        f"sensor A is at {d['A_DEG']:.2f} deg, which is not a magnet center"
     # ...and B must therefore be on a BOUNDARY, halfway between two.
     half = (d["B_DEG"] / step) % 1.0
     assert abs(half - 0.5) < 1e-9, \

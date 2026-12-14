@@ -295,7 +295,7 @@ human could check it.
 - [ ] What happens if your node publishes at 1 Hz instead of 50? Predict, then try it.
 - [ ] Where is `base_link` physically located on the vehicle, and why there?
 - [ ] Unplug the Teensy's USB. What stops, and what does the vehicle do? Now argue whether that
-      is safer or less safe than the old behaviour, where steering kept tracking.
+      is safer or less safe than the old behavior, where steering kept tracking.
 - [ ] The Teensy shows up in `ros2 node list`. What does that tell you about where the
       ROS 2 graph ends and "firmware" begins?
 - [ ] One MCU now holds the loop, throttle, override, and arming. What stops the vehicle if its

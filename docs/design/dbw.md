@@ -57,7 +57,7 @@ The stock steering column is mechanically linked to the front wheels but has **n
 > position loop makes the small, continuous, high-frequency corrections
 > [ADR B](#5-adr-b-steering-angle-encoding) describes, which the stock motor was never specified
 > for. The failure mode is thermal and wear, so **the gate is a thermal test, and it cannot be run
-> on a bench**: steering load here is mostly tyre scrub, which exists only with the wheels on the
+> on a bench**: steering load here is mostly tire scrub, which exists only with the wheels on the
 > ground. **[Stage 5](safety.md#6-bring-up-protocol-staged-wheels-off-first) is the gate**, not
 > Stage 1 — see [§2.2.1](#221-the-duty-cycle-test-this-is-what-actually-releases-bom-4) for the
 > procedure and its pass criteria. BOM #4 stays funded until it passes.
@@ -104,7 +104,7 @@ Torque required to steer an unmodified column is unknown and vehicle-specific (t
 > failure mode is thermal and wear, so the test is a thermal one** — a spring scale cannot answer it.
 
 **It cannot be run at bench Stage 1, and saying so is the point.** Steering torque on this class of
-vehicle is dominated by **tyre scrub**, which exists only with the wheels loaded on the ground. A
+vehicle is dominated by **tire scrub**, which exists only with the wheels loaded on the ground. A
 motor spinning free on a bench, or a vehicle on stands, draws a fraction of the current and will
 pass a thermal test it would fail in service. **The gate therefore sits at
 [Stage 5](safety.md#6-bring-up-protocol-staged-wheels-off-first)**, on the ground, at full kit load,
@@ -162,14 +162,14 @@ control-design exercise the course wants anyway. **Measure the duty, then design
 
 The driver outputs a **bidirectional motor drive** (PWM-controlled H-bridge). The Teensy does not command "go to angle X" to it; it commands a **signed effort** that is the *output* of the Teensy's position loop. Angle regulation lives entirely in the Teensy (ADR E). This keeps the driver a dumb, fast power stage — exactly its role in mrover.
 
-*This section is deliberately board-neutral: it was true of the Sabertooth 2x32 and is true of the Cytron MDDS30 that replaced it, because what it describes is the division of labour and not the part.*
+*This section is deliberately board-neutral: it was true of the Sabertooth 2x32 and is true of the Cytron MDDS30 that replaced it, because what it describes is the division of labor and not the part.*
 
 ### 2.4 Wiper-motor fallback
 
 > [!CAUTION]
 > **Withdrawn for the 2026 chassis — 2026-10-20. Retained only for a vehicle with no stock steering motor.**
 >
-> This fallback was written for a column that had to be motorised from scratch. The delivered
+> This fallback was written for a column that had to be motorized from scratch. The delivered
 > vehicle already steers under its parent remote, and on *that* chassis the fallback costs more
 > than it buys:
 >
@@ -239,7 +239,7 @@ laptop  /mitt/dbw/command  (DbwCommand, steering_angle in rad)
 | `RC1` | Teensy servo pulse (via MUX) | RC receiver (via MUX) | Left | steering gearmotor |
 | `RC2` | Teensy servo pulse (via MUX) | RC receiver (via MUX) | Right | drive motors (paralleled) |
 
-*Terminal and output names are the **MDDS30's**. `S1`/`S2` and `M1`/`M2` are Sabertooth naming and the board fitted is not labelled that way — see [§4.1](#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29). Which output is which matters: `SW3:SW4` can silently redefine both.*
+*Terminal and output names are the **MDDS30's**. `S1`/`S2` and `M1`/`M2` are Sabertooth naming and the board fitted is not labeled that way — see [§4.1](#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29). Which output is which matters: `SW3:SW4` can silently redefine both.*
 
 > [!CAUTION]
 > **This ADR was briefly decided the other way. The reversal is the instructive part.**
@@ -248,19 +248,19 @@ laptop  /mitt/dbw/command  (DbwCommand, steering_angle in rad)
 >
 > **It was reverted when the override hardware was specified.** Every available RC signal multiplexer — [Pololu 2806](https://www.pololu.com/product/2806), Acroname RxMux, ServoCity — multiplexes **servo pulses**. None can select between a *serial packet stream* and RC PWM, and the driver's input mode is fixed by DIP switches, so it is in one mode or the other.
 >
-> **Packetized serial and the hardware RC MUX are mutually exclusive.** The MUX is the condition on which D3 was adopted ([§11.2](#112-hardware-rc-signal-mux-the-d3-condition)); packetized serial is an optimisation. The safety layer wins.
+> **Packetized serial and the hardware RC MUX are mutually exclusive.** The MUX is the condition on which D3 was adopted ([§11.2](#112-hardware-rc-signal-mux-the-d3-condition)); packetized serial is an optimization. The safety layer wins.
 >
 > The general lesson: **a decision that is correct in isolation can be invalidated by a downstream part choice.** Specify the safety-critical hardware early enough that it can constrain the decisions above it.
 
 **Alternatives considered.**
 
 - **Packetized serial, single master.** Rejected — incompatible with the RC signal MUX, as above. Would be the right answer if override were achieved some other way.
-- **Keep packetized serial, move override to the relay MUX** (a separate RC ESC path selected by the existing contactor). Rejected: adds a second power stage, and the override would then drive the motors through *different hardware* than normal operation — a larger behavioural difference than effort-vs-angle, and one that is harder to test.
-- **Analog mode** (0–5 V). Rejected: coarser, noise-prone, no timeout behaviour.
+- **Keep packetized serial, move override to the relay MUX** (a separate RC ESC path selected by the existing contactor). Rejected: adds a second power stage, and the override would then drive the motors through *different hardware* than normal operation — a larger behavioral difference than effort-vs-angle, and one that is harder to test.
+- **Analog mode** (0–5 V). Rejected: coarser, noise-prone, no timeout behavior.
 
 **Consequences.**
 
-- **The driver's R/C signal-loss timeout is available in this mode** — motors stop when pulses stop. This backs [failsafe matrix row 6](safety.md#2-failsafe-matrix) and is one of the layers independent of Teensy firmware. Under packetized serial it would have been a configured behaviour requiring verification. **In this mode it is a DIP switch, not a property of the mode**, and the caution that used to sit here — "some boards gate the stop behind a switch that can also disable it" — turned out to describe the board fitted: on the MDDS30 `SW6=0` stops the motor after **100 ms** of lost signal and **`SW6=1` disables the timeout entirely**, leaving the motor at its last commanded speed. Set it, confirm it board by board, and verify the behaviour at Stage 1. [§4.1](#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29)
+- **The driver's R/C signal-loss timeout is available in this mode** — motors stop when pulses stop. This backs [failsafe matrix row 6](safety.md#2-failsafe-matrix) and is one of the layers independent of Teensy firmware. Under packetized serial it would have been a configured behavior requiring verification. **In this mode it is a DIP switch, not a property of the mode**, and the caution that used to sit here — "some boards gate the stop behind a switch that can also disable it" — turned out to describe the board fitted: on the MDDS30 `SW6=0` stops the motor after **100 ms** of lost signal and **`SW6=1` disables the timeout entirely**, leaving the motor at its last commanded speed. Set it, confirm it board by board, and verify the behavior at Stage 1. [§4.1](#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29)
 - Two Teensy PWM outputs are consumed instead of one serial port. The Teensy has 35 PWM-capable pins, so this is free.
 - Signal grounds between Teensy, RC receiver, signal MUX, and the motor driver must be star-tied at the motor driver ([architecture.md](architecture.md) power tree).
 - **The actuation frame-rate ceiling returns as an open question** — see §12 and the warning below. This is the real cost of the reversal, and it is *not* resolved by assertion.
@@ -301,7 +301,7 @@ laptop  /mitt/dbw/command  (DbwCommand, steering_angle in rad)
 | **Every 32 A acceptance figure was for the wrong board, and permissive by 2 A.** The real continuous limit is lower. Gates and record sheets now read **30 A continuous / 80 A peak**. | ✗ a real tightening |
 | **The no-fuse argument on the motor branches collapses.** [03-electrical §3.2](../build/03-electrical.md#32-per-rail-fuse-and-gauge-table) justified no fuse there on *"the driver's current limit, set to 20 A"* — a setting this board does not have, on branches that are AWG 14. **Open**, and tracked in that section. | ✗ unresolved safety item |
 | **All-switches-off is not a safe default.** `SW3:SW4=00` is **MIXED**, which makes a throttle command drive the steering motor and a steering command drive the wheels. The boards ship with every switch off. | ✗ a new assembly hazard |
-| **Power-on order now matters.** With `SW6=0` the centre point is calibrated at power-up and the manual requires the transmitter on first, so whatever pulse sits on `RC1`/`RC2` at power-up becomes "stop": receiver on, Teensy emitting 1.5 ms, MUX settled, **then** the driver. Power it first and neutral can come out as a creep. | ✗ a new procedure |
+| **Power-on order now matters.** With `SW6=0` the center point is calibrated at power-up and the manual requires the transmitter on first, so whatever pulse sits on `RC1`/`RC2` at power-up becomes "stop": receiver on, Teensy emitting 1.5 ms, MUX settled, **then** the driver. Power it first and neutral can come out as a creep. | ✗ a new procedure |
 | The 100 ms timeout is now a **known number** backing failsafe row 6, instead of an inherited belief. | ✓ |
 | `SW3:SW4=11` independent is the manual's own recommendation *"if controlled using Microcontroller"*, so the §4 decision is confirmed by the new part rather than merely compatible with it. | ✓ |
 | The board is **cheaper and locally stocked** (₩143,440 incl. VAT, 디바이스마트), which is what let four be bought — three fitted, one spare, for thirteen students. | ✓ |
@@ -320,13 +320,13 @@ laptop  /mitt/dbw/command  (DbwCommand, steering_angle in rad)
 
 **Mount it load-side.** Where the sensor mounts matters as much as which sensor it is. Mount it **downstream of the steering gearbox** — on the kingpin/road-wheel axis, or on the linkage — not on the motor shaft. Load-side mounting measures what the road wheels actually do, so **gearbox backlash and coupling slip appear as measured error rather than as invisible bias**. Motor-side mounting hides exactly the errors the sensor exists to catch.
 
-![Steering angle sensing: an AS5600 absolute magnetic encoder on the kingpin axis, reading a diametrically-magnetised magnet across a controlled air gap, with the motor-side incremental encoder demoted to velocity and stall duty](../images/steering-sensing.svg)
+![Steering angle sensing: an AS5600 absolute magnetic encoder on the kingpin axis, reading a diametrically-magnetized magnet across a controlled air gap, with the motor-side incremental encoder demoted to velocity and stall duty](../images/steering-sensing.svg)
 
 Panel 2 is the part that is easy to get wrong in the shop. The magnet is **bonded to the rotating kingpin**; the sensor IC is on a small PCB held by a bracket **fixed to the chassis**, facing the magnet across an air gap the datasheet constrains. Nothing touches — this is why there is no wiper to wear at the small, high-duty-cycle oscillations a steering loop makes. The mechanical precision that mounting demands is the *only* reason the potentiometer fallback is retained rather than deleted.
 
 **Alternatives considered.**
 
-- **B2 — incremental encoder on the steering motor only** (the mrover recipe). Rejected. It **requires homing on every boot** and loses its absolute reference on any linkage slip or power glitch. mrover's own implementation shows the failure mode concretely: `mavlink_bridge.py:47-50` initializes asymmetric defaults (`min_value=-600`, `max_value=180`), and `:243-250` **expands those bounds at runtime and rescales all past values** — so the reported "center" depends on the range observed so far, and boot centre is arbitrary. This is worse than drift: the mapping changes retroactively.
+- **B2 — incremental encoder on the steering motor only** (the mrover recipe). Rejected. It **requires homing on every boot** and loses its absolute reference on any linkage slip or power glitch. mrover's own implementation shows the failure mode concretely: `mavlink_bridge.py:47-50` initializes asymmetric defaults (`min_value=-600`, `max_value=180`), and `:243-250` **expands those bounds at runtime and rescales all past values** — so the reported "center" depends on the range observed so far, and boot center is arbitrary. This is worse than drift: the mapping changes retroactively.
 
 **Rationale.** Mapping and Nav2 need a repeatable, boot-stable angle. An absolute sensor gives angle-at-power-on with no homing dance and survives linkage slip. Keeping the motor incremental encoder as well costs nothing (the Teensy has four hardware quadrature decoders) and gives free stall/velocity signals.
 
@@ -433,7 +433,7 @@ Panel 1 is the asymmetry worth staring at: **one motor is instrumented and the o
 >
 > - [x] **Verified 2026-08-08.** `micro_ros_arduino` **v2.0.8-humble** (published 2025-09-30) is the current Humble release, and **Teensy 4.1 is listed as Supported** (min version v1.8.5) in the upstream support table. Pin this tag.
 > - [x] **Verified 2026-08-08.** The upstream README states *"Only USB serial transports are provided"*, and Known Issues notes transports still need refactoring for pluggability. An Ethernet *example* sketch exists but is not an official transport. **USB serial is accepted.**
-> - [ ] **This link now carries the steering setpoint**, which the superseded design's USB link did not. Re-analyse it against [failsafe matrix row 2](safety.md#2-failsafe-matrix), and measure session stability at Stage 0.
+> - [ ] **This link now carries the steering setpoint**, which the superseded design's USB link did not. Re-analyze it against [failsafe matrix row 2](safety.md#2-failsafe-matrix), and measure session stability at Stage 0.
 >
 > **If no Humble release exists**, the fallback is a framed **binary** protocol with CRC and sequence numbers over the same USB serial link — never unframed ASCII. This keeps every architectural gain of D3 except typed-message convenience.
 
@@ -471,7 +471,7 @@ Diagnostic/config traffic (PID gains, zeroing) uses ROS 2 **parameters and servi
 
 ### 10.2 Firmware blocks
 
-1. **micro-ROS node**: publisher, subscriber, session time synchronisation. Session sync replaces the MAVLink `TIMESYNC` offset estimation the superseded design needed — see [calibration.md](calibration.md) §6.
+1. **micro-ROS node**: publisher, subscriber, session time synchronization. Session sync replaces the MAVLink `TIMESYNC` offset estimation the superseded design needed — see [calibration.md](calibration.md) §6.
 2. **Absolute-sensor read**: AS5600 over I²C (or ADC + median/low-pass for the pot fallback), counts→radians per [calibration.md](calibration.md).
 3. **Position PID** at ≥ 200 Hz: error = setpoint − measured, output = signed effort.
 4. **Motor output**: servo-style PWM on two lines into the RC signal MUX, then to the driver RC1/RC2 inputs, at the §12 frame rate.
@@ -500,7 +500,7 @@ Diagnostic/config traffic (PID gains, zeroing) uses ROS 2 **parameters and servi
 
 Invariants:
 
-- Any transition into `ESTOP` zeroes throttle and centers steering immediately — **except while the hardware E-stop sense is low, in any state and whatever caused `ESTOP`**, when there is no motor power to centre with: both pulse lines go to exactly neutral and stay there until a hold-off after power returns, because the driver calibrates its centre on them when it boots ([safety.md §2](safety.md#2-failsafe-matrix), added 2026-11-10).
+- Any transition into `ESTOP` zeroes throttle and centers steering immediately — **except while the hardware E-stop sense is low, in any state and whatever caused `ESTOP`**, when there is no motor power to center with: both pulse lines go to exactly neutral and stay there until a hold-off after power returns, because the driver calibrates its center on them when it boots ([safety.md §2](safety.md#2-failsafe-matrix), added 2026-11-10).
 - `AUTONOMOUS` requires a live `DbwCommand` stream; staleness > 500 ms drops to `ESTOP`.
 - RC override is honored from any state within 200 ms.
 - **These invariants are firmware, and firmware can hang.** They are the *inner* layer only; §11 provides the independent outer layers.
@@ -514,13 +514,13 @@ Invariants:
 >
 > **Without it, two arcs of a published state machine are unimplementable**, and the practical
 > consequence is concrete rather than theoretical: the contactor coil and the relay MUX coils are
-> both fed through the button's NC contacts, so **turning the button to reset re-energises both
+> both fed through the button's NC contacts, so **turning the button to reset re-energizes both
 > immediately.** The Teensy never noticed anything — it has been running its loop against a sensor
 > that was not moving, **winding up its integrator** — so the vehicle **resumes under whatever
 > command was last in flight.** `E-stop released + RC arm` exists precisely to stop that, and it
 > cannot run.
 >
-> **The division of labour is the point. Hardware owns stopping; firmware owns not restarting by
+> **The division of labor is the point. Hardware owns stopping; firmware owns not restarting by
 > accident.** The sense input does not make the stop safer — the coils drop whatever the firmware
 > thinks. It makes the **resume deliberate**.
 >
@@ -529,15 +529,15 @@ Invariants:
 >
 > | | sense reads |
 > |---|---|
-> | button released, coils live | **high** — authority chain energised |
+> | button released, coils live | **high** — authority chain energized |
 > | button pressed | low |
 > | **broken wire, pulled connector, blown coil fuse, dead logic pack** | **low** |
 >
 > **Every failure reads as "stopped", which is the conservative direction** — and it senses what
-> actually matters, *whether the authority chain is energised*, rather than only whether a finger is
+> actually matters, *whether the authority chain is energized*, rather than only whether a finger is
 > on the button. A spare `NO` contact would have been simpler and is **worse**: an open circuit
 > would read *"not pressed"*, so a broken sense wire would silently restore the instant-resume
-> behaviour this input exists to prevent.
+> behavior this input exists to prevent.
 >
 > **It still must never be a safety function.** The safety is the NC contacts and the coils, which
 > work with the Teensy dead. *A sensed input that gets relied on is how a hardware interlock quietly
@@ -580,17 +580,17 @@ The stock parent-remote receiver and the motor driver **cannot both drive the mo
 > **Recommended: jumper disconnected (master retains control).** Rationale: losing the `SEL`
 > signal means the RC link is gone, and the Teensy already has its own RC-loss failsafe —
 > [row 3](safety.md#2-failsafe-matrix) drops it to `ESTOP`. Leaving the Teensy in control lets
-> that defined behaviour run.
+> that defined behavior run.
 >
 > The alternative (outputs low) also stops the vehicle, via the driver's signal-loss
 > timeout, but it does so by removing *all* control rather than by executing a designed
 > response — and it makes an RC dropout indistinguishable from a controller failure.
 >
-> **Verify both behaviours at Stage 2** before choosing, and write the chosen jumper state
+> **Verify both behaviors at Stage 2** before choosing, and write the chosen jumper state
 > into the as-built record. A jumper is a one-bit safety decision that is invisible six months
 > later.
 
-**The trade, stated plainly.** Through Layer 2 the override commands raw **effort**, open-loop — not an angle. That is a behavioral change from Layer 1 and from the superseded design, and it must be re-analysed rather than assumed. It is nonetheless exactly what mrover does in normal operation (finding F2), and it is acceptable for an emergency mode.
+**The trade, stated plainly.** Through Layer 2 the override commands raw **effort**, open-loop — not an angle. That is a behavioral change from Layer 1 and from the superseded design, and it must be re-analyzed rather than assumed. It is nonetheless exactly what mrover does in normal operation (finding F2), and it is acceptable for an emergency mode.
 
 ### 11.3 Authority layers
 

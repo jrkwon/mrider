@@ -71,7 +71,7 @@ What stops the vehicle, failure by failure:
 | USB cable out, laptop dead | Teensy loses power → pulses stop → driver timeout, 100 ms | **nothing** |
 | Firmware hang | watchdog reset → pulses stop → driver timeout | armed once, at boot |
 | **Firmware alive and wrong** — a sign error, a stuck setpoint | **the operator:** release the deadman, pull the USB cable, open the switch | **nothing** — but it needs the operator |
-| Angle sensor fault | plausibility check → neutral, de-energise | alive and correct |
+| Angle sensor fault | plausibility check → neutral, de-energize | alive and correct |
 | Short or sustained overcurrent | 25 A fuse | nothing |
 | Pack sags under the driver's floor | driver drops out; the Teensy, on USB, does not | nothing |
 
@@ -132,7 +132,7 @@ it is for.
   motor commanded; until that test is run, "USB out stops the vehicle" is an expectation.
 - ~~**Whether the driver's signal header needs an external 5 V.**~~ **Answered the same day, by inference: it
   does not, and should not be given one.** The manual's own RC drawing powers a receiver from
-  that header with nothing but the pack attached, so the centre pin is the board's supply coming out
+  that header with nothing but the pack attached, so the center pin is the board's supply coming out
   ([03-electrical §3.5.1](../build/03-electrical.md#351-hardware-rc-signal-mux-wire-this-it-is-not-optional)).
   Light connects signal and ground to that header and nothing else. The full design's "motor
   driver signal logic on UBEC B" was an error, corrected with this.

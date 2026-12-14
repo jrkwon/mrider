@@ -134,7 +134,7 @@
   <text x="646" y="510" font-size="11" fill="#15803d">₩9,100 per vehicle, unchanged. Only the cuts move.</text>
 
   <text x="646" y="540" font-size="12" font-weight="bold" fill="#14532d">Loads at the new spans</text>
-  <text x="646" y="559" font-size="11" fill="#166534">driving, 1 g kerb: <tspan font-weight="bold">±13 N fore-aft, ±9 N lateral</tspan> — nothing</text>
+  <text x="646" y="559" font-size="11" fill="#166534">driving, 1 g curb: <tspan font-weight="bold">±13 N fore-aft, ±9 N lateral</tspan> — nothing</text>
   <text x="646" y="576" font-size="11" fill="#166534">10 kgf lean: <tspan font-weight="bold">±257 N fore-aft, ±180 N lateral</tspan></text>
   <text x="646" y="593" font-size="11" fill="#15803d">The short direction is also the loaded one, which is why the</text>
   <text x="646" y="608" font-size="11" fill="#15803d">continuous rail stays fore-aft. <tspan font-weight="bold">NOT A HANDLE still applies.</tspan></text>

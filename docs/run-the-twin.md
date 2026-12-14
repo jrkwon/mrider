@@ -274,8 +274,8 @@ pgrep -af "gz sim|ros2 launch"
 ## What this cannot tell you
 
 The twin is a software development vehicle. It deliberately does **not** model backlash in
-the steering gearbox, encoder noise and quantisation, USB latency and jitter, motor stall, or
-tyre slip on a real floor. Those belong to Track B and the
+the steering gearbox, encoder noise and quantization, USB latency and jitter, motor stall, or
+tire slip on a real floor. Those belong to Track B and the
 [bench tests](build/06-bench-test.md).
 
 A policy that works here is not validated. It is *ready to be tested* on hardware.

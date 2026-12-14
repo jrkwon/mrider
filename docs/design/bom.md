@@ -42,7 +42,7 @@ Tier 2 has not been bought yet.
 | 6 | **Drive encoder + adapter + bracket** | **Quadrature A/B, 3.3 V logic** encoder · shaft adapter · **mounting bracket** · fasteners | [dbw.md §8](dbw.md#8-adr-c-drive-distance-encoding) | Yes | 18 | mrover shaft-adapter method. **Verify PPR on the part fitted** (F7). The Teensy is **not 5 V tolerant**, and the bracket was previously missing from this BOM — see [§1.2.3](../build/01-bom-sourcing.md#6-drive-encoder-what-to-actually-buy) |
 | 7 | **Relay MUX hardware** | 2× DPDT automotive relays/contactors + sockets + flyback diodes + drive transistors | [safety.md §1.1](safety.md#11-relay-mux-stock-vs-dbw-selection) | New | 25 | Default de-energized = STOCK |
 | 8 | **E-stop switch** | Latching mushroom, traction-rated | [safety.md §3](safety.md#3-e-stop-semantics) | New | 15 | Cuts traction power only |
-| 9 | **Hardware RC signal MUX** | **Pololu 4-Channel RC Servo Multiplexer #2806** | [dbw.md §11.2](dbw.md#112-hardware-rc-signal-mux-the-d3-condition) | New | 18 | **Required — the condition of D3's adoption.** $17.95, 4 ch (2 used), `FAILMODE` jumper sets loss-of-select behaviour |
+| 9 | **Hardware RC signal MUX** | **Pololu 4-Channel RC Servo Multiplexer #2806** | [dbw.md §11.2](dbw.md#112-hardware-rc-signal-mux-the-d3-condition) | New | 18 | **Required — the condition of D3's adoption.** $17.95, 4 ch (2 used), `FAILMODE` jumper sets loss-of-select behavior |
 | 10 | **RC transmitter + receiver** | 6-ch 2.4 GHz with a **serial channel stream** — **i-BUS** (FlySky FS-i6 + FS-iA6B) or SBUS | [safety.md §1.2](safety.md#12-live-override-inside-dbw-mode-two-layers) | New | 55 | Was $120 for a PX4-bindable FrSky set. **Not SBUS specifically** — see the note below |
 | 11 | **Isolated logic rail** | **LiFePO₄ 12.8 V 6 Ah** (`SLB1206`) + `SLC 1202` 14.6 V 2 A charger + 2× UBEC *(specified as 12 V 7 Ah SLA; LiFePO₄ bought instead — [order log #11a](../order-log.md))* | [safety.md §5](safety.md#5-power-rail-isolation-and-brownout-protection) | New | 45 | Replaces the PM02's isolation role. **Not a retrofit** — the Teensy holds the whole safety supervisor |
 | 12 | **Wiring / connectors / fuses** | Silicone wire, spade/XT60, inline fuses, terminals, heatshrink | [safety.md](safety.md) | Partial | 40 | |
@@ -104,7 +104,7 @@ Tier 2 has not been bought yet.
 > and they are **not interchangeable**: SBUS is 100000 baud 8E2 *inverted*, i-BUS is 115200 8N1
 > non-inverted.
 >
-> Sourcing it forced the question, and the answer favours i-BUS. The Teensy needs **no inverter**
+> Sourcing it forced the question, and the answer favors i-BUS. The Teensy needs **no inverter**
 > for it, and the [hardware signal MUX](dbw.md#112-hardware-rc-signal-mux-the-d3-condition) is
 > unaffected either way — it multiplexes *servo pulses*, which the FS-iA6B also provides on its six
 > PWM channels.

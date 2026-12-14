@@ -24,8 +24,8 @@ find that theory and measurement **disagree by about 2%**. Explaining that gap i
 ## Part 1 — The bicycle model
 
 MRider has four wheels, but for planning purposes it is a **bicycle**: the two front wheels collapse
-to one steered wheel at the centre of the front axle, the two rear wheels to one driven wheel at the
-centre of the rear axle.
+to one steered wheel at the center of the front axle, the two rear wheels to one driven wheel at the
+center of the rear axle.
 
 ```
             ↑ x (forward)
@@ -43,7 +43,7 @@ The vehicle cannot move sideways. That single fact — the **non-holonomic const
 a car harder to plan for than a differential-drive robot, and it is why several later weeks of this
 course exist.
 
-When the front wheel is held at angle δ, the vehicle traces a circle. The turn centre lies on the
+When the front wheel is held at angle δ, the vehicle traces a circle. The turn center lies on the
 extension of the rear axle, at distance *R*:
 
 $$ \tan\delta = \frac{L}{R} \qquad\Longrightarrow\qquad R = \frac{L}{\tan\delta} $$
@@ -157,13 +157,13 @@ Three things happened. Account for each.
 identical result despite commanding radii that differ by a factor of two?
 
 **8.** The vehicle **silently ignored** your command. You asked for a 0.25 m radius and got 1.49 m,
-with no error, no warning, and no indication that the command was not honoured. Relate this to the
+with no error, no warning, and no indication that the command was not honored. Relate this to the
 silent failures in Labs 1 and 3. What should a planner do about it?
 
 **9.** Theory says 1.52 m. Measurement says 1.49 m — about 2% low. Propose **at least two** distinct
 explanations, and state how you would test each one. Some directions worth considering:
 
-- `base_link` sits at the rear axle centre. Where is the fitted circle's centre relative to it?
+- `base_link` sits at the rear axle center. Where is the fitted circle's center relative to it?
 - Real Ackermann steering points the inner and outer wheels at *different* angles. The bicycle model
   uses one. Which one does the mechanism's 22.5° limit actually apply to?
 - The odometry you measured with is itself computed from a kinematic model. Does that make this test
@@ -208,7 +208,7 @@ it believes is feasible. What happens when the real car tries to follow it — a
 process does anyone find out?
 
 > [!CAUTION]
-> **This is the exact failure the course is organised to prevent**
+> **This is the exact failure the course is organized to prevent**
 >
 > [software.md §8](../../design/software.md) requires that the twin's wheelbase, steering range,
 > rate limit, and command latency all match measured hardware **within 10%**. You just produced a

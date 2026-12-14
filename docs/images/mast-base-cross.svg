@@ -2,7 +2,7 @@
      font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
   <title>The mast base: one continuous rail plus two butted stubs, because two crossing rails cannot share a plane</title>
   <desc>Left: the rejected single fore-aft rail, which gives a fore-aft base but only the 40 mm of
-  its corner-bracket arms side-to-side. Centre: the adopted base, drawn as three separate pieces —
+  its corner-bracket arms side-to-side. Center: the adopted base, drawn as three separate pieces —
   one continuous 210 mm fore-aft rail with the post standing on it, and two separate 140 mm stubs
   butted against its left and right faces — with the derivation of 140 from the 300 mm lateral span
   less the bar's own 20 mm width, halved. Right top: why one of the two directions must be
@@ -184,7 +184,7 @@
     The continuous member goes fore-aft because that is where the loads are:
   </text>
   <text x="58" y="660" font-size="12" fill="#166534">
-    ■ braking and kerb strikes act front-to-back   ■ the camera boom overhangs forward, so its mass is a standing fore-aft moment
+    ■ braking and curb strikes act front-to-back   ■ the camera boom overhangs forward, so its mass is a standing fore-aft moment
   </text>
   <text x="58" y="678" font-size="12" fill="#166534">
     ■ cornering is the only lateral case, this vehicle corners at walking pace — and lateral now has the longer 300 mm span anyway

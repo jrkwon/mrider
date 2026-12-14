@@ -127,7 +127,7 @@ would have breached the ceiling, and this is not one.
 >
 > A class label is not a current. Winding variants inside a single RS-390 part number differ by
 > several times, the vehicle is loaded differently from any datasheet's test rig, and the whole
-> point of §3.1 is that catalogue figures are not evidence — see the warning below, which still
+> point of §3.1 is that catalog figures are not evidence — see the warning below, which still
 > stands unchanged.
 >
 > What the label changes is the **expected outcome**, not the obligation. Every gate below, in
@@ -325,14 +325,14 @@ Defender** — boxy body, 47 cm roofline, and a flat-ish hood and roof to mount 
 sloping sports shell is actively hostile to a sensor mast, and the ₩31k difference is noise
 against the build.
 
-**Consequences — three of which are favourable, which is why this is defensible.**
+**Consequences — three of which are favorable, which is why this is defensible.**
 
 | | Direction |
 |---|---|
 | **Sensor mast drops from 1.0–1.2 m to ~0.65 m.** A 1.2 m mast on a 47 cm tall, 56 cm wide chassis is a tip-over risk. [sensors.md §5](sensors.md#5-mounting-mast-concept) amended. Changes camera framing for phase-2 behavior cloning. | ✗ real cost |
 | **No flat deck.** The seat is the only flat area; it is removed and replaced with an equipment plate. | ✗ real work |
 | **Finding F1 is lost.** B-MROVER is validated on a 24 V two-seater, so that chassis-class validation no longer transfers. After [D3](adr-dbw-architecture-review.md#46-decision-adopted-2026-08-07) removed the autopilot-lineage claim, this was the *remaining* reuse argument. | ✗ significant |
-| Steering torque **falls** — less tyre scrub on a lighter, narrower car. Gearmotor sizing gets easier, and the [§2.2 torque procedure](dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor) should come in well under the 24 V case. | ✓ |
+| Steering torque **falls** — less tire scrub on a lighter, narrower car. Gearmotor sizing gets easier, and the [§2.2 torque procedure](dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor) should come in well under the 24 V case. | ✓ |
 | Wheelbase ~63 cm gives **R_min ≈ 1.52 m** instead of ~1.7 m — a tighter turning circle, which is better in indoor corridors within the same ±22.5° limit. | ✓ |
 | 12 V at ≤ walking speed is **inherently less dangerous** than 24 V for a student-operated platform. | ✓ |
 | Driver headroom is **unknown until the drive motors are measured** ([§3.1](#31-drive-motor-stall-current-vs-the-drivers-rating-critical)) — a 12 V car is *likely* to draw less than the 24 V case, but "likely" is not a number and the plausible range straddles the ~~32 A/channel~~ **30 A/channel** limit *(the board named here was never fitted — [dbw.md §4.1](dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29))*. Retained regardless of how it lands: its current limiting and R/C signal-loss timeout are load-bearing in the [failsafe matrix](safety.md#2-failsafe-matrix). | – |
@@ -351,7 +351,7 @@ against the build.
 >
 > **Neither was asserted after that.** The motor class was recorded as unknown, the plausible range
 > straddles the driver's limit, and §3.1 made the measurement the authority rather than any
-> catalogue figure. That was the correct posture for a number that decides whether the most
+> catalog figure. That was the correct posture for a number that decides whether the most
 > expensive board in the build is adequate.
 >
 > **Closed 2026-09-30 by teardown: it is an RS-390.** So the claim that was struck for having *no
@@ -363,7 +363,7 @@ against the build.
 > required**; being on the safe side of a ceiling is not the same as knowing the distance to it.
 
 **Payload is not the problem it first appears.** These cars are rated for a child (~25–30 kg);
-~6 kg of kit is well inside that. The real risks are **centre of mass** and **mounting
+~6 kg of kit is well inside that. The real risks are **center of mass** and **mounting
 surface**, not mass — which is why the fix is mast height, not a payload budget. The
 [digital twin](software.md#8-semester-1-scope-and-software-acceptance-gates) models the
 equipment plate as a real 6 kg link specifically so the tip-over margin is visible in
