@@ -230,26 +230,35 @@ leads, and now their pack is hard to charge. Do these steps in this order, and b
 demo:
 
 1. **Stop using the vehicle.** Do not drive it and do not charge it until the steps below are
-   done. Safe it: E-stop latched, logic battery disconnected, XT60 unplugged.
-2. **Treat the splice as live.** None of those three actions removes power from a splice on the
-   pack's leads. Unplugging the pack's own keyed connector isolates a splice made on the stock
-   harness side of it. A splice on the sealed pigtail itself cannot be de-energized at all. Do not
-   cut, unsolder or unwrap a splice while it is live, and keep tools from bridging the two leads.
-3. **Disconnect the spliced wire at its load end, not at the splice.** Insulate its free end at
-   once, because it is live, and tie it back so it cannot touch anything. Nothing then draws from
-   the pack.
-4. **Record what was done.** Photograph it, then write down which lead was spliced, where (pack
+   done. Safe it: E-stop latched, logic battery disconnected, XT60 unplugged, **and the charger
+   unplugged from the charge port**.
+2. **Treat the splice as live.** None of those actions removes power from a splice on the pack's
+   leads. A pack this size can drive hundreds of amps into a short, with no fuse to stop it. Do not
+   cut, unsolder or unwrap a splice while it is live, and keep tools away from the two leads.
+3. **Find which side of the pack's keyed connector the splice is on.** That is the two-way
+   receptacle at the end of the pack's sealed pigtail.
+    - **Downstream of that connector**, on whatever now mates with it: **unplug the pack's keyed
+      connector by its housing first.** The spliced wire is then dead. Go to step 4.
+    - **On the sealed pigtail itself**, between the pack and its connector: **it cannot be
+      de-energized. Stop and call the instructor.** The instructor does step 4 for this case.
+      Students do not handle it.
+4. **Disconnect the spliced wire at its load end, not at the splice**, and insulate its free end.
+   Then tie it back so it cannot touch anything. Nothing then draws from the pack. If the wire is
+   still live, the instructor does this, with insulated tools, no rings or watches, the insulation
+   ready beforehand, and one conductor at a time, so a free `+` and a free `−` are never loose
+   together.
+5. **Record what was done.** Photograph it, then write down which lead was spliced, where (pack
    side or ECU side of the keyed connector), how it was joined, the wire gauge, whether there was
    a fuse, what it fed, and when it was done. This is a failure-analysis entry for your
    [final report](../course/final-report.md): *Observed, Subsystem, Evidence, Change, Outcome*.
-5. **Tell the instructor before anyone repairs it.** Students do not repair a cut or soldered pack
+6. **Tell the instructor before anyone repairs it.** Students do not repair a cut or soldered pack
    lead. The instructor decides whether the lead is re-terminated with a mating keyed connector or
    the pigtail or pack is replaced. *(TODO, instructor: the repair policy and whether a spare pack
    is available.)*
-6. **Rewire the loads to the barrier block**, as this section and
+7. **Rewire the loads to the barrier block**, as this section and
    [builder's path Phase 8](builders-path.md#phase-8-wiring) describe, once the splice is dealt
    with.
-7. **Check that the pack takes a charge.** Run the
+8. **Check that the pack takes a charge.** Run the
    [charge-path check](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable),
    then charge fully with the stock charger. If the pack has been held flat it may not recover. If
    it still will not charge, tell the instructor. Do not try a different charger.

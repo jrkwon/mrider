@@ -239,7 +239,8 @@ do not restate it.
 | | | Source |
 |---|---|---|
 | **Where it is charged** | **In place.** An **external charge port** sits on the wall between the bay and the footwell, so the bay does not open to charge | [Order log V4 `D8`](../order-log.md), answered 2026-10-19 · [02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds) rule 1 |
-| **Removed to charge?** | **No.** The pack stays in the bay, in air. A VRLA vents under charge, so it is never charged inside a closed box | §3.1.1, the label's *"Do not charge in a sealed container"* |
+| **Removed to charge?** | **No.** The pack stays in the bay and the bay does not open to charge | [Order log V4 `D8`](../order-log.md), answered 2026-10-19 |
+| **Charged in air** | A VRLA vents under charge, so it is never charged inside a sealed container | §3.1.1, the label's *"Do not charge in a sealed container"* |
 | **Charger** | **The vehicle's own 12 V charger**, supplied with the vehicle | Maker's spec sheet, [order log #1](../order-log.md#L1), recorded 2026-10-13 |
 | **What a correct charger delivers** | Cycle charge **14.4–15.0 V**, initial current **< 1.1 A**. Float **13.6–13.8 V** | The pack's label, §3.1.1 |
 | **Temperature** | **≤ 55 °C** | The pack's label, §3.1.1 |
@@ -254,8 +255,8 @@ do not restate it.
 >   the pack's keyed connector, or downstream of it on the stock harness. The teardown photograph
 >   shows a *"charge pigtail"* running between the pack and the stock controller
 >   ([02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds)), but nothing traces it electrically. **This
->   is the open question that matters.** MRider puts its 25 A fuse, XT60 and E-stop contactor in
->   the pack's `+` lead, upstream of the stock ECU
+>   is the open question that matters.** MRider puts its 25 A fuse and E-stop contactor in the
+>   pack's `+` lead and its XT60 in both leads, all upstream of the stock ECU
 >   ([03-electrical §3.1](../build/03-electrical.md#31-the-two-rails)). If the charge lead joins
 >   on the ECU side of that interception, charge current has to pass through MRider's switched
 >   branch: the pack would not charge with the E-stop latched or the XT60 unplugged. The
@@ -270,7 +271,8 @@ do not restate it.
 
 1. **Chargeable without disassembly.** This is the requirement stated in the box above, and it is
    the test any wiring change must pass.
-2. **Never splice into the pack's leads, the pack's pigtail or the charge-port lead.** That means
+2. **Never splice into the pack's leads, the pack's pigtail, the stock lead to the ECU or the
+   charge-port lead.** That means
    no cutting, stripping, soldering, piggy-back spades, T-taps or insulation-displacement
    connectors, and no second wire under an existing terminal. These leads are always live and have
    no fuse upstream. A load spliced there is unfused, the E-stop cannot cut it, and unplugging the
@@ -282,8 +284,9 @@ do not restate it.
    of the fuse. Connected this way, every load is fused, the E-stop cuts it, unplugging the XT60
    removes it, and it is **off the pack whenever the vehicle is safed**, so it cannot drain the
    pack between sessions.
-4. **Charge with the vehicle safed:** E-stop latched, logic battery disconnected, nobody operating
-   the vehicle, and the charger unplugged before the vehicle moves. If the pack will not charge
+4. **Charge with the vehicle safed.** On this page, *safed* means E-stop latched and logic
+   battery disconnected. The charge-path check and the remediation steps also unplug the XT60.
+   Nobody operates the vehicle while it charges, and the charger unplugged before the vehicle moves. If the pack will not charge
    in that state, **do not work around it** by releasing the E-stop or bridging the XT60 or the
    contactor. Stop and tell the instructor: it is the open case in the TODO above.
 5. **Keep the port and the plug's approach clear.** The bay lid stops at the rim on every edge,
@@ -292,8 +295,10 @@ do not restate it.
 6. **Each pack is charged only by its own charger.** The logic pack's `SLC 1202` (14.6 V, 2 A,
    [BOM #11](bom.md)) is not a VRLA charger, and 2 A exceeds this pack's < 1.1 A initial-current
    limit. The stock charger is not a LiFePO₄ charger.
-7. **The vent stays open.** The bay is a thermal enclosure once the lid is on, and the vent over
-   the controller is also where the charging pack breathes.
+7. **Keep the bay vented; the lid must not seal it.** The bay is a thermal enclosure once the lid
+   is on. Its vent opening sits over the stock controller
+   ([02-mechanical §2.7.1](../build/02-mechanical.md#271-what-this-stage-actually-builds) rule 2).
+   Whether that is enough venting for a pack on charge has not been checked (as of 2026-12-14).
 
 **Charge-path check.** Run this at
 [03-electrical §3.8](../build/03-electrical.md#38-first-power-on-of-the-traction-rail), and again
@@ -301,8 +306,12 @@ after any change to the traction harness:
 
 1. Safe the vehicle: E-stop latched, logic battery disconnected. Then **unplug the XT60**, which
    isolates all of MRider's traction branch from the pack.
-2. Meter the XT60's **pack-side** half, `+` to `−`. Its contacts are live and recessed, so probe
-   with care. Note the resting reading.
+2. Meter the XT60's **pack-side** half, `+` to `−`, with the meter on **DC volts** and the probes
+   in the **V and COM** jacks. A meter left in its current jack shorts the pack through the fuse.
+   The pack-side half is live. The orientation rule in
+   [01-bom-sourcing §1.5](../build/01-bom-sourcing.md#15-connector-and-consumable-list) makes it
+   the half with recessed contacts. **If yours is the male half, its pins are exposed and live:**
+   probe with care, and tell the instructor. Note the resting reading.
 3. Connect the stock charger to the external charge port.
 4. **Pass:** the reading rises above the resting reading, toward the cycle-charge band in
    §3.1.1. **Fail:** it does not rise. Either the charge path runs through MRider's switched

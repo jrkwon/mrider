@@ -111,7 +111,7 @@ ADR in the linked document below.
 These came out of the first build (Fall 2026). Neither is a decision yet. Each has its own page
 section, which lists what has to be decided and what is already known.
 
-- **Laptop mounting.** The laptop was selected and budgeted for, but the design never planned
+- **Laptop mounting.** The laptop was specified and counted in the payload budget, but the design never planned
   where it rides: its location, retention, vibration isolation, cable routes, center of mass,
   cooling, access while driving and E-stop reach.
   → [sensors.md §6.1](sensors.md#61-mounting-the-laptop-on-the-vehicle-open-for-the-next-revision)

@@ -8,7 +8,9 @@ the presentation**. This page answers both and lists everything else you need fo
 summarizes [Week 15](../weeks/w15.md), [Week 14](../weeks/w14.md),
 [Grading & Rubrics](../grading.md), the [Final report](../final-report.md) page, the
 [Syllabus](../syllabus.md) and [Teams & Tracks](../teams.md). If this page and one of those pages
-ever disagree, the source page wins. Tell me about the disagreement.
+ever disagree, the source page wins. Tell me about the disagreement. The one exception is the
+**mapping area (the lobby)**: that is an instructor decision made on 12/14 and is stated only
+here.
 
 > [!WARNING]
 > **Items marked INSTRUCTOR TO CONFIRM are not decided yet.** The course pages do not specify
@@ -19,15 +21,18 @@ ever disagree, the source page wins. Tell me about the disagreement.
 ## The short answers
 
 **How far must the vehicle get?** As far as you can show **with evidence**, and no further. The
-demo is a three-step ladder: **teleop, then a hallway map, then a Nav2 goal**. You show the highest
+demo is a three-step ladder: **teleop, then a map, then a Nav2 goal**. You show the highest
 step you passed in rehearsal, with the steps below it shown first. You do not have to reach step 3
-to do well. *"Honest failure outscores a lucky success"*: a team whose vehicle maps the hallway,
+to do well. *"Honest failure outscores a lucky success"*: a team whose vehicle maps its area,
 cannot yet reach a Nav2 goal, and shows with evidence exactly why, has done better work than a
 team that reached a goal once and cannot say why it worked.
 
 **What format is the presentation?** **15 minutes, then 5 minutes of questions. Everyone on the
 team speaks.** The structure is the final report's five sections, with fixed minutes (below).
 Questions go to individuals and may be about a part of the system that is not yours.
+
+**What should we do this week?** Measure, record and write. As Week 14 put it, nothing new should
+be built after 12/14.
 
 ---
 
@@ -96,8 +101,10 @@ failures were …"* is.
   a log showed, not "it crashed") · **Subsystem** · **Evidence** (the bag, plot or log line, or the
   experiment that ruled the others out) · **Change** · **Outcome** (with the number before and
   after; "not fixed" is an outcome). Include failures you did not fix.
-- **Reproduction:** the fork commit and firmware commit, the files, the exact commands, the saved
-  map and how the vehicle was placed on it.
+- **Reproduction:** the fork commit and firmware commit, the files, the exact commands (with
+  `vehicle:=<n>` and `use_sim_time:=false` written out), the saved map and how the vehicle was
+  placed on it, and anything set by hand on one laptop: a udev rule, an exported variable, a
+  parameter changed in a terminal.
 
 **Slides: INSTRUCTOR TO CONFIRM** the file format, whose laptop presents, and whether slides are
 submitted (where, and by when). The course pages fix the length and the structure above, and
@@ -129,7 +136,8 @@ F710 pad or Nav2 ─▶ twist_mux ─▶ ackermann controller ─▶ mitt_hardwa
 ### Safety comes before the rubric
 
 > [!CAUTION]
-> **No Stage 5, no driving. No E-stop on the move, no autonomy.**
+> **No driving on the floor without Stage 5 passed. No autonomy without the E-stop shown on the
+> move.**
 >
 > - The [staged bring-up](../../design/safety.md#6-bring-up-protocol-staged-wheels-off-first) is
 >   bench before vehicle, wheels off before wheels on, walking pace before anything faster. **A
@@ -165,15 +173,26 @@ Show the highest step you have evidence for, **with the steps below it first**.
 
 Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at all.
 
-**Step 2. A hallway map** ([build step 8, Phase A](../../build/08-autonomous.md#82-phase-a-slam-mapping))
+**Step 2. A map of your zone of the lobby** (the "hallway map" step; [build step 8, Phase A](../../build/08-autonomous.md#82-phase-a-slam-mapping))
 
 - **Where:** **the lobby space right outside the classroom.** Each team chooses a suitable zone
   within that lobby. **Pick your zone in advance, during the week, and note it.** Choose it with the
   **≥ 30 m closed-loop gate** in mind: the zone has to give you room to drive a loop that long.
   **Record the zone** in your SLAM gate entry in `docs/build/` and in your final report.
+  *Instructor decision, 12/14. No dimensions or route are set: the zone is yours to choose.*
+- **The zone is a test area, and a lobby has people in it.** It must meet the
+  [build step 7 test-area checklist](../../build/07-manual-drive.md): open and flat, no downhill
+  run-out, nothing fragile within your measured coast-down distance. Clear it and mark it before
+  each session. Drive it only after Stage 5, with the operator, spotter and engineer all in place.
+  Nothing on the vehicle sees an obstacle lower than the LiDAR's scan plane, so low furniture and
+  bags are invisible to it. *Choosing* the zone during the week does not need the vehicle.
 - **What the map must have:** a `slam_toolbox` map that **closes a loop of at least 30 m**. The
   same wall seen twice agrees within **10 cm** (single-thickness walls, not doubled). It is
   **saved**, and it **loads in Nav2 unedited**. The start point returns to itself.
+- **Start SLAM** (in every terminal: `MITT_VEHICLE=<n> source ros2_ws/setup_env.sh`):
+  `ros2 launch mitt_bringup real.launch.py vehicle:=<n>`, then
+  `ros2 launch mitt_navigation slam.launch.py use_sim_time:=false`, and RViz with Map, LaserScan
+  and TF displays.
 - **How to make it:** drive it manually with the gamepad (you are not navigating yet), slowly and
   smoothly, and close the loop deliberately by returning along a path you have already driven.
   Watch the EKF, not only the map.
@@ -181,7 +200,7 @@ Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at a
   `ros2 run nav2_map_server map_saver_cli -f config/maps/test_course`
 - **On the day:** the map may be **built live or loaded**. Either way, show the loop it closed.
   **INSTRUCTOR TO CONFIRM** whether a map built before 12/21 is acceptable, or the map must be made
-  in the room.
+  on the day, in the lobby.
 
 **Step 3. A Nav2 goal** ([build step 8, Phases B–C](../../build/08-autonomous.md#83-phase-b-localization-on-the-saved-map))
 
@@ -213,7 +232,9 @@ team or the instructor picks them. The course pages give only the progression:
 - the only recovery behavior is `wait`. A vehicle that noses into an obstacle is finished until
   the operator takes the RC sticks
 - **reverse has been driven in the twin only.** Before any goal that may need reverse, check in
-  RViz that `/scan` has returns **behind** the vehicle, and treat the first reverse as a first run
+  RViz that `/scan` has returns **behind** the vehicle. Treat the first reverse as a first run:
+  clear area behind, walking speed, the operator's thumbs on the sticks, and the spotter's hand
+  on the E-stop. Nothing on the vehicle sees an obstacle lower than the scan plane, ahead or behind
 
 ### Before the first run
 
@@ -253,7 +274,7 @@ for. A team that lets a run continue to see whether it recovers has not.
 | **Final report**, one per team | **Monday 12/21, before class** (exact time: **INSTRUCTOR TO CONFIRM**) | Committed to your fork at `docs/course/reports/vehicle<n>.md`, using the [skeleton](../final-report.md#skeleton) |
 | **Fork state** (the Team deliverable) | **The start of class on 12/21.** That is the state that is graded | Your team's one fork: `firmware/`, `ros2_ws/src/mitt_hardware/`, `ros2_ws/src/mitt_bench/`, the report, and the gate entries in `docs/build/` |
 | **Presentation and demo** | Your slot on 12/21 | In the room |
-| **Peer evaluation 2** | **Already held, in class on 12/14.** It is the only one that adjusts a grade | Confidential. If you missed it: **INSTRUCTOR TO CONFIRM** a make-up |
+| **Peer evaluation 2** | **Held in class on 12/14 (Week 14).** It is the only one that adjusts a grade | Confidential. If you missed it: **INSTRUCTOR TO CONFIRM** a make-up |
 
 **Final report sections:** 1. Approach (~1 page) · 2. Implementation (~1–2 pages, naming who
 built what) · 3. Results (~2 pages, one row per gate, plus the merge ladder as it happened) ·
@@ -314,7 +335,8 @@ a file.
       ([how](../../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
       If your team spliced into the pack's leads, follow the
       [remediation steps](../../build/03-electrical.md#if-your-team-already-spliced-into-the-packs-leads)
-      and tell me **before** Monday
+      and tell me **before** Monday. **If the pack will not charge with the vehicle safed, do not
+      release the E-stop or bridge the XT60 to make it charge.** Stop and tell me before Monday
 - [ ] The demo-day procedure rehearsed once, as it will run
 
 **If your team has a problem, tell me now, not on Monday.**
