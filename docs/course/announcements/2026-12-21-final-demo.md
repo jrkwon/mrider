@@ -167,8 +167,10 @@ Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at a
 
 **Step 2. A hallway map** ([build step 8, Phase A](../../build/08-autonomous.md#82-phase-a-slam-mapping))
 
-- **Where:** *the test space*, which is the term the course pages use for it.
-  **INSTRUCTOR TO CONFIRM the exact hallway or area, and the route that forms the loop.**
+- **Where:** **the lobby space right outside the classroom.** Each team chooses a suitable zone
+  within that lobby. **Pick your zone in advance, during the week, and note it.** Choose it with the
+  **≥ 30 m closed-loop gate** in mind: the zone has to give you room to drive a loop that long.
+  **Record the zone** in your SLAM gate entry in `docs/build/` and in your final report.
 - **What the map must have:** a `slam_toolbox` map that **closes a loop of at least 30 m**. The
   same wall seen twice agrees within **10 cm** (single-thickness walls, not doubled). It is
   **saved**, and it **loads in Nav2 unedited**. The start point returns to itself.
@@ -287,7 +289,8 @@ a file.
   | SLAM | Closes a ≥ 30 m loop; the same wall agrees within ≤ 10 cm; the map loads in Nav2 unedited |
 
 - **Bags and logs** behind those numbers, committed or with their location stated.
-- **The saved map** (`config/maps/test_course.{pgm,yaml}`) and how the vehicle is placed on it.
+- **The saved map** (`config/maps/test_course.{pgm,yaml}`), the lobby zone it covers, and how the
+  vehicle is placed on it.
 - **The failure analysis**: five lines per failure, each pointing at its evidence.
 - **The merge ladder as it happened** (Merges 1–4: what was shown, and what was not and why).
 - **Your run log** from rehearsal and from the day.
@@ -301,6 +304,7 @@ a file.
 - [ ] Fork merged with `upstream/main`, and it builds from a clean clone
 - [ ] Someone outside the track has followed the README without help
 - [ ] The stack restarts from a clean terminal using only the files in the fork
+- [ ] Mapping zone in the lobby chosen and noted, and recorded in your SLAM gate entry and report
 - [ ] Map saved, and you know how you will place the vehicle on it
 - [ ] Slides done; each person knows their part and the time limit
 - [ ] Each person can explain one arrow in the architecture diagram that is not theirs
@@ -323,12 +327,11 @@ Not specified in the course pages as of 2026-12-14. Each one is marked where it 
 
 1. Start time and room for 12/21
 2. Team order, and whether Team *n* is the team on vehicle *n*
-3. The exact test space: which hallway or area, and the route of the ≥ 30 m loop
-4. Whether a map built before 12/21 may be loaded, or the map must be built in the room
-5. The specific Nav2 goal or goals for the demo, and who chooses them
-6. Slides: file format, whose laptop presents, and whether and where they are submitted
-7. The exact time on 12/21 the final report and the fork state are read
-8. A make-up for anyone who missed peer evaluation 2 on 12/14
+3. Whether a map built before 12/21 may be loaded, or the map must be built in the room
+4. The specific Nav2 goal or goals for the demo, and who chooses them
+5. Slides: file format, whose laptop presents, and whether and where they are submitted
+6. The exact time on 12/21 the final report and the fork state are read
+7. A make-up for anyone who missed peer evaluation 2 on 12/14
 
 ---
 

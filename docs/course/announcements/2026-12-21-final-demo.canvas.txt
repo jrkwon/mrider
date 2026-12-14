@@ -86,7 +86,7 @@ Step 1. Teleop on the floor (https://jrkwon.github.io/mrider/build/07-manual-dri
 - Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at all.
 
 Step 2. A hallway map (https://jrkwon.github.io/mrider/build/08-autonomous/#82-phase-a-slam-mapping)
-- Where: "the test space", which is the term the course pages use for it. [INSTRUCTOR TO CONFIRM the exact hallway or area, and the route that forms the loop.]
+- Where: the lobby space right outside the classroom. Each team chooses a suitable zone within that lobby. Pick your zone in advance, during the week, and note it. Choose it with the 30 m closed-loop gate in mind: the zone has to give you room to drive a loop at least that long. Record the zone in your SLAM gate entry in docs/build/ and in your final report.
 - What the map must have: a slam_toolbox map that closes a loop of at least 30 m. The same wall seen twice agrees within 10 cm (single-thickness walls, not doubled). It is saved, and it loads in Nav2 unedited. The start point returns to itself.
 - How to make it: drive it manually with the gamepad (you are not navigating yet), slowly and smoothly, and close the loop deliberately by returning along a path you have already driven. Watch the EKF, not only the map.
 - Save it: ros2 run nav2_map_server map_saver_cli -f config/maps/test_course
@@ -153,7 +153,7 @@ Bring evidence, not descriptions. For every claim you make on Monday, you should
   - Odometry: drift 2% or less over 20 m straight; heading error 5 degrees or less after a closed 20 m figure-8
   - SLAM: closes a loop of at least 30 m; the same wall agrees within 10 cm; the map loads in Nav2 unedited
 - Bags and logs behind those numbers, committed or with their location stated.
-- The saved map (config/maps/test_course.pgm and .yaml) and how the vehicle is placed on it.
+- The saved map (config/maps/test_course.pgm and .yaml), the lobby zone it covers, and how the vehicle is placed on it.
 - The failure analysis: five lines per failure, each pointing at its evidence.
 - The merge ladder as it happened (Merges 1-4: what was shown, and what was not and why).
 - Your run log from rehearsal and from the day.
@@ -166,6 +166,7 @@ Bring evidence, not descriptions. For every claim you make on Monday, you should
 - Fork merged with upstream/main, and it builds from a clean clone
 - Someone outside the track has followed the README without help
 - The stack restarts from a clean terminal using only the files in the fork
+- Mapping zone in the lobby chosen and noted, and recorded in your SLAM gate entry and report
 - Map saved, and you know how you will place the vehicle on it
 - Slides done; each person knows their part and the time limit
 - Each person can explain one arrow in the architecture diagram that is not theirs
