@@ -233,7 +233,8 @@ These weights are inherited deliberately from the
 > The [staged bring-up protocol](../design/safety.md) is: **bench before vehicle; wheels-off before
 > wheels-on; walking pace before anything faster.** No stage begins until the previous one passes.
 >
-> A team that skips a stage does not lose 10 points. It does not demo. This vehicle is heavy enough
+> A team that skips a stage does not lose 10 points. **It does not drive.** It presents, and it
+> demonstrates on stands ([Week 15](weeks/w15.md#the-demo)). This vehicle is heavy enough
 > to hurt someone, and the protocol exists so that a class can work on it safely without an
 > instructor watching every single action.
 

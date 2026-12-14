@@ -347,6 +347,8 @@ leaves no commit.
   mid-semester presentation and the final demo are graded per team and stay as they are.
 - **Only the Week 14 evaluation adjusts a grade.** The Week 12 one is a check: it tells me, and
   through me your team, where something is going wrong while there are weeks left to fix it.
+- **Missing the Week 14 evaluation.** A student who does not complete it receives the lowest score
+  for it. *(Decided 2026-12-14.)*
 - **How the number is computed.** Your score is the mean of what your teammates gave you; your own
   rating of yourself is not in it. That score divided by your team's mean is your ratio. A ratio
   between **0.90 and 1.10 changes nothing**, because four or five people cannot measure a

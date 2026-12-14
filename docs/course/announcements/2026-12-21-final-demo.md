@@ -8,13 +8,7 @@ the presentation**. This page answers both and lists everything else you need fo
 summarizes [Week 15](../weeks/w15.md), [Week 14](../weeks/w14.md),
 [Grading & Rubrics](../grading.md), the [Final report](../final-report.md) page, the
 [Syllabus](../syllabus.md) and [Teams & Tracks](../teams.md). If this page and one of those pages
-ever disagree, the source page wins. Tell me about the disagreement. The one exception is the
-**mapping area (the lobby)**: that is an instructor decision made on 12/14 and is stated only
-here.
-
-> [!WARNING]
-> **Items marked INSTRUCTOR TO CONFIRM are not decided yet.** The course pages do not specify
-> them. They will be filled in here and on Canvas before 12/21. Until then, do not guess them.
+ever disagree, the source page wins. Tell me about the disagreement.
 
 ---
 
@@ -38,21 +32,25 @@ be built after 12/14.
 
 ## 1. Schedule for Monday 12/21
 
-**Time and room: INSTRUCTOR TO CONFIRM.** The class runs 3 hours.
+**Class starts at 13:00 (KST)** and runs 3 hours.
+
+- **Presentations:** Engineering Building II (제2공학관), Room 311
+- **Demo:** Chung Mong-Koo Future Automotive Research Center (정몽구미래자동차연구센터), 1st-floor lobby
 
 | Time into class | What happens |
 |---|---|
 | 0:00 – 0:20 | Setup, and the checks before any vehicle moves |
-| 0:20 – 0:55 | **Team 1**: presentation 15 min, questions 5 min, demo 15 min |
-| 0:55 – 1:30 | **Team 2** |
+| 0:20 – 0:55 | **Team 1** (vehicle 1): presentation 15 min, questions 5 min, demo 15 min |
+| 0:55 – 1:30 | **Team 2** (vehicle 2) |
 | 1:30 – 1:40 | Break |
-| 1:40 – 2:15 | **Team 3** |
+| 1:40 – 2:15 | **Team 3** (vehicle 3) |
 | 2:15 – 2:45 | Across the teams: what differed between three builds of one design |
 | 2:45 – 3:00 | What goes to `main`, and close |
 
-- **Team order: INSTRUCTOR TO CONFIRM** (including whether Team *n* is the team on vehicle *n*).
+- **Team *n* is the team on vehicle *n*.** Teams go in the order above.
 - **Inside your 35-minute slot, your team chooses** whether the presentation or the demo comes
-  first.
+  first. The presentation is in Room 311 and the demo is in the lobby, so plan your slot around
+  both locations.
 - **Your vehicle is charged and checked before your slot, not during it.**
 
 ---
@@ -106,9 +104,7 @@ failures were …"* is.
   placed on it, and anything set by hand on one laptop: a udev rule, an exported variable, a
   parameter changed in a terminal.
 
-**Slides: INSTRUCTOR TO CONFIRM** the file format, whose laptop presents, and whether slides are
-submitted (where, and by when). The course pages fix the length and the structure above, and
-nothing else about slides.
+**Slides:** each team presents **from its own laptop**, in Room 311.
 
 ### Questions, and "an arrow that is not yours"
 
@@ -173,13 +169,13 @@ Show the highest step you have evidence for, **with the steps below it first**.
 
 Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at all.
 
-**Step 2. A map of your zone of the lobby** (the "hallway map" step; [build step 8, Phase A](../../build/08-autonomous.md#82-phase-a-slam-mapping))
+**Step 2. A map of your zone of the demo lobby** (the "hallway map" step; [build step 8, Phase A](../../build/08-autonomous.md#82-phase-a-slam-mapping))
 
-- **Where:** **the lobby space right outside the classroom.** Each team chooses a suitable zone
-  within that lobby. **Pick your zone in advance, during the week, and note it.** Choose it with the
+- **Where:** the demo lobby, the **Chung Mong-Koo Future Automotive Research Center (정몽구미래자동차연구센터), 1st-floor lobby**. Each team chooses a suitable zone within that
+  lobby. **Pick your zone in advance, during the week, and note it.** Choose it with the
   **≥ 30 m closed-loop gate** in mind: the zone has to give you room to drive a loop that long.
   **Record the zone** in your SLAM gate entry in `docs/build/` and in your final report.
-  *Instructor decision, 12/14. No dimensions or route are set: the zone is yours to choose.*
+  No dimensions or route are set: the zone is yours to choose.
 - **The zone is a test area, and a lobby has people in it.** It must meet the
   [build step 7 test-area checklist](../../build/07-manual-drive.md): open and flat, no downhill
   run-out, nothing fragile within your measured coast-down distance. Clear it and mark it before
@@ -199,8 +195,8 @@ Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at a
 - **Save it:**
   `ros2 run nav2_map_server map_saver_cli -f config/maps/test_course`
 - **On the day:** the map may be **built live or loaded**. Either way, show the loop it closed.
-  **INSTRUCTOR TO CONFIRM** whether a map built before 12/21 is acceptable, or the map must be made
-  on the day, in the lobby.
+  **A map built before 12/21 may be used**, if it is **your team's own saved map of its zone**,
+  loaded **unedited** in Nav2 as the SLAM gate requires.
 
 **Step 3. A Nav2 goal** ([build step 8, Phases B–C](../../build/08-autonomous.md#83-phase-b-localization-on-the-saved-map))
 
@@ -220,12 +216,12 @@ It refuses to start on a real vehicle unless `vehicle:=` is 1, 2 or 3, `ROS_DOMA
 and your `vehicle<n>.yaml` has a **measured** `min_turning_radius`. Read the first screen of output
 for a `WRONG VEHICLE` block.
 
-**Which goal:** **INSTRUCTOR TO CONFIRM** the specific goal or goals for the demo, and whether the
-team or the instructor picks them. The course pages give only the progression:
+**Which goal:** **the instructor chooses the goal or goals on the spot.** Your engineer sends
+them. To be ready for that:
 
-- send goals with RViz **2D Goal Pose**
-- start with a **short straight-line goal** (the record sheet uses 5 m), and only then a goal that
-  needs a turn
+- goals are sent with RViz **2D Goal Pose**
+- in rehearsal, start with a **short straight-line goal** (the record sheet uses 5 m), and only
+  then a goal that needs a turn
 - choose goals with **at least 1 m of clearance**, because the footprint reaches about 0.8 m ahead
   of `base_link`
 - "reached" means within the goal tolerance of **0.6 m and 0.6 rad**, not exactly on the point
@@ -271,10 +267,10 @@ for. A team that lets a run continue to see whether it recovers has not.
 
 | What | Due | Where |
 |---|---|---|
-| **Final report**, one per team | **Monday 12/21, before class** (exact time: **INSTRUCTOR TO CONFIRM**) | Committed to your fork at `docs/course/reports/vehicle<n>.md`, using the [skeleton](../final-report.md#skeleton) |
+| **Final report**, one per team | **Monday 12/21, before class (13:00 KST).** Grading is done on 12/22 | Committed to your fork at `docs/course/reports/vehicle<n>.md`, using the [skeleton](../final-report.md#skeleton) |
 | **Fork state** (the Team deliverable) | **The start of class on 12/21.** That is the state that is graded | Your team's one fork: `firmware/`, `ros2_ws/src/mitt_hardware/`, `ros2_ws/src/mitt_bench/`, the report, and the gate entries in `docs/build/` |
-| **Presentation and demo** | Your slot on 12/21 | In the room |
-| **Peer evaluation 2** | **Held in class on 12/14 (Week 14).** It is the only one that adjusts a grade | Confidential. If you missed it: **INSTRUCTOR TO CONFIRM** a make-up |
+| **Presentation and demo** | Your slot on 12/21 | Presentation in Room 311, demo in the lobby (§1) |
+| **Peer evaluation 2** | **Held in class on 12/14 (Week 14).** It is the only one that adjusts a grade | Confidential. **A student who missed it receives the lowest score for it** ([Teams](../teams.md#effect-on-grade)) |
 
 **Final report sections:** 1. Approach (~1 page) · 2. Implementation (~1–2 pages, naming who
 built what) · 3. Results (~2 pages, one row per gate, plus the merge ladder as it happened) ·
@@ -327,7 +323,8 @@ a file.
 - [ ] The stack restarts from a clean terminal using only the files in the fork
 - [ ] Mapping zone in the lobby chosen and noted, and recorded in your SLAM gate entry and report
 - [ ] Map saved, and you know how you will place the vehicle on it
-- [ ] Slides done; each person knows their part and the time limit
+- [ ] Slides done, on the laptop you will present from; each person knows their part and the time
+      limit
 - [ ] Each person can explain one arrow in the architecture diagram that is not theirs
 - [ ] Roles decided: operator, spotter, engineer
 - [ ] Batteries charged: **vehicle pack, logic battery, laptop, RC transmitter**
@@ -340,20 +337,6 @@ a file.
 - [ ] The demo-day procedure rehearsed once, as it will run
 
 **If your team has a problem, tell me now, not on Monday.**
-
----
-
-## Instructor to confirm
-
-Not specified in the course pages as of 2026-12-14. Each one is marked where it appears above.
-
-1. Start time and room for 12/21
-2. Team order, and whether Team *n* is the team on vehicle *n*
-3. Whether a map built before 12/21 may be loaded, or the map must be built in the room
-4. The specific Nav2 goal or goals for the demo, and who chooses them
-5. Slides: file format, whose laptop presents, and whether and where they are submitted
-6. The exact time on 12/21 the final report and the fork state are read
-7. A make-up for anyone who missed peer evaluation 2 on 12/14
 
 ---
 
