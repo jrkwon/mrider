@@ -1,0 +1,177 @@
+Final Demo and Presentations: What to Do on Monday 12/21
+
+Posted Monday, December 14, 2026. Full version with formatting: https://jrkwon.github.io/mrider/course/announcements/2026-12-21-final-demo/
+
+Several of you asked two things: how far does the vehicle have to get, and what format is the presentation. This announcement answers both and lists everything else you need for next Monday. It summarizes Week 15 (https://jrkwon.github.io/mrider/course/weeks/w15/), Week 14 (https://jrkwon.github.io/mrider/course/weeks/w14/), Grading & Rubrics (https://jrkwon.github.io/mrider/course/grading/), the Final report page (https://jrkwon.github.io/mrider/course/final-report/), the Syllabus and Teams & Tracks. If this announcement and one of those pages ever disagree, the source page wins. Tell me about the disagreement.
+
+Items marked [INSTRUCTOR TO CONFIRM] are not decided yet. The course pages do not specify them. They will be filled in before 12/21. Until then, do not guess them.
+
+
+THE SHORT ANSWERS
+
+How far must the vehicle get? As far as you can show with evidence, and no further. The demo is a three-step ladder: teleop, then a hallway map, then a Nav2 goal. You show the highest step you passed in rehearsal, with the steps below it shown first. You do not have to reach step 3 to do well. "Honest failure outscores a lucky success": a team whose vehicle maps the hallway, cannot yet reach a Nav2 goal, and shows with evidence exactly why, has done better work than a team that reached a goal once and cannot say why it worked.
+
+What format is the presentation? 15 minutes, then 5 minutes of questions. Everyone on the team speaks. The structure is the final report's five sections, with fixed minutes (below). Questions go to individuals and may be about a part of the system that is not yours.
+
+
+1. SCHEDULE FOR MONDAY 12/21
+
+Time and room: [INSTRUCTOR TO CONFIRM]. The class runs 3 hours.
+
+- 0:00-0:20  Setup, and the checks before any vehicle moves
+- 0:20-0:55  Team 1: presentation 15 min, questions 5 min, demo 15 min
+- 0:55-1:30  Team 2
+- 1:30-1:40  Break
+- 1:40-2:15  Team 3
+- 2:15-2:45  Across the teams: what differed between three builds of one design
+- 2:45-3:00  What goes to main, and close
+
+- Team order: [INSTRUCTOR TO CONFIRM] (including whether Team n is the team on vehicle n).
+- Inside your 35-minute slot, your team chooses whether the presentation or the demo comes first.
+- Your vehicle is charged and checked before your slot, not during it.
+
+
+2. WHAT YOU ARE GRADED ON
+
+Two rubrics are applied on 12/21 (https://jrkwon.github.io/mrider/course/grading/).
+
+- Final demo & presentation (20%): what does the integrated vehicle do, and do you understand it? Read from the room on 12/21. 100 points: autonomous performance 25, technical depth 20, failure analysis 20, reproducibility 15, safety discipline 10, presentation 10.
+- Team deliverable (25%): is each track's subsystem in the repository, with its evidence? Read from your fork, as it stands at the start of class. 100 points: functionality 30, acceptance evidence 25, code and documentation quality 20, integration 15, failure analysis 10. Peer evaluation adjusts only this component, by up to plus or minus 15% of your individual share.
+
+Overclaiming costs points under Presentation. "It navigates autonomously" after one successful goal in one room is not a finding. "One goal reached in four attempts; the three failures were ..." is.
+
+
+3. THE PRESENTATION
+
+15 minutes, then 5 minutes of questions. Everyone speaks. Use this structure and these times:
+
+1. Approach (2 min): what you set out to build
+2. Implementation (3 min): what you actually built, and what differs from the design documents
+3. Results (4 min): the acceptance gates, as number, procedure, conditions, trials
+4. Failure analysis (4 min): the heart of it. What broke, which subsystem, what evidence
+5. Reproduction (2 min): what another team needs in order to repeat your result
+
+What the content should look like:
+
+- Results: one entry per acceptance gate (section 6 below). A gate you did not reach shows the number you did reach. A gate you did not measure says why. "Missing a gate is a result"; a blank is not.
+- Failure analysis: for each significant failure, five lines. Observed (what a sensor or a log showed, not "it crashed"). Subsystem. Evidence (the bag, plot or log line, or the experiment that ruled the others out). Change. Outcome (with the number before and after; "not fixed" is an outcome). Include failures you did not fix.
+- Reproduction: the fork commit and firmware commit, the files, the exact commands, the saved map and how the vehicle was placed on it.
+
+Slides: [INSTRUCTOR TO CONFIRM] the file format, whose laptop presents, and whether slides are submitted (where, and by when). The course pages fix the length and the structure above, and nothing else about slides.
+
+Questions, and "an arrow that is not yours": questions go to individuals and may be about a part of the system you did not build. "The AI wrote it" and "that was the other track" are not answers (https://jrkwon.github.io/mrider/course/syllabus/#academic-integrity). Expect to be asked about an arrow in the Week 14 architecture diagram that is not yours (https://jrkwon.github.io/mrider/course/weeks/w14/#4-the-architecture-once-as-a-whole). Every arrow is an interface one track gave another. Before Monday, trace one command through all of it, out loud, as a team: F710 pad or Nav2 -> twist_mux -> ackermann controller -> mitt_hardware -> micro-ROS agent -> (USB) -> Teensy firmware -> motor driver, relay MUX, RC receiver, E-stop; and back: Teensy firmware -> DbwStatus -> odometry node -> EKF -> SLAM / AMCL -> Nav2.
+
+
+4. THE DEMO: 15 MINUTES AT THE VEHICLE
+
+Safety comes before the rubric. No Stage 5, no driving. No E-stop on the move, no autonomy.
+
+- The staged bring-up (https://jrkwon.github.io/mrider/design/safety/#6-bring-up-protocol-staged-wheels-off-first) is bench before vehicle, wheels off before wheels on, walking pace before anything faster. A team that skipped a stage does not drive. It presents, and demonstrates on stands.
+- Autonomy engages only after Stage 5 has passed: on the ground, at walking pace, operator alongside, E-stop tested under motion. A team that has a map and a Nav2 goal working but has not shown the E-stop on the move does not run step 3.
+- A step your vehicle has not passed in rehearsal is not attempted for the first time in front of the class.
+- Everything from build step 7 (https://jrkwon.github.io/mrider/build/07-manual-drive/) still applies under autonomy: walking speed at most, and a clear area sized by your measured coast-down distance.
+
+Roles. Decide these before Monday. One person per role for the whole run.
+
+- Operator: holds the RC transmitter, thumbs on the sticks, for the whole run.
+- Spotter: hand on the E-stop. Watches the vehicle and the people, not the screen.
+- Engineer: at the laptop. The only one who sends commands.
+
+The ladder. Show the highest step you have evidence for, with the steps below it first.
+
+Step 1. Teleop on the floor (https://jrkwon.github.io/mrider/build/07-manual-drive/)
+- Drive with the F710 gamepad at walking pace.
+- RC takes the vehicle back: the operator takes the sticks while the gamepad is commanding, and the RC preempts on both axes.
+- E-stop on the move cuts traction and the vehicle reverts to STOCK.
+- Step 1 is not optional and not a formality. It is what allows steps 2 and 3 at all.
+
+Step 2. A hallway map (https://jrkwon.github.io/mrider/build/08-autonomous/#82-phase-a-slam-mapping)
+- Where: "the test space", which is the term the course pages use for it. [INSTRUCTOR TO CONFIRM the exact hallway or area, and the route that forms the loop.]
+- What the map must have: a slam_toolbox map that closes a loop of at least 30 m. The same wall seen twice agrees within 10 cm (single-thickness walls, not doubled). It is saved, and it loads in Nav2 unedited. The start point returns to itself.
+- How to make it: drive it manually with the gamepad (you are not navigating yet), slowly and smoothly, and close the loop deliberately by returning along a path you have already driven. Watch the EKF, not only the map.
+- Save it: ros2 run nav2_map_server map_saver_cli -f config/maps/test_course
+- On the day: the map may be built live or loaded. Either way, show the loop it closed. [INSTRUCTOR TO CONFIRM whether a map built before 12/21 is acceptable, or the map must be made in the room.]
+
+Step 3. A Nav2 goal (https://jrkwon.github.io/mrider/build/08-autonomous/#83-phase-b-localization-on-the-saved-map)
+Placing the vehicle on the saved map:
+1. Stop SLAM. Start localization on the saved map, with an absolute path: ros2 launch mitt_navigation localization.launch.py use_sim_time:=false map:=/absolute/path/to/test_course.yaml
+2. In RViz, give AMCL a 2D Pose Estimate before you start Nav2. Until AMCL has a pose there is no map frame, and Nav2 waits for it without reporting an error.
+3. Drive a little manually and confirm the pose stays locked. Write down how you placed the vehicle on the map: the reproduction section needs it.
+Then start Nav2, after real.launch.py and after localization: ros2 launch mitt_navigation nav2.launch.py vehicle:=<n> use_sim_time:=false
+It refuses to start on a real vehicle unless vehicle:= is 1, 2 or 3, ROS_DOMAIN_ID is 10 + n, and your vehicle<n>.yaml has a measured min_turning_radius. Read the first screen of output for a WRONG VEHICLE block.
+Which goal: [INSTRUCTOR TO CONFIRM the specific goal or goals for the demo, and whether the team or the instructor picks them.] The course pages give only the progression:
+- send goals with RViz 2D Goal Pose
+- start with a short straight-line goal (the record sheet uses 5 m), and only then a goal that needs a turn
+- choose goals with at least 1 m of clearance, because the footprint reaches about 0.8 m ahead of base_link
+- "reached" means within the goal tolerance of 0.6 m and 0.6 rad, not exactly on the point
+- the only recovery behavior is wait. A vehicle that noses into an obstacle is finished until the operator takes the RC sticks
+- reverse has been driven in the twin only. Before any goal that may need reverse, check in RViz that /scan has returns behind the vehicle, and treat the first reverse as a first run
+
+Before the first run:
+- Clear area marked; everyone not in a role is behind the line
+- E-stop pressed once: traction cuts and the vehicle reverts to STOCK. Sticks centered, hands off, then reset
+- RC override taken once under a laptop command: it preempts on both axes
+- MITT_VEHICLE=<n> sourced in every terminal; vehicle:=<n> on every launch; use_sim_time:=false
+- No WRONG VEHICLE block in the Nav2 terminal
+- /mitt/dbw/status at 50 Hz or more
+- Map loaded and localization converged, if you are showing step 2 or 3
+- For a goal that needs reverse: /scan shows the space behind the vehicle in RViz
+
+Each run:
+- Course clear, said aloud
+- Call and response: "Commanding." / "Ready." / "Clear." / "Go."
+- Afterwards, before anything else: the outcome written down (time, interventions, anomalies)
+- Vehicle to STOCK between runs
+
+When it goes wrong, and it may: stop, say what you saw, and say what you think it is. A team that halts a run with the E-stop at the right moment has demonstrated what the safety rubric is for. A team that lets a run continue to see whether it recovers has not.
+
+Teardown:
+- E-stop latched, MUX de-energized, pack disconnected
+- Bags and logs copied off the laptop before it leaves the room
+
+
+5. DELIVERABLES AND DEADLINES
+
+- Final report, one per team. Due Monday 12/21, before class (exact time: [INSTRUCTOR TO CONFIRM]). Committed to your fork at docs/course/reports/vehicle<n>.md, using the skeleton (https://jrkwon.github.io/mrider/course/final-report/#skeleton). Sections: 1. Approach (~1 page), 2. Implementation (~1-2 pages, naming who built what), 3. Results (~2 pages, one row per gate, plus the merge ladder as it happened), 4. Failure analysis (~2 pages, the heart of it), 5. Reproduction (~1 page), plus an AI assistance section ("none" is a complete answer if it is true).
+- Fork state (the Team deliverable). Graded as it stands at the start of class on 12/21. Your team's one fork: firmware/, ros2_ws/src/mitt_hardware/, ros2_ws/src/mitt_bench/, the report, and the gate entries in docs/build/. It must be merged with upstream/main and build from a clean clone, with no squash merges and every member's commits under their own name (https://jrkwon.github.io/mrider/course/teams/#1-one-fork-per-team-all-your-code-goes-there). A parameter set with ros2 param set is not in your repository: restart the stack from a clean terminal and confirm it still behaves.
+- Presentation and demo: your slot on 12/21, in the room.
+- Peer evaluation 2: already held, in class on 12/14. It is the only one that adjusts a grade. If you missed it: [INSTRUCTOR TO CONFIRM a make-up].
+
+After 12/21, for each deliverable the implementation with the strongest acceptance-gate evidence is merged to main with its history. Which one is merged is not a grade.
+
+
+6. EVIDENCE TO BRING
+
+Bring evidence, not descriptions. For every claim you make on Monday, you should be able to point at a file.
+
+- An entry for every acceptance gate in your fork's docs/build/: the number with its spread, the number of trials, the procedure, the conditions, and where the raw data is. The gates:
+  - colcon build && colcon test: clean; the tests assert something that is not a linter
+  - /mitt/dbw/status rate: 50 Hz or more; zero USB session dropouts over at least 30 min
+  - F710 gamepad to wheel-motion latency: 100 ms or less at p95
+  - Same launch in sim and on hardware: differs only in the plugin
+  - Twin against vehicle: steering range, rate limit, wheelbase, command latency within 10%
+  - Odometry: drift 2% or less over 20 m straight; heading error 5 degrees or less after a closed 20 m figure-8
+  - SLAM: closes a loop of at least 30 m; the same wall agrees within 10 cm; the map loads in Nav2 unedited
+- Bags and logs behind those numbers, committed or with their location stated.
+- The saved map (config/maps/test_course.pgm and .yaml) and how the vehicle is placed on it.
+- The failure analysis: five lines per failure, each pointing at its evidence.
+- The merge ladder as it happened (Merges 1-4: what was shown, and what was not and why).
+- Your run log from rehearsal and from the day.
+
+
+7. THE NIGHT BEFORE: CHECKLIST
+
+- Final report committed to your fork
+- Every acceptance gate has an entry: a number, or the reason there is none
+- Fork merged with upstream/main, and it builds from a clean clone
+- Someone outside the track has followed the README without help
+- The stack restarts from a clean terminal using only the files in the fork
+- Map saved, and you know how you will place the vehicle on it
+- Slides done; each person knows their part and the time limit
+- Each person can explain one arrow in the architecture diagram that is not theirs
+- Roles decided: operator, spotter, engineer
+- Batteries charged: vehicle pack, logic battery, laptop, RC transmitter
+- Vehicle pack charged in place, through the external charge port, with the vehicle safed (https://jrkwon.github.io/mrider/design/vehicle/#312-charging-the-traction-pack-and-keeping-it-chargeable). If your team spliced into the pack's leads, follow the remediation steps (https://jrkwon.github.io/mrider/build/03-electrical/#if-your-team-already-spliced-into-the-packs-leads) and tell me before Monday
+- The demo-day procedure rehearsed once, as it will run
+
+If your team has a problem, tell me now, not on Monday.

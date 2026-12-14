@@ -93,7 +93,7 @@ Week 0 is orientation. Individual labs run Weeks 1–5; team tracks run Weeks 6�
 | [12](weeks/w12.md) | 11/30 | Nav2 — **★ mid-semester presentation**, carrying **Merge 2: Simulation + Software** | — |
 | [13](weeks/w13.md) | 12/07 | Simulation to reality — **★ Merge 3: the ADR-SW4 gate** | — |
 | [14](weeks/w14.md) | 12/14 | Validation and failure analysis — **★ Merge 4**, dress rehearsal | — |
-| [15](weeks/w15.md) | 12/21 | **★ Final demo and presentations** | [Final report](final-report.md) |
+| [15](weeks/w15.md) | 12/21 | **★ Final demo and presentations**. [What to do on 12/21](announcements/2026-12-21-final-demo.md) | [Final report](final-report.md) |
 
 From Week 13 the lecture is thirty minutes and the rest of the session is integration at the
 vehicle.
