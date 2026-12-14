@@ -156,8 +156,9 @@ It also compares the body of the running robot with `vehicle:=<n>` and prints a 
 > [!CAUTION]
 > **Autonomous reverse is unproven on a real vehicle**
 >
-> The committed parameters let the planner reverse (`motion_model_for_search: REEDS_SHEPP`,
-> `allow_reversing: true`), and `nav2.launch.py` runs them on a real vehicle unchanged. The
+> Vehicle 1 uses forward-only `DUBIN`, `allow_reversing: false` and a 0.30 m/s
+> forward limit when launched with `vehicle:=1 use_sim_time:=false`. Choose a
+> forward goal for its rehearsal. The stock twin profile allows reverse. The
 > LiDAR scans 360° from the top of the mast, so a reverse segment is driven against a live
 > costmap, but it has been driven **in the twin only**
 > ([software.md §4.5](../design/software.md#45-planner-swap-to-smacplannerhybrid-resolved-2026-08-09)).
@@ -187,7 +188,7 @@ footprint reaches about 0.8 m ahead of `base_link`.
 | Straight-line goal, 5 m | reaches it | | The simplest goal there is; a failure here is localization, not planning |
 | Goal requiring a single turn | reaches it | | First goal the turning radius constrains; an undrivable path means the measured radius is too small |
 | `/scan` returns behind the vehicle | **present over the whole rear half** | | An empty sector is an occlusion: the costmap there is never updated — see the caution above |
-| First reverse segment | driven, operator on the sticks | m | Reverse has been driven in the twin only; yours is the first evidence |
+| First reverse segment (reverse-capable profiles only) | operator on the sticks | m or N/A | Vehicle 1's real profile is forward-only. Autonomous reverse has been driven in the twin only. |
 | Path-tracking error, worst case | — *(your course)* | m | No reference: compare against your own earlier runs |
 | Recoveries (`wait`) triggered | **as few as possible** | | Frequent recoveries mean the costmap or the footprint is wrong, not that Nav2 is working |
 

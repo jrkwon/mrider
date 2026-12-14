@@ -19,6 +19,19 @@ MRider is a **research and education platform**: rigorous enough for autonomous-
 > Hardware sourcing is underway ([order log](docs/order-log.md)). Taught as
 > [자율주행미들웨어응용](docs/course/syllabus.md), Fall 2026.
 
+## 1호차 실차 주행 · Week 14 Merge 4
+
+1호차는 `vehicle1` 펌웨어와 ROS 도메인 11을 사용한다. 실차 Nav2는 전진 전용이며 목표 속도는 0.30 m/s다. 실제로 올린 펌웨어와 조향·거리 보정을 검증하기 전에는 실차 플러그인이 초기화를 거부한다.
+
+| 순서 | 현장에서 확인할 결과 |
+|---|---|
+| 준비 | 주행용 이미지와 SHA-256, 조향 영점·기준·환산계수, 전진 틱당 이동거리, 바퀴를 띄운 상태의 RC 인수와 비상정지 |
+| 1. 지상 teleop | 조이스틱 주행 중 RC가 조향과 구동을 인수한다. 이동 중 E-stop으로 구동 전원이 끊기고 STOCK으로 복귀하며 타행거리를 기록한다. |
+| 2. 복도 지도 | 30 m 이상 폐루프를 주행해 같은 벽의 재관측 차이 10 cm 이내를 확인하고 지도를 저장한다. |
+| 3. Nav2 목표 | Stage 5 통과 후 저장한 원본 지도에서 AMCL 초기 자세를 지정하고 전진 목표 도달을 기록한다. |
+
+[1호차 측정 항목·터미널별 실행 명령·검증 기록표](ros2_ws/src/mitt_hardware/README.md#week-14-merge-4) · [수업 시연 기준](docs/course/weeks/w14.md)
+
 ## System at a Glance
 
 | Subsystem | Design |
@@ -29,7 +42,7 @@ MRider is a **research and education platform**: rigorous enough for autonomous-
 | Odometry | One quadrature encoder on one drive-motor shaft — **PPR must be measured, never inherited** (finding F7) — roll-out calibrated, fused with the IMU in an EKF — [ADR C](docs/design/dbw.md) |
 | Sensors | Front camera + 2D LiDAR (minimum); BNO085-class IMU; GNSS/RTK as a growth path. The LiDAR scans 360° from the top of the mast; nothing sees below its scan plane |
 | Compute | Onboard laptop (own battery) running ROS 2 Humble — SLAM, Nav2, and an end-to-end NN pipeline |
-| Safety | Hardware E-stop, relay MUX (default = stock), hardware RC signal MUX, SBUS override — **three of the four work with the firmware dead** — plus failsafe matrix + FMEA |
+| Safety | Hardware E-stop, relay MUX (default = stock), RC signal MUX and i-BUS override. On vehicle 1, loss of Teensy power releases the relay to STOCK. See the [open RC takeover verification](firmware/mitt_dbw/TODO.md#6-정해야-할-것). |
 
 Estimated cost: **~$725 Tier 1 / ~$910 both tiers**, contingency included (see [BOM](docs/design/bom.md); line items sum to $658 / $826).
 

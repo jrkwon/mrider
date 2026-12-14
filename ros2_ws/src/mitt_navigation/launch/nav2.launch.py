@@ -32,6 +32,9 @@ copy of the parameter file
 (mitt_description/config/vehicle_config.py). A vehicle that has measured
 none of those values runs on the committed file, which is the estimates.
 
+With vehicle:=1 use_sim_time:=false, that copy also selects forward-only
+Dubins paths and caps the path controller and smoother at 0.30 m/s.
+
 On a real vehicle (use_sim_time:=false) this file refuses to start unless
 all three hold, for the reason real.launch.py has no default - the estimates
 are nobody's vehicle, and a planner radius below the real one plans paths
