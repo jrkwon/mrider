@@ -37,21 +37,20 @@ be built after 12/14.
 - **Presentations:** Engineering Building II (제2공학관), Room 311
 - **Demo:** Chung Mong-Koo Future Automotive Research Center (정몽구미래자동차연구센터), 1st-floor lobby
 
-| Time into class | What happens |
-|---|---|
-| 0:00 – 0:20 | Setup, and the checks before any vehicle moves |
-| 0:20 – 0:55 | **Team 1** (vehicle 1): presentation 15 min, questions 5 min, demo 15 min |
-| 0:55 – 1:30 | **Team 2** (vehicle 2) |
-| 1:30 – 1:40 | Break |
-| 1:40 – 2:15 | **Team 3** (vehicle 3) |
-| 2:15 – 2:45 | Across the teams: what differed between three builds of one design |
-| 2:45 – 3:00 | What goes to `main`, and close |
+| Order | What happens | Length |
+|---|---|---|
+| 1 | Setup, and the checks before any vehicle moves | 20 min |
+| 2 | **Presentations, in Room 311:** Team 1, then Team 2, then Team 3 | 15 min + 5 min of questions each (60 min) |
+| 3 | Break | 10 min |
+| 4 | **Everyone walks to the lobby.** The two buildings are 2–3 minutes apart | 2–3 min |
+| 5 | **Demos, in the lobby:** Team 1 (vehicle 1), then Team 2 (vehicle 2), then Team 3 (vehicle 3) | 15 min each (45 min) |
+| 6 | Across the teams: what differed between three builds of one design | 30 min |
+| 7 | What goes to `main`, and close | 15 min |
 
-- **Team *n* is the team on vehicle *n*.** Teams go in the order above.
-- **Inside your 35-minute slot, your team chooses** whether the presentation or the demo comes
-  first. The presentation is in Room 311 and the demo is in the lobby, so plan your slot around
-  both locations.
-- **Your vehicle is charged and checked before your slot, not during it.**
+- **Team *n* is the team on vehicle *n*.**
+- **The order is fixed.** All three teams present first, in Room 311. Then everyone walks to the
+  lobby together, and the three teams demo in the same order. Teams do not choose the order.
+- **Your vehicle is charged and checked before the demos begin, not during your demo.**
 
 ---
 
@@ -267,10 +266,10 @@ for. A team that lets a run continue to see whether it recovers has not.
 
 | What | Due | Where |
 |---|---|---|
-| **Final report**, one per team | **Monday 12/21, before class (13:00 KST).** Grading is done on 12/22 | Committed to your fork at `docs/course/reports/vehicle<n>.md`, using the [skeleton](../final-report.md#skeleton) |
+| **Final report**, one per team | **Monday 12/21, before class (13:00 KST).** This is the deadline. 12/22 is only the date by which I finish all course grading, not a later deadline | Committed to your fork at `docs/course/reports/vehicle<n>.md`, using the [skeleton](../final-report.md#skeleton) |
 | **Fork state** (the Team deliverable) | **The start of class on 12/21.** That is the state that is graded | Your team's one fork: `firmware/`, `ros2_ws/src/mitt_hardware/`, `ros2_ws/src/mitt_bench/`, the report, and the gate entries in `docs/build/` |
-| **Presentation and demo** | Your slot on 12/21 | Presentation in Room 311, demo in the lobby (§1) |
-| **Peer evaluation 2** | **Held in class on 12/14 (Week 14).** It is the only one that adjusts a grade | Confidential. **A student who missed it receives the lowest score for it** ([Teams](../teams.md#effect-on-grade)) |
+| **Presentation and demo** | 12/21, in the fixed order of §1 | Presentations in Room 311, then demos in the lobby |
+| **Peer evaluation 2** | **Held in class on 12/14 (Week 14).** It is the only one that adjusts a grade | Confidential. **A student who missed it receives the lowest adjustment factor, 0.85** (the floor of the ±15% adjustment) ([Teams](../teams.md#effect-on-grade)) |
 
 **Final report sections:** 1. Approach (~1 page) · 2. Implementation (~1–2 pages, naming who
 built what) · 3. Results (~2 pages, one row per gate, plus the merge ladder as it happened) ·
