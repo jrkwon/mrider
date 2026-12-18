@@ -1,0 +1,17 @@
+file                 data/twin_v1_steer_step_run1.csv
+lock-to-lock steps   21
+joint_states period  10.0 ms (resolution of every time below)
+command latency      median 20.00  min 19.00  max 20.00  p95 20.00  ms  (n=21)
+steer rate           median 1.00  min 1.00  max 1.00  p95 1.00  rad/s  (n=21)
+lock, left wheel     median 22.50  min 22.50  max 22.50  p95 22.50  deg  (n=21)
+lock, right wheel    median 22.50  min 22.50  max 22.50  p95 22.50  deg  (n=21)
+lock, bicycle        median 22.50  min 22.50  max 22.50  p95 22.50  deg  (n=21)
+
+file                 data/twin_v1_steer_step_run2.csv
+lock-to-lock steps   21
+joint_states period  10.0 ms (resolution of every time below)
+command latency      median 20.00  min 19.00  max 20.00  p95 20.00  ms  (n=21)
+steer rate           median 1.00  min 1.00  max 1.00  p95 1.00  rad/s  (n=21)
+lock, left wheel     median 22.50  min 22.50  max 22.50  p95 22.50  deg  (n=21)
+lock, right wheel    median 22.50  min 22.50  max 22.50  p95 22.50  deg  (n=21)
+lock, bicycle        median 22.50  min 22.50  max 22.50  p95 22.50  deg  (n=21)
