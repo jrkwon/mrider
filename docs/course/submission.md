@@ -212,7 +212,7 @@ Every report has an `## AI assistance` section, and `check` refuses a report whe
 Name the tool and say what you used it for, or write `none`.
 
 This is not a trap. The [syllabus policy](syllabus.md) is *declare it, own it* — you are responsible
-for every line you submit, and "the AI wrote it" is not a defence for something you cannot explain.
+for every line you submit, and "the AI wrote it" is not a defense for something you cannot explain.
 An honest declaration costs you nothing. An undeclared one is an integrity matter.
 
 ---

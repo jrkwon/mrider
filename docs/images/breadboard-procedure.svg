@@ -41,7 +41,7 @@
 <text x="44" y="734" font-size="14.5" font-weight="bold" fill="#991b1b">Before a single wire goes in</text>
 <text x="44" y="760" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">The TO-92 pin order is not guessable.</tspan> Reversed V<tspan font-size="9">CC</tspan>/GND destroys the part — that is what the fourteen spares are for, and it is</text>
 <text x="58" y="782" font-size="12.5" fill="#7f1d1d">a far cheaper lesson on a breadboard than on a soldered board. <tspan font-weight="bold">Bend the legs out to 2.54 mm</tspan> before inserting.</text>
-<text x="44" y="804" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">Keep them in the labelled bag until each one is fitted.</tspan> TI marks a TO-92 body with an abbreviated code, so loose parts are</text>
+<text x="44" y="804" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">Keep them in the labeled bag until each one is fitted.</tspan> TI marks a TO-92 body with an abbreviated code, so loose parts are</text>
 <text x="58" y="826" font-size="12.5" fill="#7f1d1d">unidentifiable and <tspan font-weight="bold">BC looks exactly like AG</tspan>.</text>
 <text x="44" y="848" font-size="12.5" fill="#7f1d1d"><tspan font-weight="bold">Beep the three boards' − rails together before powering up.</tspan> A missing ground reads as a dead sensor, and on the vehicle</text>
 <text x="58" y="870" font-size="12.5" fill="#7f1d1d">this same joint becomes the star ground at the motor driver.</text>

@@ -46,7 +46,7 @@ bash scripts/lab.sh grade 1 --zips ~/Downloads/lab1
 ```
 
 **Grade the archive, not the branch.** The LMS upload is the authoritative submission, so `--zips`
-checks the artefact that actually counts. The archive is cut from the commit with `git archive`, so
+checks the artifact that actually counts. The archive is cut from the commit with `git archive`, so
 it agrees with the branch unless someone has gone out of their way.
 
 `--roster course/roster-2026-fall.txt` runs identical checks against git instead. It is the faster
@@ -284,6 +284,10 @@ demo looking like a zero.
 `peer_mult` column only after it has been read against the free text and the commits. It multiplies
 the Team deliverable and nothing else, and the result is limited to the full 25%: a multiplier
 above 1.00 can recover points a team lost, not exceed the component.
+
+**An individual score that differs from the team's** ([rule](teams.md#effect-on-grade)) has no column
+here: the script reads the three team components from the team rows only. Enter it in Canvas, put
+the evidence in the `note` column, and expect the script's total for that student to differ.
 
 ---
 

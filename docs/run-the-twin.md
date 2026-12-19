@@ -158,15 +158,16 @@ fails to plan. Drive a lap or two before asking it to navigate.
     the real vehicle's philosophy that motion requires a human actively holding something
     ([safety.md §1.2](design/safety.md#12-live-override-inside-dbw-mode-two-layers)).
 
-    | Control | Action |
-    |---|---|
-    | **LB** (button 4) | deadman — hold to enable |
-    | **RB** (button 5) | turbo (0.5 → 1.0 m/s) |
-    | Left stick ↑↓ (axis 1) | throttle |
-    | Right stick ←→ (axis 3) | steering |
+    | Control | Action | Launch argument |
+    |---|---|---|
+    | **LB** (button 4) | deadman — hold to enable | `enable_button:=4` |
+    | **RB** (button 5) | turbo (0.5 → 1.0 m/s) | `enable_turbo_button:=5` |
+    | Left stick ↑↓ (axis 1) | throttle | `axis_linear:=1` |
+    | Right stick ←→ (axis 3) | steering | `axis_angular:=3` |
 
     Mapping assumes an Xbox-style layout. For a different pad, read `ros2 topic echo /joy`
-    and override the `*_button` / `axis_*` parameters.
+    and override the `*_button` / `axis_*` launch arguments, for example
+    `ros2 launch mitt_control teleop.launch.py axis_angular:=2`.
 
 === "Without a gamepad"
 
@@ -273,8 +274,8 @@ pgrep -af "gz sim|ros2 launch"
 ## What this cannot tell you
 
 The twin is a software development vehicle. It deliberately does **not** model backlash in
-the steering gearbox, encoder noise and quantisation, USB latency and jitter, motor stall, or
-tyre slip on a real floor. Those belong to Track B and the
+the steering gearbox, encoder noise and quantization, USB latency and jitter, motor stall, or
+tire slip on a real floor. Those belong to Track B and the
 [bench tests](build/06-bench-test.md).
 
 A policy that works here is not validated. It is *ready to be tested* on hardware.

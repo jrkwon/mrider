@@ -16,6 +16,11 @@ and links to the design document that specifies the details.
 > design documents remain the authoritative specification; where a build step and a design
 > document disagree, the design document is correct.
 
+> [!TIP]
+> **Building one outside the course?** Start with the [Builder's Path](builders-path.md): one page,
+> in order, from the first purchase to a Nav2 goal, with what is still missing stated up front.
+> The two boards are specified for a PCB layout in the [Board Specification](boards.md).
+
 ## The eight steps
 
 | # | Step | Gate you must pass to continue |
@@ -44,7 +49,7 @@ stock inline protector, the stock ECU with its four sockets, the steering gearmo
 paralleled rear motors. The power box holds the 25 A fuse, XT60, E-stop contactor and button,
 the barrier block, the four-pole relay MUX and the motor driver. The logic box holds the
 isolated LiFePO4 pack, two UBECs, the Teensy on its signal perfboard, the RC servo MUX and the
-RC receiver. Sensors and the autonomy laptop hang off those. Edges are coloured by what the
+RC receiver. Sensors and the autonomy laptop hang off those. Edges are colored by what the
 wire carries: traction, authority through the MUX, logic rail, signal and
 USB](../images/system-overview.svg)](../images/system-overview.svg)
 
@@ -55,7 +60,7 @@ USB](../images/system-overview.svg)](../images/system-overview.svg)
 > **It names parts on purpose, and [architecture.md](../design/architecture.md) does not**
 >
 > The design-side block diagram says *"traction battery pack"* and *"motor driver"* so that it
-> does not go stale when a part changes — and it did not, when the Sabertooth was cancelled.
+> does not go stale when a part changes — and it did not, when the Sabertooth was canceled.
 > This figure is the opposite document: it names the actual part, the actual pin and the actual
 > tap, so a builder can trace one wire end to end without opening six pages.
 >

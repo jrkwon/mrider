@@ -39,7 +39,7 @@
   <rect x="360" y="242" width="40" height="8" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1"/>
   <rect x="360" y="394" width="40" height="8" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1"/>
   <line x1="60" y1="322" x2="585" y2="322" stroke="#64748b" stroke-width="1.5" stroke-dasharray="9 5"/>
-  <text x="508" y="314" font-size="10.5" fill="#64748b">axle centreline</text>
+  <text x="508" y="314" font-size="10.5" fill="#64748b">axle centerline</text>
   <rect x="448" y="118" width="34" height="408" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
   <text x="490" y="150" font-size="11.5" fill="#64748b">wheel</text>
   <text x="490" y="165" font-size="10" fill="#94a3b8">(comes off)</text>
@@ -79,7 +79,7 @@
   <text x="389" y="476" font-size="10.5" fill="#334155" text-anchor="middle">8 mm — already measured</text>
   <rect x="44" y="612" width="540" height="104" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="60" y="634" font-size="12.5" font-weight="bold" fill="#92400e">Why clamp the nose instead of bolting to screw bosses</text>
-  <text x="60" y="654" font-size="12" fill="#78350f">The nose is a cylinder <tspan font-weight="bold">concentric with the axle</tspan>, so a clamp on it is centred on the</text>
+  <text x="60" y="654" font-size="12" fill="#78350f">The nose is a cylinder <tspan font-weight="bold">concentric with the axle</tspan>, so a clamp on it is centered on the</text>
   <text x="60" y="672" font-size="12" fill="#78350f">magnet track automatically: the <tspan font-weight="bold">air gap becomes a printed dimension, not an</tspan></text>
   <text x="60" y="690" font-size="12" fill="#78350f"><tspan font-weight="bold">alignment skill</tspan>, and it is one part for all three vehicles. Bolting to bosses needs their</text>
   <text x="60" y="708" font-size="12" fill="#78350f">count, thread, position and facing — and still leaves the gap to be eyeballed.</text>

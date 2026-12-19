@@ -733,7 +733,7 @@
 <text x="58" y="1441" font-size="12" fill="#1e40af">volts and the Teensy 4.1 is not 5 V tolerant.</text>
 <rect x="600" y="1155" width="556" height="334" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
 <text x="620" y="1182" font-size="14" font-weight="bold" fill="#5b21b6">Reading the drawing</text>
-<text x="620" y="1207" font-size="12" fill="#6d28d9"><tspan font-weight="bold">Thick coloured runs</tspan> are bare tinned wire soldered</text>
+<text x="620" y="1207" font-size="12" fill="#6d28d9"><tspan font-weight="bold">Thick colored runs</tspan> are bare tinned wire soldered</text>
 <text x="634" y="1225" font-size="12" fill="#6d28d9">along the holes: three buses and the GND spine.</text>
 <text x="620" y="1243" font-size="12" fill="#6d28d9"><tspan font-weight="bold">Thin runs</tspan> are insulated hookup wire, 22&#8211;24 AWG.</text>
 <text x="620" y="1261" font-size="12" fill="#6d28d9"><tspan font-weight="bold">Dashed</tspan> means route it on the reverse side &#8212; it</text>

@@ -17,7 +17,7 @@
        false = real vehicle    (mitt_hardware, Track B) -->
   <xacro:arg name="sim" default="true"/>
 
-  <!-- 0 = the estimates. 1|2|3 = that vehicle's measured values over them. -->
+  <!-- 0 = the estimates. 1|2|3|88 = that vehicle's measured values over them. -->
   <xacro:arg name="vehicle" default="0"/>
 
   <!-- The controller parameters the Gazebo plugin loads. The launch files pass

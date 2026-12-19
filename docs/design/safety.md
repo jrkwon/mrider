@@ -36,7 +36,7 @@ Because a single MCU now holds the steering loop, the throttle output, override,
 > [!CAUTION]
 > **The trade, stated plainly**
 >
-> Through Layer B the override commands raw **effort**, open-loop — not an angle. That is a behavioral change from Layer A and from the superseded design, and it must be **re-analysed at bring-up, not assumed**. It is nonetheless exactly what B-MROVER does in *normal* operation (finding F2: `joystick_control.py:70,75,100-109` map the stick straight to effort with no position loop anywhere in the repository), and it is acceptable for an emergency mode where the goal is to get the vehicle away from a hazard, not to track a trajectory.
+> Through Layer B the override commands raw **effort**, open-loop — not an angle. That is a behavioral change from Layer A and from the superseded design, and it must be **re-analyzed at bring-up, not assumed**. It is nonetheless exactly what B-MROVER does in *normal* operation (finding F2: `joystick_control.py:70,75,100-109` map the stick straight to effort with no position loop anywhere in the repository), and it is acceptable for an emergency mode where the goal is to get the vehicle away from a hazard, not to track a trajectory.
 
 ### 1.3 Authority priority (highest wins)
 
@@ -61,7 +61,7 @@ Behavior on each loss scenario. "Traction" = drive motors; "steering" = the Teen
 | 2 | **USB link loss** (micro-ROS session drops) | Teensy: no session / no setpoint. Laptop: `/mitt/dbw/status` stale > 250 ms | Teensy enters `ESTOP` autonomously; laptop halts Nav2 | **Centered, then de-energized** | reconnect; agent re-establishes session |
 | 3 | **RC loss** (TX off or out of range) | Teensy: RC frame timeout; MUX channel goes to failsafe value | Enter `ESTOP`: **throttle → 0** | Centered, then de-energized | TX re-links; explicit re-arm |
 | 4 | **Battery sag / brownout** (pack droops under stall) | logic-rail undervoltage monitor | logic rail dips below threshold → **MUX coil drops → revert to STOCK**. *The driver has no low-voltage cutoff: its battery monitor blinks an LED and keeps the motors powered ([dbw.md §4.1](dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29)). This cell said otherwise until 2026-11-10* | steering motor de-energizes with the coil → **freewheel** (§4) | recharge/settle; isolation (§5) should prevent the dip |
-| 5 | **E-stop pressed** (operator or bump) | hardwired contactor | **traction power cut**; MUX coil dropped → STOCK | steering motor loses power → **freewheel** (non-self-centering column); acceptable at ≤ walking speed (§4) | **transmitter sticks centred, then** manual reset of latch — releasing it powers the driver up, and the driver takes what it sees as *stop* (note below); then the re-arm sequence |
+| 5 | **E-stop pressed** (operator or bump) | hardwired contactor | **traction power cut**; MUX coil dropped → STOCK | steering motor loses power → **freewheel** (non-self-centering column); acceptable at ≤ walking speed (§4) | **transmitter sticks centered, then** manual reset of latch — releasing it powers the driver up, and the driver takes what it sees as *stop* (note below); then the re-arm sequence |
 | 6 | **Actuation signal loss** (Teensy stops emitting pulses) | **driver R/C signal-loss timeout** | affected channels **stop their motors** | steering motor stops | pulses resume → motors re-enabled |
 | 7 | **Steering at mechanical limit / linkage jam** | Teensy: stall detected (encoder velocity ≈ 0 under effort) | **clamps effort toward center only**, sets stall bit in `DbwStatus.faults` | holds at limit, no further drive into the stop | command away from limit |
 | 8 | **Teensy firmware hang** | **hardware watchdog**, fed only by a completed control-loop iteration; operator observation | **Nothing, until the watchdog fires** — the pulse timers keep emitting the last width (see the note below). The watchdog resets the Teensy, pulses stop, and row 6 stops the motors while it reboots to neutral outputs | freewheel or held per §4 | watchdog reset; if repeated, abort session |
@@ -74,16 +74,16 @@ Rows 1–5 are the required set; 6–9 are additional. Every row is testable on 
 >
 > The driver's supply is downstream of the contactor, and its logic runs from that supply, not
 > from the logic rail. So row 5's recovery is not "power returns to a waiting driver": the driver
-> **boots**, and in its `SW6 = 0` setting it calibrates its centre on the pulse present at that
+> **boots**, and in its `SW6 = 0` setting it calibrates its center on the pulse present at that
 > moment.
 >
 > **Two things must therefore be true before the latch is released**, one per source the signal
 > MUX can be passing:
 >
 > - **Firmware:** while E-stop sense is low, and for a hold-off after, both pulse lines are
->   exactly neutral. Not "steering centred" — the loop cannot centre a motor with no supply, and
+>   exactly neutral. Not "steering centered" — the loop cannot center a motor with no supply, and
 >   its proportional term is a non-neutral pulse ([build step 4](../build/04-firmware.md)).
-> - **Operator:** transmitter sticks centred, hands off. If the MUX is on SLAVE, the sticks *are*
+> - **Operator:** transmitter sticks centered, hands off. If the MUX is on SLAVE, the sticks *are*
 >   the pulse.
 >
 > It is verified, not assumed, in [bench test §6.2](../build/06-bench-test.md), row 5a.
@@ -97,7 +97,7 @@ Rows 1–5 are the required set; 6–9 are additional. Every row is testable on 
 > [!WARNING]
 > **A hung firmware does not stop emitting pulses — corrected 2026-11-10**
 >
-> Row 8 used to give its detection as *"driver R/C signal-loss timeout (row 6)"* and its behaviour
+> Row 8 used to give its detection as *"driver R/C signal-loss timeout (row 6)"* and its behavior
 > as *"Motors stop (row 6)"*, and FMEA row 9 listed that timeout first among its layers. **Row 6
 > does not cover a hang.** A servo pulse train on a Teensy is produced by a hardware timer, not by
 > the main loop, so a loop that has stopped leaves the timer running and the driver keeps
@@ -182,6 +182,7 @@ Because the steering motor is on the traction/motor rail, **cutting that rail (E
     - A consequence worth naming: because the Teensy's `VUSB`–`VIN` pads [must be cut](../build/04-firmware.md), it cannot be USB-powered even if the rest of this were solved.
 - **Brownout isolation:** motor stalls (steering into a limit, drive on an incline) sag the traction rail; the logic rail must not follow. Achieve with a dedicated logic supply with adequate hold-up capacitance, and place the undervoltage monitor (failsafe row 4) on the logic rail.
     - **The separate battery is what provides the isolation — the capacitance no longer does.** This clause was written when logic power came from the traction pack via the Pixhawk's PM02 module, where sag genuinely propagated. With a dedicated pack the traction rail cannot pull the logic rail down at all. **Hold-up capacitance is still fitted, for the two jobs that remain**: riding through a connector momentarily disturbed by vibration, and supplying the converter's switching transients locally rather than through harness inductance. Size it for those, not for a traction stall.
+- **The traction pack stays chargeable in place, and nothing is spliced onto its leads.** It is charged through the vehicle's external charge port with the stock charger. Every MRider traction load hangs off the barrier block, downstream of the 25 A fuse, the XT60 and the E-stop contactor, so every load is fused, switched and off the pack when the vehicle is safed. Charging is done with the vehicle safed. Facts, rules, the charge-path check and the open question (where the charge-port lead joins) are in [vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable). FMEA row 14.
 - The per-rail current table and hold-up sizing live in the [architecture.md power tree](architecture.md#5-power-tree-and-safetyauthority-chain); this doc pins only the *safety-relevant* assignment (§4) and the isolation requirement.
 
 ---
@@ -212,7 +213,7 @@ No stage begins until the previous stage passes. **Bench before vehicle; wheels-
 >
 > [#4](../order-log.md) is funded against one residual risk: the stock steering motor was never
 > specified for **continuous closed-loop duty**. That is a thermal question, and **it cannot be
-> answered on a bench or on stands.** Steering load on this chassis is mostly **tyre scrub**, which
+> answered on a bench or on stands.** Steering load on this chassis is mostly **tire scrub**, which
 > exists only with the wheels loaded on the ground — a motor that passes a thermal test off the
 > vehicle will still cook in service.
 >
@@ -234,7 +235,7 @@ Severity S: 1 = negligible, 5 = hazardous. Detection D: 1 = obvious/monitored, 5
 | 2 | **Magnet wrap** — sensed shaft rotates past one turn | angle folds back; loop drives the wrong way, *silently* | **5** | **load-side mounting (±22.5°) makes wrap mechanically impossible**; travel measured at the §6 bench gate before ordering; pot fallback if no ≤340° shaft exists | continuity check at calibration (3) |
 | 3 | Command setpoint stale (laptop hang, USB drop) | steering has no valid target | 3 | staleness > 500 ms → `ESTOP`, center, de-energize (row 1/2) | staleness watchdog (1) |
 | 4 | Traction battery sag under stall | **logic reset → loss of the entire safety supervisor** | **5** | isolated logic rail + hold-up cap (§5); undervoltage monitor → MUX drop to STOCK; E-stop and RC MUX remain independent | logic-rail UV monitor (2) |
-| 4a | Traction sag resets **the motor driver** while the logic rail holds *(added 2026-11-10)* | driver reboots and calibrates its centre on a live pulse → creep or offset on every later command, or a refusal to run | 4 | **none automatic** — the E-stop sense watches the coil supply, not `B+`. Operator: E-stop down, sticks centred, release | **none (5)** — open, see [03-electrical §3.5](../build/03-electrical.md#35-signal-wiring) |
+| 4a | Traction sag resets **the motor driver** while the logic rail holds *(added 2026-11-10)* | driver reboots and calibrates its center on a live pulse → creep or offset on every later command, or a refusal to run | 4 | **none automatic** — the E-stop sense watches the coil supply, not `B+`. Operator: E-stop down, sticks centered, release | **none (5)** — open, see [03-electrical §3.5](../build/03-electrical.md#35-signal-wiring) |
 | 5 | Motor-driver signal ground loop / PWM noise | erratic or corrupted motor command | 3 | common-ground star at the motor driver, RC receiver and signal MUX; R/C signal-loss timeout stops motors on invalid pulses | pulse validity + timeout (2) |
 | 6 | Steering gearmotor stall (jam/limit) | overcurrent, heat, drivetrain stress — **and the AWG 20 steering tap, behind a 25 A fuse** | 4 | stall detect (absolute-sensor velocity ≈ 0 under effort) → clamp effort toward center; **inline fuse in the steering branch** ([03-electrical §3.2](../build/03-electrical.md#32-per-rail-fuse-and-gauge-table)). ~~driver current limit~~ — *the MDDS30 has none that can be set; withdrawn 2026-11-10* | stall bit only (3) |
 | 7 | Drive motors overcurrent exceeds **30 A/ch continuous** | driver thermal/limit trip; loss of drive | 3 | verify paralleled stall current vs. **30 A** ([vehicle.md §3.1](vehicle.md#31-drive-motor-stall-current-vs-the-drivers-rating-critical)); the driver's own current-limit protection, which on the MDDS30 is **unnumbered and not user-settable** — so this row's mitigation is weaker than it read while it said 32 A and *"driver current limiting"* ([dbw.md §4.1](dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29)) | thermal/overcurrent (2) |
@@ -242,11 +243,11 @@ Severity S: 1 = negligible, 5 = hazardous. Detection D: 1 = obvious/monitored, 5
 | 9 | **Teensy firmware hang** — loses loop, throttle, arming, RC serial override at once | vehicle unresponsive to software | **5** | **This is D3's principal risk.** Three layers that need no firmware: hardware RC signal MUX gives steering back; relay MUX reverts to STOCK; E-stop cuts traction. **Automatic** recovery is the hardware watchdog alone — it resets the Teensy, and only then does the driver's signal-loss timeout stop the motors ([§2 note](#2-failsafe-matrix)) | watchdog + operator (2) |
 | 10 | Hardware RC signal MUX fails or is mis-wired | Layer B override unavailable — D3's condition unmet | **5** | **Demonstrated at Stage 2 with the Teensy deliberately halted**, not assumed; E-stop and relay MUX remain as layers 1–2 | Stage 2 test (2) |
 | 11 | Laptop autonomy commands unsafe steer/throttle | vehicle drives wrong | 4 | RC serial override (Layer A); RC MUX (Layer B); ≤ walking speed; operator alongside; E-stop | operator observation (2) |
-
-| 12 | **Power and drive taps cross-plugged at assembly** — both are `.250` flat blade in the same housing with the same 90° key (confirmed 2026-11-07) | worst case: relay `30` into the pack, and with the relay at rest `30`–`87a` is closed, so the **pack lands on the stock ECU's motor-output transistors**. **Upstream of the 25 A fuse and of the contactor, so unfused and the E-stop cannot cut it.** The ECU is destroyed, and with it the ability to return the vehicle to stock | **5** | **Geometry, not labelling: cut the power-tap pigtails too short to reach the ECU and the drive-tap pigtails too short to reach the pack.** This is the only mitigation that holds when nobody is reading. Then colour-code, label both ends, and fit and verify the power tap before the drive tap is ever opened | **Hidden (5)** — a mis-plug looks exactly like a correct one, and the damage happens on first connection, before any bring-up stage can observe it |
+| 12 | **Power and drive taps cross-plugged at assembly** — both are `.250` flat blade in the same housing with the same 90° key (confirmed 2026-11-07) | worst case: relay `30` into the pack, and with the relay at rest `30`–`87a` is closed, so the **pack lands on the stock ECU's motor-output transistors**. **Upstream of the 25 A fuse and of the contactor, so unfused and the E-stop cannot cut it.** The ECU is destroyed, and with it the ability to return the vehicle to stock | **5** | **Geometry, not labeling: cut the power-tap pigtails too short to reach the ECU and the drive-tap pigtails too short to reach the pack.** This is the only mitigation that holds when nobody is reading. Then color-code, label both ends, and fit and verify the power tap before the drive tap is ever opened | **Hidden (5)** — a mis-plug looks exactly like a correct one, and the damage happens on first connection, before any bring-up stage can observe it |
 | 13 | **IMU or its I²C bus hangs** *(added 2026-11-16, with the IMU's move onto the Teensy)* | a blocking read stalls the control loop on the MCU that holds the safety supervisor | 4 | IMU on its **own bus** (`Wire1`), so a stuck line cannot take the steering sensor with it; every IMU transaction **bounded in time and outside the steering loop's deadline**; a stall that gets past both is a hang, and the hardware watchdog ends it (row 9) | `/imu/data` goes silent; loop-rate drop in `DbwStatus` (2) |
+| 14 | **Traction pack made hard to charge**: loads spliced onto the pack's leads, the external charge port covered, or the charge path routed through MRider's switched branch *(added 2026-12-14, after spliced packs on the Fall 2026 vehicles became hard to charge)* | A spliced load sits **upstream of the 25 A fuse and of the contactor**, so it is unfused and the E-stop cannot cut it. It also drains the pack whenever the vehicle is parked, and a lead-acid pack held flat stops accepting a normal charge. A blocked or switched charge path pushes people to open the bay, handle the always-live pack connector, or bridge the E-stop just to charge | **5** | **The pack is charged in place through the stock port, and every load hangs off the barrier block**: the rules in [vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable). The charge-path check runs at [03-electrical §3.8](../build/03-electrical.md#38-first-power-on-of-the-traction-rail) and after any harness change. *Open as of 2026-12-14: where the charge-port lead joins the circuit, and so whether MRider's interception sits in the charge path* | **Hidden (4)**. A splice works normally until the pack will not charge. The charge-path check makes the switched-path case obvious (2) |
 
-FMEA has **13 rows** (≥ 8 required). Rows 2, 4, 9, 10 and 12 are the severity-5 items; rows 2, 4, 9 and 10 were introduced or sharpened by D3, and **row 12 is the first entry here about an assembly error rather than a component or firmware failure** — a gap worth naming, because thirteen students each wire three vehicles and the FMEA had been written as though the loom were a given; each is mitigated by something *independent* of the failing component, and rows 9 and 10 are the ones the bring-up protocol tests explicitly rather than reasoning about.
+FMEA has **14 rows** (≥ 8 required). Rows 2, 4, 8, 9, 10, 12 and 14 are the severity-5 items; rows 2, 4, 9 and 10 were introduced or sharpened by D3, and **row 12 is the first entry here about an assembly error rather than a component or firmware failure** (row 14 is the second) — a gap worth naming, because thirteen students each wire three vehicles and the FMEA had been written as though the loom were a given; each is mitigated by something *independent* of the failing component, and rows 9 and 10 are the ones the bring-up protocol tests explicitly rather than reasoning about.
 
 ---
 
@@ -259,4 +260,5 @@ FMEA has **13 rows** (≥ 8 required). Rows 2, 4, 9, 10 and 12 are the severity-
 - **Logic rail is isolated** from traction sag, built from day one — the Teensy holds the whole supervisor. **Laptop on internal battery.**
 - Command staleness > 500 ms → `ESTOP`. A stale setpoint with a live actuator is never an accepted state.
 - **The angle sensor is never trusted blindly**: range/plausibility checked every loop, and mounted where wrap is mechanically impossible.
+- **The traction pack is charged in place through the stock port, with the vehicle safed, and no load is ever spliced onto its leads**. Loads connect at the barrier block only ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
 - Bring-up is **staged, wheels-off first**; autonomy only after Stage 5.

@@ -318,7 +318,7 @@ actuation on both channels, closing §5 cleanly.
 | External IMU required | Low | *But note:* the estimator is already `robot_localization` on the laptop, with PX4 acting only as an IMU driver ([software.md §4.1](software.md#41-robot_localization-ekf-configekfyaml)). A BNO085-class part with onboard fusion covers this. **D1's "PX4 gives you the EKF" argument is weaker than §2.3 states.** |
 | GNSS/RTK path changes | Low | PX4 accepts RTK injection over MAVLink; without it, an F9P + laptop NTRIP client feeds `navsat_transform` directly — arguably simpler. |
 | Power tree rework | Low | PM02 disappears; the isolated logic rail of [safety.md §5](safety.md#5-power-rail-isolation-and-brownout-protection) must supply the Teensy directly. |
-| Calibration procedures change | Medium | [calibration.md §5](calibration.md#5-imu-calibration) is entirely QGroundControl-based and would be rewritten. Conversely **§6 time-sync gets simpler** — micro-ROS provides session time synchronisation, replacing the MAVLink `TIMESYNC` offset estimation. |
+| Calibration procedures change | Medium | [calibration.md §5](calibration.md#5-imu-calibration) is entirely QGroundControl-based and would be rewritten. Conversely **§6 time-sync gets simpler** — micro-ROS provides session time synchronization, replacing the MAVLink `TIMESYNC` offset estimation. |
 | **Lineage / credibility claim** | **Medium–High** | MRider's stated identity is a 4th-generation platform *"whose validated ROS 2 + PX4 stack MRider reuses"*. Replacing a field-tested autopilot with project firmware invites "and did you validate yours?" — a fair question for a platform aimed at external replication. |
 | Documentation rewrite | Medium | Bounded and known: [dbw.md](dbw.md) §3/§4/§9/§10/§12, [architecture.md](architecture.md) §2–§6, [safety.md](safety.md) §1.2 and failsafe rows 1/3/5, [software.md](software.md) reuse table, [bom.md](bom.md) lines 2/7/8, [build step 4](../build/04-firmware.md), [Learn M1–M3](../learn/m1-ros2-intro.md). |
 
@@ -336,7 +336,7 @@ Teensy 4.1 (~$32 class) and an IMU (~$25 class) in. It also removes the part
 
 **Single point of failure.** Under D3 one MCU holds the steering loop, the throttle output, RC
 override, and arming. A firmware hang loses all four at once. Under Pixhawk + Nano, a Nano hang
-still leaves PX4 able to cut throttle and honour RC.
+still leaves PX4 able to cut throttle and honor RC.
 
 That is a genuine regression **only if the override lives in software on that same MCU.** The
 independence argument is repairable, and arguably ends up stronger:
@@ -357,7 +357,7 @@ authority revertible, traction cuttable, and steering under human control.
 **The trade to state plainly:** through PX4 today, RC override commands an *angle* (the loop
 stays closed behind it). Through a hardware MUX it commands raw *effort*, open-loop — which is
 exactly what B-MROVER does in normal operation (F2), and acceptable for an emergency mode, but
-it is a change in override behaviour that must be re-analysed, not assumed.
+it is a change in override behavior that must be re-analyzed, not assumed.
 
 A layered variant is likely best: SBUS into the Teensy for normal closed-loop override, **plus**
 the hardware MUX on the E-stop chain as the independent deeper fallback.
@@ -410,7 +410,7 @@ both is the one to build.
 - [x] **Closed 2026-08-08.** Upstream README states *"Only USB serial transports are provided"*,
       with Known Issues noting transports still need refactoring for pluggability. An Ethernet
       *example* sketch exists but is not an official transport. **USB serial accepted.** This
-      link now carries the steering setpoint, which it did not before — re-analysed at
+      link now carries the steering setpoint, which it did not before — re-analyzed at
       [failsafe matrix row 2](safety.md#2-failsafe-matrix) and gated on a measured 30-minute
       stability run at bring-up Stage 0.
 - [x] **Closed 2026-08-08.** RC MUX part specified: **Pololu 4-Channel RC Servo Multiplexer
@@ -477,7 +477,7 @@ hardware.
 | F1 | B-MROVER already runs on the same vehicle class (24 V 2-seater ride-on, `B0CJTWDC38`) | `Note/overview.md` BOM row 1 | `confirmed` |
 | F2 | B-MROVER has **no** steering position control; steering is open-loop effort | `joystick_control.py:70,75,100-109`; `mavlink_bridge.py:120-126`; no PID in repo | `confirmed` |
 | F3 | `carlikebot_system.cpp` is the upstream demo stub — `read()` echoes commands, `write()` only logs | `carlikebot_system.cpp:27,280,304` | `discrepancy` — amends ADR E option E2 and the [software.md §2](software.md#2-ros-2-stack-reused-adapted-new) REUSE row |
-| F4 | Steering auto-ranging expands `min`/`max` **at runtime** and rescales all past values; defaults are asymmetric (`-600`, `180`), so boot centre is arbitrary | `mavlink_bridge.py:47-50`, `:243-250` | `confirmed` — strengthens [ADR B](dbw.md#5-adr-b-steering-angle-encoding) beyond what it claims |
+| F4 | Steering auto-ranging expands `min`/`max` **at runtime** and rescales all past values; defaults are asymmetric (`-600`, `180`), so boot center is arbitrary | `mavlink_bridge.py:47-50`, `:243-250` | `confirmed` — strengthens [ADR B](dbw.md#5-adr-b-steering-angle-encoding) beyond what it claims |
 | F5 | The command path is **MAVLink emitted by a laptop-side node**, not XRCE-to-PX4: the bridge subscribes `/fmu/in/manual_control_setpoint` and calls `mav.manual_control_send()` | `mavlink_bridge.py:79-82`, `:105-126` | `verify` — see §7.1 |
 | F6 | **M1/M2 are inverted relative to B-MROVER.** mrover: M1 = throttle, M2 = steering. MRider: M1 = steering, M2 = throttle | `vehicle_setup.md:51-52` vs [dbw.md §2.1](dbw.md#21-actuator), [§4](dbw.md#4-adr-motor-driver-control-mode-independent-rc-teensy-as-both-masters), [§11.3](dbw.md#115-3-tap-connector-spec-minimally-invasive) | `verify` — see §7.2 |
 | F7 | PPR conflict **inside the source project**: firmware pins 52 PPR, the B-MROVER BOM lists a 16 PPR encoder motor | `code/code.ino:27` vs `Note/overview.md` BOM row 2 | `verify` — see §7.3 |

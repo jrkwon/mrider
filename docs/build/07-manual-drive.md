@@ -152,7 +152,7 @@ The test that could not be done on a stand:
 5. Repeat at least three times — straight, mid-left-turn, mid-right-turn.
 
 **Record sheet — E-stop under motion** — *a worksheet: three trials of the same test. The
-acceptance criterion is the behaviour column and the note below, not a reference per trial.*
+acceptance criterion is the behavior column and the note below, not a reference per trial.*
 
 | Trial | Condition | Speed (m/s) | Coast-down distance (m) | Hand-steer force at rim (N) | Behavior |
 |---|---|---|---|---|---|
@@ -179,20 +179,66 @@ clear space step 8 needs.
 Now the laptop commands, and the RC transmitter becomes the override rather than the primary.
 
 ```bash
-# With real.launch.py running, start the joystick driver and teleop together.
+# joy_node + teleop_twist_joy -> /cmd_vel_joy -> twist_mux -> ackermann controller
+#   -> mitt_hardware -> /mitt/dbw/command
 # Initial vehicle 1 settings: disable turbo and verify the F710 axes on stands.
 ros2 launch mitt_control teleop.launch.py use_sim_time:=false \
   enable_turbo_button:=-1 scale_linear:=0.30 scale_linear_turbo:=0.30 scale_angular:=0.10
 ```
 
-**Joystick mapping** — record what you actually bind:
+*(Until 2026-11-29 this said `ros2 run mitt_control teleop_joy`. There is no such executable:
+`mitt_control` installs a launch file, and the mapping below is what that file sets.)*
 
-| Control | Axis / button | Maps to | Range |
-|---|---|---|---|
-| Steering | *(record)* | `roll` → ±22.5° | −1.0 … +1.0 |
-| Throttle | *(record)* | `throttle` | −1.0 … +1.0 |
-| **Dead-man** | *(record — required)* | gate: no output unless held | — |
-| Speed scale | *(record)* | caps output to walking speed | *(record)* |
+**Joystick mapping** — the launch file's defaults, for an Xbox-layout pad (the Logitech F710 in
+X mode). Each number is a launch argument; record what you change:
+
+| Control | Axis / button | Launch argument | Maps to | Default |
+|---|---|---|---|---|
+| Speed | axis 1 (left stick, fore-aft) | `axis_linear:=1` | `linear.x` | 0.5 m/s at full stick (`scale_linear:=0.5`) |
+| Steering | axis 3 (right stick, left-right) | `axis_angular:=3` | `angular.z` | 0.8 rad/s at full stick (`scale_angular:=0.8`) |
+| **Dead-man** | button 4 (LB), **required** | `enable_button:=4` | no output unless held | — *(always required; not an argument)* |
+| Turbo | button 5 (RB) | `enable_turbo_button:=5` | raises the speed scale | 1.0 m/s at full stick (`scale_linear_turbo:=1.0`) |
+
+### F710 setup checklist
+
+Do this once per pad, wheels off the ground, before the pad drives anything. The vehicle is on
+stands for the whole checklist.
+
+- [ ] **X/D slider on the back set to X.** D mode reorders the axes wholesale, and a pad in D mode
+      looks exactly like a broken teleop node.
+- [ ] **Each pad stays with its own 2.4 GHz dongle.** Keep them bagged and labeled as pairs
+      ([order log #15](../order-log.md#L15)).
+- [ ] **Batteries** in, and the pad powers up and pairs with its dongle.
+- [ ] **Read the map.** Start the launch above, then in a second terminal run
+      `ros2 topic echo /joy` and press and move one control at a time. Confirm:
+
+    | Control | Expect in `/joy` | Yours |
+    |---|---|---|
+    | LB (dead-man) | `buttons[4]` goes to 1 | |
+    | RB (turbo) | `buttons[5]` goes to 1 | |
+    | Left stick, fore-aft (speed) | `axes[1]` moves; note the sign for stick forward | |
+    | Right stick, left-right (steering) | `axes[3]` moves; note the sign for stick left | |
+
+    Then hold LB and run `ros2 topic echo /cmd_vel_joy`: stick forward should give positive
+    `linear.x`, stick left should give positive `angular.z` (the ROS convention, REP 103, that the
+    Ackermann controller expects). If a direction is reversed, stop and
+    find out why before going on.
+- [ ] **Release the dead-man and the output stops.** With LB released, `/cmd_vel_joy` goes quiet
+      or shows a zero, whatever the sticks are doing. `twist_mux` drops the joystick input
+      after its 0.5 s timeout (`mitt_control/config/twist_mux.yaml`). Verify it on stands: the
+      wheels stop when LB is let go.
+- [ ] **If a pad differs, override it on the command line** rather than editing the launch file,
+      for example:
+
+    ```bash
+    ros2 launch mitt_control teleop.launch.py use_sim_time:=false axis_angular:=2
+    ```
+
+    The arguments are `enable_button`, `enable_turbo_button`, `axis_linear`, `axis_angular`,
+    `scale_linear`, `scale_linear_turbo` and `scale_angular`
+    (`ros2 launch mitt_control teleop.launch.py --show-args` lists them).
+- [ ] **Record the map per unit:** which pad and dongle, the slider position, and any argument you
+      had to override. Keep it with the vehicle's bring-up records.
 
 > [!CAUTION]
 > **Require a dead-man control, and cap the speed in software**
@@ -219,7 +265,7 @@ The point of this whole architecture, verified with the vehicle moving. Priority
 
 Also verify under motion:
 
-- [ ] **Command loss:** kill the shim while moving → throttle → 0, steering **centres, then de-energises** ([failsafe row 1](../design/safety.md#2-failsafe-matrix))
+- [ ] **Command loss:** kill the shim while moving → throttle → 0, steering **centers, then de-energizes** ([failsafe row 1](../design/safety.md#2-failsafe-matrix))
 - [ ] **RC loss:** power off the transmitter while moving → Teensy enters `ESTOP`
 - [ ] **USB loss:** unplug the Teensy while moving → **the vehicle stops** (`ESTOP`: throttle
       zeroed, steering centered). Autonomy safe-stops. Note this is the *opposite* of the older design, where

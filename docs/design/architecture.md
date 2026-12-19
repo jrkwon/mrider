@@ -172,14 +172,17 @@ flowchart LR
   `timestamp, throttle, steer, steer_angle`); MRider extends it with mode and faults.
 - The B-MROVER `WHEEL_DISTANCE` → `/rover` path (`mavlink_bridge.py:231-260`) is **not**
   reused; note in particular its runtime min/max auto-ranging (`:47-50`, `:243-250`), which
-  rescales past values and makes boot centre arbitrary (F4).
+  rescales past values and makes boot center arbitrary (F4).
 
 ---
 
 ## 5. Power tree and safety/authority chain
 
-Power and authority are one diagram because the **relay MUX and E-stop sit on the traction
-rail**. Full per-rail current analysis, brownout isolation, and FMEA are in
+Power and authority are one diagram because both live in the traction circuit: the **E-stop
+contactor is in the supply**, ahead of both controllers, and the **relay MUX is on the motor side**,
+between the two controllers and the motors. *(Until 2026-11-29 this diagram drew the MUX on the
+supply side, feeding the controllers. [03-electrical §3.1](../build/03-electrical.md#31-the-two-rails)
+explains why that arrangement is wrong: two powered controllers would share the motor leads.)* Full per-rail current analysis, brownout isolation, and FMEA are in
 [`safety.md`](safety.md); this is the block-level view.
 
 ```mermaid
@@ -188,13 +191,13 @@ flowchart TB
     LOGIC["Isolated logic battery<br/>+ DC-DC rails"]
 
     PACK --> ESTOP["E-stop contactor<br/>(cuts TRACTION only)"]
-    ESTOP --> MUX["Relay / contactor MUX<br/>DPDT per motor circuit<br/>default de-energized = STOCK"]
+    ESTOP --> STOCKRX["Stock parent-remote receiver + ESC"]
+    ESTOP --> SABER["Motor driver<br/>M1 steering / M2 throttle"]
 
-    MUX -- "STOCK (default)" --> STOCKRX["Stock parent-remote receiver + ESC"]
-    MUX -- "DBW (energized)" --> SABER["Motor driver<br/>M1 steering / M2 throttle"]
+    STOCKRX -- "STOCK (default)" --> MUX["Relay MUX<br/>two SPDT relays per motor circuit<br/>default de-energized = STOCK"]
+    SABER -- "DBW (energized)" --> MUX
 
-    STOCKRX --> MOTORS["Steering + traction motors"]
-    SABER --> MOTORS
+    MUX --> MOTORS["Steering + traction motors"]
 
     LOGIC --> TEENSY["Teensy 4.1"]
     LOGIC --> RCRX["RC receiver"]
@@ -209,7 +212,7 @@ flowchart TB
 
 **Authority arbitration (safety-critical).** Four layers, three of them independent of Teensy
 firmware — see the [authority table](dbw.md#113-authority-layers). The stock parent-remote
-receiver and the motor driver must never drive the motors simultaneously; the DPDT relay MUX
+receiver and the motor driver must never drive the motors simultaneously; the relay MUX
 selects one source per motor circuit, **de-energized default = STOCK**.
 
 **Why the hardware RC MUX exists.** Under a single controller, one MCU would otherwise hold
@@ -218,7 +221,7 @@ The MUX moves override out of firmware and into wiring, which is a *stronger* gu
 the software override the superseded PX4 design relied on. The trade: through the MUX,
 override commands raw **effort**, open-loop, rather than an angle. That is acceptable for an
 emergency mode — and it is what B-MROVER does in *normal* operation (F2) — but it is a
-behavioral change to be re-analysed, not assumed.
+behavioral change to be re-analyzed, not assumed.
 
 **E-stop semantics.** The E-stop cuts **traction power only**, and works with the laptop
 powered off and the Teensy hung. The steering column is non-self-centering, so which rail the
@@ -229,6 +232,8 @@ steering motor sits on determines freewheel-vs-hold on power loss — specified 
 logic rail** with its own battery and DC-DC conversion, from day one rather than as a
 retrofit — motor transients must not reset the controller that holds the safety supervisor.
 This replaces the Pixhawk power module's role in the superseded design.
+
+**Charging.** The diagram shows supply, not charging. The traction pack is charged **in place**, through the vehicle's external charge port, with the stock charger and the vehicle safed. Every MRider traction load connects downstream of the E-stop contactor, at the barrier block, and **never by a splice onto the pack's leads**, so the pack stays chargeable without opening the bay ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)). The logic pack is charged with its own charger ([BOM #11](bom.md)).
 
 ---
 

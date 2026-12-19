@@ -63,7 +63,7 @@ Legend: **REUSE** = used essentially as-is; **ADAPT** = kept but reconfigured/re
 | Subsystem | B-MROVER artifact (verified path) | Status | MRider change |
 |-----------|-----------------------------------|--------|---------------|
 | MAVLink ↔ ROS 2 command bridge | `dev_ws/src/mrover/mrover/mavlink_bridge.py:79-126` | **RETIRED** | Not used. Note the path it implemented was **MAVLink emitted laptop-side** (`:79-82`, `:105-126` call `mav.manual_control_send()` over its own `mavutil` connection), not XRCE-to-PX4 as earlier diagrams showed (finding F5). Retained as reference for the ±22.5° range only. |
-| **Encoder feedback path** | `mavlink_bridge.py:231-260` (`wheel_distance_callback_mavlink`) → `Control` on `/rover` (`:76`) | **RETIRED** | Replaced by typed `DbwStatus` over micro-ROS. Its runtime auto-ranging (`:47-50`, `:243-250`) expands min/max *during operation* and rescales past values, with asymmetric defaults (`-600`, `180`) making boot centre arbitrary (F4) — a defect to avoid, not a design to inherit. |
+| **Encoder feedback path** | `mavlink_bridge.py:231-260` (`wheel_distance_callback_mavlink`) → `Control` on `/rover` (`:76`) | **RETIRED** | Replaced by typed `DbwStatus` over micro-ROS. Its runtime auto-ranging (`:47-50`, `:243-250`) expands min/max *during operation* and rescales past values, with asymmetric defaults (`-600`, `180`) making boot center arbitrary (F4) — a defect to avoid, not a design to inherit. |
 | Micro-XRCE-DDS agent | `agent_config.xml` (domainId 10) | **REPLACED** | `micro_ros_agent` (USB serial transport) instead. Must be **built from source** via `micro_ros_setup` — not available in the Humble apt repositories. |
 | PX4 message set | `dev_ws/src/px4_msgs/` | **RETIRED** | Replaced by `mitt_msgs` (`DbwCommand`, `DbwStatus`). Dependency removed entirely. |
 | Robot-localization EKF | `dev_ws/src/mrover/config/ekf.yaml` | **ADAPT** | Reuse dual-EKF structure (local `odom` + global `map`+GPS) and `two_d_mode`; retarget inputs (§4), fix magnetic declination. **Note this was already the estimator** — PX4 supplied raw IMU only (F11) — so removing PX4 changes the IMU *driver*, not the estimator. |
@@ -99,7 +99,7 @@ Legend: **REUSE** = used essentially as-is; **ADAPT** = kept but reconfigured/re
   complexity" the lab diagnosed as a root cause of the previous generations falling short.
   One transport with one clock makes `ros2 topic echo` authoritative and `ros2 bag` complete.
 - **Consequence.** The link now carries the **steering setpoint** as well as feedback, so a USB
-  dropout removes the setpoint — a genuine regression analysed and accepted in
+  dropout removes the setpoint — a genuine regression analyzed and accepted in
   [safety.md failsafe row 2](safety.md#2-failsafe-matrix). USB session stability is a Stage 0
   measured gate, not an assumption.
 
@@ -170,7 +170,7 @@ absent from it is still an estimate — so the overlay shows at a glance what ha
 | URDF | `xacro … vehicle:=N` merges the overlay (`urdf/mitt_dimensions.xacro`) |
 | `ackermann_steering_controller` | `mitt_controllers.yaml` holds its own copy of five numbers; the launch files generate a copy of that file with the vehicle's values (`mitt_description/config/vehicle_config.py`) |
 | Both launch files | `sim.launch.py vehicle:=N` is the twin of vehicle *N*; `real.launch.py vehicle:=N` is the vehicle. `vehicle:=0`, the twin's default, is the estimates |
-| Nav2 | `nav2.launch.py vehicle:=N` generates a copy of `nav2_params.yaml` with three things replaced: the costmap **footprint** (the outline of that vehicle's body box and wheels, edges rounded outward to a centimetre), the costmaps' **`inflation_radius`** (the distance from `base_link` to that footprint's farthest corner, rounded up to 5 cm; §4.7) and the planner's **`minimum_turning_radius`** (5 % above that vehicle's measured `min_turning_radius`). The committed file stays the estimates. With `use_sim_time:=false` it refuses to start unless `vehicle:=` is 1, 2 or 3, the shell is in that vehicle's ROS domain (§3.4), and that vehicle's `min_turning_radius` has been measured |
+| Nav2 | `nav2.launch.py vehicle:=N` generates a copy of `nav2_params.yaml` with three things replaced: the costmap **footprint** (the outline of that vehicle's body box and wheels, edges rounded outward to a centimeter), the costmaps' **`inflation_radius`** (the distance from `base_link` to that footprint's farthest corner, rounded up to 5 cm; §4.7) and the planner's **`minimum_turning_radius`** (5 % above that vehicle's measured `min_turning_radius`). The committed file stays the estimates. With `use_sim_time:=false` it refuses to start unless `vehicle:=` is 1, 2 or 3, the shell is in that vehicle's ROS domain (§3.4), and that vehicle's `min_turning_radius` has been measured |
 
 Verified 2026-11-17 in the twin with a test overlay: the controller reported the overlay's
 wheelbase and wheel radius, and both controllers activated. Verified 2026-11-18, again with a test
@@ -210,7 +210,7 @@ surfacing as errors on the RobotModel display in RViz. They are now listed with
 
 Declaring them `fixed` would also have silenced RViz and would have been the wrong fix:
 Gazebo would then *drag* the front wheels rather than roll them, quietly corrupting the
-steering and friction behaviour the twin exists to reproduce.
+steering and friction behavior the twin exists to reproduce.
 
 **This creates a Track B obligation.** `ros2_control` validates the URDF against the hardware
 plugin and refuses to start on a mismatch, so `mitt_hardware/MittSystem` must export these
@@ -228,6 +228,12 @@ consume them as feedback — same rule as the shared rear encoder (ADR C).
 | Vehicle 1 | **11** | firmware build for vehicle 1 · `MITT_VEHICLE=1 source ros2_ws/setup_env.sh` |
 | Vehicle 2 | **12** | firmware build for vehicle 2 · `MITT_VEHICLE=2 source ros2_ws/setup_env.sh` |
 | Vehicle 3 | **13** | firmware build for vehicle 3 · `MITT_VEHICLE=3 source ros2_ws/setup_env.sh` |
+| Vehicle 88 | **98** | firmware build for vehicle 88 · `MITT_VEHICLE=88 source ros2_ws/setup_env.sh` |
+
+Vehicles 1 to 3 are the course vehicles. **Vehicle 88 is a vehicle built outside the course**
+([Builder's Path](../build/builders-path.md)), added 2026-11-29. It was given a number of its own
+so that vehicle 0 keeps its one meaning, the unmeasured estimates, which both launch files refuse
+on hardware. Domain 98 is inside the range ROS 2 documents as safe on Linux (0 to 101).
 
 **Why a vehicle needs what the twin does not.** Three vehicles are built and driven in one room.
 `ROS_LOCALHOST_ONLY=1` keeps each laptop's traffic on loopback, and while it is set the domain
@@ -320,7 +326,7 @@ alternative.
   concrete trigger (path-tracking error or infeasible commands during turning tests).
 - **RESOLVED 2026-08-08 — RPP adopted, DWB never run.** The pre-registered trigger is met
   *analytically*, before any test: `R_min = 0.63 / tan(22.5°) = 1.52 m`. DWB samples angular
-  velocities assuming the base can rotate about its own centre, which this vehicle cannot, so
+  velocities assuming the base can rotate about its own center, which this vehicle cannot, so
   most of its velocity space is physically unreachable. Running it first to watch it fail
   would have spent a week confirming trigonometry. The reuse-first instinct was right in
   general; it loses to a number here. Planner remains NavFn — but see §4.4 F-N3: NavFn
@@ -367,7 +373,7 @@ arrival needs the kinematically-aware planner ADR-SW2 already pre-registered —
 `SmacPlannerHybrid`, which takes `minimum_turning_radius` directly.
 
 **F-N4 — the vehicle can trap itself, and no software recovery exists.** Given a goal 0.05 m
-from a wall, RPP correctly drove to it and refused the last metre (`detected collision
+from a wall, RPP correctly drove to it and refused the last meter (`detected collision
 ahead!`). But that left the car nosed up to the obstacle, where **every subsequent plan
 starts in collision**: it cannot spin, cannot reverse, and clear-costmap-then-wait changes
 nothing. A U-turn goal from that pose failed identically. Recovery required reversing under
@@ -411,10 +417,10 @@ and NavFn never produced such a path. The two changes only work together.
 goal). Then the decisive test — a goal **2.5 m directly behind** the vehicle, geometrically
 impossible forward-only at a 1.6 m turning radius. The vehicle reversed 2.1 m in a straight
 line, heading unchanged at ~3°, and arrived 0.40 m from the goal. Before this change that
-manoeuvre had no solution at all.
+maneuver had no solution at all.
 
 **Reverse is deliberately expensive, not merely permitted** (`reverse_penalty: 2.5`): a
-manoeuvre of last resort, used to leave a dead end and not to shortcut a turn. 2.5 is the value
+maneuver of last resort, used to leave a dead end and not to shortcut a turn. 2.5 is the value
 the run above was verified with, and it is a tuning value.
 
 **Autonomous reverse on a real vehicle is unproven**, because it has been driven in the twin
@@ -511,7 +517,7 @@ the goal failed. Reproduced on the first attempt, at (4.83, 2.34), yaw 70°.
 
 **What was there.** The post was 0.13 m outside the right edge of the footprint, level with the
 LiDAR. The planned path reversed along a minimum-radius arc, and on that arc the front-right
-corner sweeps a circle about 1 cm larger than the post's distance from the turning centre. RPP,
+corner sweeps a circle about 1 cm larger than the post's distance from the turning center. RPP,
 checking the footprint against the local costmap, was right to refuse. The planner had returned
 a path it should not have.
 

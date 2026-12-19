@@ -51,17 +51,31 @@ source /opt/ros/humble/setup.bash
 sudo apt install -y \
   ros-humble-ackermann-steering-controller \
   ros-humble-joint-state-broadcaster \
+  ros-humble-controller-manager \
+  ros-humble-ros2controlcli \
   ros-humble-robot-localization \
   ros-humble-slam-toolbox \
   ros-humble-nav2-bringup \
+  ros-humble-nav2-smac-planner \
+  ros-humble-twist-mux \
+  ros-humble-teleop-twist-joy \
+  ros-humble-joy \
+  ros-humble-xacro \
+  ros-humble-robot-state-publisher \
   ros-humble-rplidar-ros \
-  ros-humble-gz-ros2-control \
-  ros-humble-ros-gz-sim
+  ros-humble-usb-cam
 
 # Record exactly what you got — this is the reproducibility claim
-apt list --installed 2>/dev/null | grep -E "ros-humble-(ackermann|gz-ros2|ros-gz|robot-local|slam|nav2|rplidar)" \
+apt list --installed 2>/dev/null | grep -E "ros-humble-(ackermann|ros-gz|robot-local|slam|nav2|twist-mux|rplidar|usb-cam)" \
   | tee ~/mrider_pinned_versions.txt
 ```
+
+This is the list in [Environment Setup §4](../course/environment.md#4-install-the-course-packages),
+plus the two sensor drivers `real.launch.py` starts. **Gazebo is not in it on purpose.** *Until
+2026-11-29 this block also installed `ros-humble-gz-ros2-control` and `ros-humble-ros-gz-sim`,
+which are the Fortress packages and conflict with the Harmonic pairing §5.3 settles on.* Install
+Gazebo Harmonic and build `gz_ros2_control` from source as
+[Environment Setup §5](../course/environment.md#5-install-gazebo-harmonic) describes.
 
 ## 5.3 Settle the Gazebo pairing — do this in week 1, not week 12
 

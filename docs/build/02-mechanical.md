@@ -2,9 +2,10 @@
 
 **Goal:** prepare the chassis and mount the steering actuator and encoders mechanically.
 
-Disassemble the necessary trim, identify the steering column and drive-motor shaft,
-and fit the steering gearmotor, the absolute steering-angle sensor, and the drive-shaft
-encoder. Keep the modifications minimally invasive and reversible.
+Disassemble the necessary trim, find the stock steering motor, the kingpin and the drive hub,
+and fit the absolute steering-angle sensor, the drive encoder, and the sensor mast. The steering
+actuator is the motor the vehicle came with. Keep the modifications minimally invasive and
+reversible.
 
 - **Prerequisites:** Section 1 complete; chassis selected.
 - **Specification:** [design/vehicle.md](../design/vehicle.md), [design/dbw.md](../design/dbw.md)
@@ -50,7 +51,11 @@ in person. Specifically confirm:
 > **Disconnect the battery before disassembly**
 >
 > The traction pack is live at the motor terminals even with the vehicle "off" on many
-> ride-on models. Pull the pack or the main fuse first.
+> ride-on models. Pull the pack or the main fuse first. On this vehicle that means unplugging the
+> pack's own keyed connector, by its housing.
+> **Never cut or splice the pack's leads to isolate it**, here or later. The pack is charged in
+> place through the vehicle's external charge port, and it has to stay chargeable that way
+> ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
 
 ## 2.2 Teardown
 
@@ -66,7 +71,7 @@ Work in this order and bag-and-tag fasteners by panel.
     - the **12 V pack** output.
 
    All three leave the stock ECU on **one edge of the module**. The map below was read off the
-   `JR1630RX-12V` PCB silkscreen and the manufacturer's own labelled photograph, then traced on
+   `JR1630RX-12V` PCB silkscreen and the manufacturer's own labeled photograph, then traced on
    the vehicle on **2026-11-06**:
 
    | Socket | Silkscreen | Carries | Found on vehicle #1 |
@@ -81,12 +86,12 @@ Work in this order and bag-and-tag fasteners by panel.
 
    *Vehicle #1, 2026-11-06 ([provenance](../images/photos/MANIFEST.md)). **The silkscreen above is
    what the table was read off.** The second photograph is the same module with the plugs in, and
-   it shows the one thing a colour list cannot: **which pair enters which connector.** Brown and
+   it shows the one thing a color list cannot: **which pair enters which connector.** Brown and
    blue go to the small two-position housing — steering. Red, green, yellow and blue go to the
    wider one — **both** rear motors, four conductors on two blades, which is why `M1` is a single
-   tap and not two. The colours are vehicle #1's and were traced individually; treat them as a
+   tap and not two. The colors are vehicle #1's and were traced individually; treat them as a
    sanity check on your own tracing, never as a wiring instruction —
-   [03-electrical §3.3](03-electrical.md#33-the-three-taps) says why colour is the weakest evidence
+   [03-electrical §3.3](03-electrical.md#33-the-three-taps) says why color is the weakest evidence
    available here.*
 
    > [!WARNING]
@@ -128,7 +133,7 @@ Work in this order and bag-and-tag fasteners by panel.
    | | contact | what identifies it |
    |---|---|---|
    | **Drive `M1`** | **flat blade** (Faston-style) — folded sheet metal wiping onto a tab | **width × thickness** |
-   | **Steering `M2M3`** | **pin and socket** | **pitch** — centre to centre. *A pin has no thickness; asking for one gets no answer* |
+   | **Steering `M2M3`** | **pin and socket** | **pitch** — center to center. *A pin has no thickness; asking for one gets no answer* |
 
    *They therefore cannot be cross-plugged at all — not merely because 8.35 mm and 16.19 mm
    differ, but because a pin will not enter a blade receptacle. This is the strongest form the
@@ -149,16 +154,16 @@ Work in this order and bag-and-tag fasteners by panel.
 
    | | measure it on | why not the other half |
    |---|---|---|
-   | **width** | the **female receptacle's entry slot**, long side | the module's tabs sit inside a moulded shroud that calipers cannot reach |
+   | **width** | the **female receptacle's entry slot**, long side | the module's tabs sit inside a molded shroud that calipers cannot reach |
    | **thickness** | the **male tab** | **a receptacle has no gap to measure.** It is a spring: the two folded faces rest closed and are forced apart by the tab. Whatever a caliper reads there is the jaws' own pressure |
 
    *Corrected 2026-11-06 — this page asked for the receptacle's gap, which does not exist.*
 
    **For the pin tap**, measure the **pitch on the module's header pins**, not on the plug's
    cavities: the pins are solid, so outer-edge to outer-edge minus one pin width gives the
-   centre distance, while a cavity's moulded walls will put you 0.3 mm out. **8.35 mm of
+   center distance, while a cavity's molded walls will put you 0.3 mm out. **8.35 mm of
    housing is no help** — a 2-way housing is about 7.8 mm at both 2.5 mm and 3.96 mm pitch.
-   **Measured 3.0 mm on vehicle #1, 2026-11-06** — off the socket's cavity centres, because
+   **Measured 3.0 mm on vehicle #1, 2026-11-06** — off the socket's cavity centers, because
    the header pins sit too deep for calipers. 3.0 mm single row is **Molex Micro-Fit 3.0**,
    and the mating halves are **both crimp housings** — `43645-0200` with `43030` terminals
    towards the module, `43640-0200` with `43031` terminals towards the vehicle's own plug. Part
@@ -169,7 +174,7 @@ Work in this order and bag-and-tag fasteners by panel.
    **One fit test covers both halves.** Both meet the *same* board header, so if the bought
    female enters the module, the bought male of that series necessarily accepts the vehicle's
    plug — the argument is written out in [01 § tap terminations](01-bom-sourcing.md). Try the
-   female; the module's socket is moulded into its case and that is the tight direction.
+   female; the module's socket is molded into its case and that is the tight direction.
 
    **The power tap is the same family as the drive tap** — confirmed on vehicle #1,
    **2026-11-07**. The pack's pigtail ends in a **flat-blade receptacle, the `.250` used at
@@ -204,7 +209,7 @@ Work in this order and bag-and-tag fasteners by panel.
    > **Restore the property with geometry, not with a label.** Cut MRider's **power-tap pigtails
    > too short to reach the ECU**, and the **drive-tap pigtails too short to reach the pack**.
    > That is the same class of protection the 90° key used to provide, and it survives a tired
-   > student at midnight in a way a label does not. Colour-code and label as well; order the
+   > student at midnight in a way a label does not. Color-code and label as well; order the
    > build so the power tap is fitted and verified before the drive tap is ever opened. But
    > **length is the one that cannot be forgotten.**
 
@@ -252,7 +257,7 @@ Work in this order and bag-and-tag fasteners by panel.
    all three pairs**: the power tap turned out to be `.250` as well, so see the caution above.
 
    > [!NOTE]
-   > **The drive tap's net map cannot be built wrong — and the thing that can is not a colour**
+   > **The drive tap's net map cannot be built wrong — and the thing that can is not a color**
    >
    > `M1` has **two** contacts and **four** wires, so **two wires are crimped onto each blade.**
    > *That is the paralleling, and it lives in the plug.* The two sharing the **horizontal**
@@ -261,11 +266,11 @@ Work in this order and bag-and-tag fasteners by panel.
    > **You never unterminate that plug.** The relay's `30` leaves on a male tab MRider supplies
    > and enters the vehicle's own female plug on the way to the motors, so the two wires that
    > shared a receptacle still share it afterwards. The pairing is **preserved by construction**.
-   > Reading the colours is a cross-check of something the build cannot get wrong, it is per
+   > Reading the colors is a cross-check of something the build cannot get wrong, it is per
    > vehicle, and the three need not agree — so it is not a prerequisite for anything. It was
    > never recorded on vehicle #1 and that costs nothing.
    >
-   > **What can be built wrong is which net the driver's `+` feeds, and no colour shows that.**
+   > **What can be built wrong is which net the driver's `+` feeds, and no color shows that.**
    > A plug shows pairing; it never shows polarity. Both nets look identical and the key cannot
    > help, because the error is on the relay side — see
    > [03-electrical §3.4](03-electrical.md#34-wire-the-e-stop-and-mux-first) for the consistency
@@ -284,18 +289,18 @@ Work in this order and bag-and-tag fasteners by panel.
    > the orientation the module sits in on the car.
    >
    > *The board's footprint there holds four pads, `M2±` and `M3±`, and only the `M3` header is
-   > fitted. That is why a position labelled for two outputs drives one motor* — and it is a
+   > fitted. That is why a position labeled for two outputs drives one motor* — and it is a
    > per-vehicle fact: a factory that populated `M3` on this chassis had no reason to be
    > consistent on the next two.
 
    > [!WARNING]
-   > **Do not identify a lead by its colour.**
+   > **Do not identify a lead by its color.**
    >
    > On vehicle #1 **blue appears twice** — once in the steering pair and once on the right rear
    > motor. Identify a lead by **which socket it leaves**, and confirm it by **which two wires
-   > share a contact**. A colour names a strand, not a circuit.
+   > share a contact**. A color names a strand, not a circuit.
 
-   **The opposite edge is not a tap.** The yellow 7-pin header (`J1`) carries the thin bundle
+   <a id="the-7-pin-header-is-not-a-tap"></a>**The opposite edge is not a tap.** The yellow 7-pin header (`J1`) carries the thin bundle
    that runs forward to the dash and the headlights, and it is **all logic** — `+BAT`,
    `Power output`, `GND`, `Forward`, `Back`, `High/low speed`. **No motor is on it.** It gets
    mistaken for the steering lead because the dash sits on the steering column; it is not one.
@@ -331,10 +336,10 @@ Work in this order and bag-and-tag fasteners by panel.
 | Drive-motor shaft diameter | mm | — *(not measured on #1)* | | Calipers |
 | Instrumented side | L / R | — *(your choice)* | | Pick the accessible shaft; note which side |
 | Steering: which header is fitted, and which wire on − | — | `M3`, brown `M3−` / blue `M3+` *(#1)* | | Read against the silkscreen — step 2 |
-| Drive `M1`: which two colours on the **horizontal** tab | — | — *(never recorded on #1, and nothing needs it)* | | Look into the plug. The pairing is preserved by construction, so this confirms rather than decides |
+| Drive `M1`: which two colors on the **horizontal** tab | — | — *(never recorded on #1, and nothing needs it)* | | Look into the plug. The pairing is preserved by construction, so this confirms rather than decides |
 | Drive: **which net the driver's `+` must feed** for DBW-forward | — | must match STOCK forward | | Not visible in the plug — [07 §7.4 step 4](07-manual-drive.md#74-phase-1-rc-only-no-laptop-autonomy) |
 | Drive `M1`: tab width × thickness | mm | **6.3 × 0.8** *(#1)* | | Width off the receptacle slot, thickness off the tab |
-| Steering `M2M3`: **pitch**, centre to centre | mm | ≈ 2.8 *(#1 — unresolved)* | | Across the module's header **pins**, not the plug's cavities. Resolve to 2.50 / 2.54 / 3.00 |
+| Steering `M2M3`: **pitch**, center to center | mm | ≈ 2.8 *(#1 — unresolved)* | | Across the module's header **pins**, not the plug's cavities. Resolve to 2.50 / 2.54 / 3.00 |
 | Steering: polarity that drives **left** (e.g. *blue positive*) | — | — *(in class 2026-11-09)* | | Stock remote, wheels off the ground — step 2 |
 | Wheelbase (rear axle → front axle) | m | — *(not measured on #1)* | | Tape |
 | Track (wheel separation) | m | — *(not measured on #1)* | | Tape |
@@ -345,84 +350,138 @@ The last three rows feed the Ackermann parameters in
 currently B-MROVER placeholders — treat **every** dimension there as a placeholder until you
 have filled this table.
 
-## 2.3 Column travel decides your angle sensor
+## 2.3 Steering travel decides your angle sensor
 
-You ordered a sensor in step 1 based on an estimate. Confirm it now, before mounting.
+*Rewritten 2026-11-29. Until then §2.3 to §2.5 described a potentiometer coupled to the steering
+column and a gearmotor you bought and bracketed. Neither was built. What follows is the design
+the [Order Log](../order-log.md) and the model in `cad/` record.*
 
-- **Column lock-to-lock ≤ ~300°** → the single-turn potentiometer is correct. Coupled 1:1 to
-  the column, its absolute range maps monotonically across the whole travel with margin.
-- **Column lock-to-lock > ~330°** → you are inside the pot's end-stop/dead-band risk, or past
-  one turn entirely. Either take the sensor off a reduced take-off shaft, or switch to the
-  multi-turn magnetic option — the escape hatch in
-  [dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer).
+The steering angle sensor is an **AS5600** (#5), a magnetic encoder that reads the angle of a
+small magnet turning in front of it. It is absolute over **one turn only**. On a shaft that turns
+further than that it wraps, and reports a wrong angle with no error.
 
-> [!NOTE]
-> **The pot's dead-band must sit outside the working range**
->
-> A single-turn pot has a mechanical/electrical dead zone at the ends of its sweep. Mount
-> it so that the **±22.5° road-wheel working range lands near the middle** of the pot's
-> travel, not near either end. You verify this during zeroing in
-> [step 6](06-bench-test.md), but you have to get the mounting clocking approximately right
-> now — rotating a bonded coupler later is unpleasant.
+So the gate is the travel of the shaft the magnet sits on, measured lock to lock:
 
-## 2.4 Mount the steering gearmotor
+- **≤ 340°** → the AS5600 is correct for that shaft.
+- **More than 340°** → choose another shaft, or a different sensor
+  ([dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
 
-The gearmotor drives the column through the existing steering linkage and is driven by
-the **MDDS30's Left channel**. The Teensy commands it as a *signed effort* — the output of the
-position loop — never as an angle
+On this vehicle the shaft is the **kingpin**, the axis the front wheel steers about. It turns
+only as far as the road wheel does, which is a few tens of degrees, and it is on the load side of
+the gearbox and the linkage, so backlash shows up as measured error instead of hidden bias
+([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)).
+
+Two things must be true of the kingpin bolt, and both were checked on vehicle #1 on 2026-10-16:
+
+1. **The bolt head turns with the road wheel.** Put a paint mark on the head and steer.
+2. **It spins on the spot.** A head that orbits as the wheel steers is not on the steering axis,
+   and the magnet cannot stay centered over the sensor.
+
+**Record sheet — steering sensor shaft** · [how to read the Reference column](index.md#reference-and-yours)
+
+| Item | Reference | Yours |
+|---|---|---|
+| Kingpin bolt head turns with the road wheel | Yes *(vehicle #1, 2026-10-16)* | |
+| Head spins on the spot | Yes *(vehicle #1, 2026-10-16)* | |
+| Lock-to-lock travel at the kingpin | **≤ 340°** *(limit)* | ° |
+| Clear height above the bolt head | 100 mm *(vehicle #1)* | mm |
+
+## 2.4 The steering actuator is the one already fitted
+
+**Nothing is bought and nothing is mounted here.** The vehicle comes with a steering gearmotor
+that the parent remote drives. MRider reuses it: the [steering tap](03-electrical.md#33-the-three-taps)
+intercepts its two leads, and the motor driver's first channel takes the place of the stock
+controller when the relay MUX is energized. The Teensy commands it as a *signed effort*, the
+output of the position loop, never as an angle
 ([dbw.md §2.3](../design/dbw.md#23-why-the-motor-driver-receives-an-effort-command)).
 
-1. **Decide the coupling point.** Either directly on the column (simplest, needs a coupler
-   sized to the column diameter) or on the tie-rod arm (more mechanical advantage, more
-   bracket work). Whichever you pick, the sensor and the motor must see a **rigid,
-   backlash-free** path to the road wheels or the position loop will hunt.
-2. **Fabricate or print the motor bracket.** It must resist the *stall* torque of the motor,
-   not its rated torque — a position loop against a limit will apply full effort until the
-   Teensy's stall detector clamps it. Reuse the mrover 3D-print approach
-   (`config/3D_design/v3/`) as a starting point for enclosures.
-3. **Fit the coupler** with set screws onto a flat or D-profile if one exists. If the column
-   is perfectly round, use a clamping-style coupler — set screws on a round shaft will slip,
-   and a slipped steering coupler means your absolute reference silently walks away from
-   center.
-4. **Check for interference through full travel** — turn lock to lock by hand and confirm
-   nothing fouls the body, the linkage, or the wiring.
+Torque is not in question. The vehicle steers under its rated occupant load, which is about four
+times the mass MRider adds ([Order Log, V1](../order-log.md)). **What is not yet known is duty
+cycle**: a position loop makes small corrections continuously, and the stock motor was specified
+for a child's occasional sweeps. That is tested at
+[Stage 1](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited), by watching
+the motor's temperature through a sustained hold. A spare stock motor (#4) is bought only if that
+test fails.
+
+What you do at this step:
+
+1. **Confirm the motor is there**, and that it steers both ways under the parent remote.
+2. **Find its connector and mark polarity** before unplugging it
+   ([§2.2](#22-teardown) records which lead drives left).
+3. **Measure the winding resistance** at the motor's own two leads, with the motor unplugged:
+   several rotor positions, take the lowest, subtract the meter lead resistance. Stall current is
+   the traction voltage divided by that resistance. It sizes the steering-branch fuse
+   ([03-electrical §3.2](03-electrical.md#32-per-rail-fuse-and-gauge-table)).
 
 **Record sheet — steering actuator** · [how to read the Reference column](index.md#reference-and-yours)
 
 | Item | Reference | Yours |
 |---|---|---|
-| Measured peak force `F` at rim, center → lock, stationary, full load | — *(not measured on #1)* | N |
-| Lever radius `r` | — *(not measured on #1)* | m |
-| Computed `τ_column = F × r` | — *(derived)* | N·m |
-| Motor rated torque (through coupling ratio) | from the datasheet of the motor you fitted | N·m |
-| Margin achieved | **≥ 2×** *(target)* | |
-| Coupling point | column / tie-rod arm | |
-| Motor model + gear ratio | — *(your choice)* | |
-| Bracket source | printed / fabricated | *(STL or drawing)* |
+| Stock steering gearmotor present | Yes *(vehicle #1, 2026-10-01)* | |
+| Markings on the motor can | — *(not read on #1)* | |
+| Winding resistance, minimum, leads subtracted | — *(not measured on #1)* | Ω |
+| Implied stall current | — *(derived)* | A |
 
-If you have not yet done the torque measurement, the procedure is
-[dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor) —
-do it **at full load on the target operating surface**, because tire scrub on carpet and on
-asphalt differ enough to change the motor choice.
+> [!NOTE]
+> **If your chassis has no steering motor**
+>
+> Then you are sizing and mounting one, and the procedure is
+> [dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor):
+> measure the force at the rim at full load on the surface you will drive on, and buy a gearmotor
+> with at least twice that torque. This guide does not carry a bracket design for it.
 
 ## 2.5 Mount the absolute angle sensor
 
 This sensor is the authoritative angle source for the entire system
-([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)). Everything downstream —
-the position loop, odometry, the behavior-cloning steering labels — inherits its mounting
-quality.
+([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)). The position loop, odometry and
+the behavior-cloning steering labels all inherit its mounting quality.
 
-1. **Couple it 1:1 to the column** (or to a take-off that sees ≤ one turn).
-2. **Clock it so the working range is centered** in the sensor's sweep (§2.3).
-3. **Mount the body rigidly.** A sensor body that can rotate under vibration produces a slow,
-   invisible calibration drift — the exact failure mode the absolute sensor was chosen to
-   avoid.
-4. **Strain-relieve the wiring.** For the pot fallback, feed it from the Teensy's *regulated* rail so the
-   reading is ratiometric and supply drift cancels
-   ([dbw.md §6 consequences](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
+It is two parts: a **cap** that carries the magnet on the kingpin bolt head, and a **bracket**
+that holds the AS5600 over it.
 
-The gearmotor's own incremental encoder, if it has one, mounts with the motor and is
-auxiliary — it provides velocity and stall detection only.
+[![Steering sensing: the magnet cap on the kingpin bolt head, and the AS5600 on a chassis bracket
+facing it across a small air gap](../images/steering-sensing.svg)](../images/steering-sensing.svg)
+
+**The cap** is [`cad/steering_magnet_cap.scad`](https://github.com/jrkwon/mrider/blob/main/cad/steering_magnet_cap.scad).
+It locates on the six flats of the hex head, so it centers itself and nothing on the vehicle is
+drilled.
+
+1. **Measure the bolt head.** `HEAD_AF` is the distance across the flats. `STACK_H` is the height
+   from the **top face of the washer** to the very top of the bolt, including the small raised
+   pip. Too shallow and the cap rocks on the pip; too deep and it pushes past the washer onto
+   something that may not turn with the wheel.
+2. **Set both in the model and print it**, magnet face down: PETG, 0.2 mm layers, 4 perimeters,
+   40% infill, no supports.
+3. **Bond the magnet** from the AS5600 kit into its pocket with thin cyanoacrylate, after
+   degreasing with isopropyl alcohol. It is a slip fit: do not press a 1.6 mm neodymium disc into
+   a tight pocket, because it chips. The magnet is diametric, so its orientation does not matter.
+4. **Push the cap onto the bolt head by hand.** It should need a push and come off with a pull.
+   No adhesive on the bolt, ever: the cap comes off to return the vehicle to stock.
+
+**The bracket has no model** *(as of 2026-11-29)*. What it must do:
+
+- hold the AS5600 breakout with the chip **on the kingpin axis**, within about 0.25 mm;
+- face the magnet across **0.5 to 3 mm**;
+- be fixed to the **chassis**, not to anything that steers;
+- be rigid. A sensor body that can move under vibration produces a slow calibration drift, which
+  is the failure the absolute sensor was chosen to avoid.
+
+**Set the air gap by reading the sensor, not by eye.** With the `as5600_check` bench sketch
+running, adjust the gap until the AGC value sits near mid-scale, which is about 64 on a 3.3 V
+board. Then turn the steering lock to lock and confirm the angle never wraps.
+
+**Record sheet — steering sensor mount** · [how to read the Reference column](index.md#reference-and-yours)
+
+| Item | Reference | Yours |
+|---|---|---|
+| Bolt head across flats, `HEAD_AF` | 13.3 mm *(vehicle #1, an M8 head)* | mm |
+| Washer top to bolt top, `STACK_H` | — *(not measured on #1; the model's 8.0 is a placeholder)* | mm |
+| Magnet diameter × thickness | 4.04 × 1.63 mm *(the kit's magnet, 2026-10-26)* | mm |
+| Air gap at mid-scale AGC | — *(not built on #1)* | mm |
+| AGC reading at that gap | **40 to 90** *(target, 3.3 V supply)* | |
+
+Strain-relieve the cable at the bracket, and route it away from the steering motor's leads
+([03-electrical §3.5.2](03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v)).
 
 ## 2.6 Mount the drive-shaft encoder
 
@@ -443,15 +502,18 @@ shaft was going to be. The buildable form is specified in full at
 2. **Print the fit mule first** (`PART = "gauge"` in `cad/drive_encoder_carrier.scad`), fit it,
    refit the wheel and **turn one revolution**. Nothing may touch. Do not populate a carrier with
    magnets until a mule has passed on that vehicle.
-3. **Fit the carrier**, rotating it one lobe so the three grub screws drop into lobe gaps rather
-   than onto crests, and tighten them in rotation so the ring centres itself.
+3. **Fit the carrier** so the three grub screws seat on **lobe crests**, and tighten them in
+   rotation, a turn each, so the ring centers itself. The hub diameter is measured across crests
+   and the M3 × 8 screw is sized to reach one. A screw that keeps winding in without going tight
+   is heading into a valley: back it out, rotate the ring, and try again. *(Until 2026-11-29 this
+   step said to seat them in the gaps, which the model withdrew.)*
 4. **Bracket the two Hall latches to something that does not turn**, with both sensors in one
    printed part so their **6.80 mm** spacing is fixed by construction rather than by assembly.
 5. **Route the encoder cable away from the motor leads.** Encoder lines next to a PWM'd motor pick
    up noise that reads as phantom ticks.
 
 **Concentricity still matters, and the mount now supplies it** rather than asking the builder for
-it: the carrier is centred by three screws on a round hub, and the bracket clamps the gearbox
+it: the carrier is centered by three screws on a round hub, and the bracket clamps the gearbox
 housing nose, which is concentric with the axle. A carrier that runs out produces periodic tick
 errors that alias into odometry — the same failure the old shaft-adapter note warned about, from a
 different cause.
@@ -490,7 +552,7 @@ mechanically, it just needs a secure, ventilated place to sit.
 > [!IMPORTANT]
 > **The seat is a lid over the battery bay. Build a better lid.**
 >
-> ![Seat removed: the traction battery and stock controller sit in an open bay whose walls finish in a continuous flat rim; the plywood equipment plate becomes its lid, bearing on that rim rather than on four moulded bosses, with the mast on top and vent slots cut through](../images/cockpit-zones.svg)
+> ![Seat removed: the traction battery and stock controller sit in an open bay whose walls finish in a continuous flat rim; the plywood equipment plate becomes its lid, bearing on that rim rather than on four molded bosses, with the mast on top and vent slots cut through](../images/cockpit-zones.svg)
 >
 > [vehicle.md §3](../design/vehicle.md) records that this chassis has **no flat deck** — the seat is
 > the only flat area, it comes out, and an **equipment plate** takes its place. What it does not say
@@ -498,10 +560,10 @@ mechanically, it just needs a secure, ventilated place to sit.
 > of 2026-10-19 settled it.
 >
 > **Lift the seat and the traction battery and the stock controller are sitting in an open bay whose
-> walls finish in a continuous flat rim.** The contour that looked like a moulded plinth belonged to
+> walls finish in a continuous flat rim.** The contour that looked like a molded plinth belonged to
 > the seat pan, not to the vehicle.
 >
-> ![The photograph that settled it: the seat lifted off, looking down into the open bay. The traction battery sits on the floor of the bay with the stock controller beside it and the charge pigtail running between them; the bay walls rise to a continuous flat rim all the way round, with no moulded bosses standing up out of it, and the steering wheel and footwell are visible at the right](../images/photos/battery-bay-under-seat.jpg)
+> ![The photograph that settled it: the seat lifted off, looking down into the open bay. The traction battery sits on the floor of the bay with the stock controller beside it and the charge pigtail running between them; the bay walls rise to a continuous flat rim all the way round, with no molded bosses standing up out of it, and the steering wheel and footwell are visible at the right](../images/photos/battery-bay-under-seat.jpg)
 >
 > *Vehicle #1, 2026-10-19 — the photograph this paragraph cites
 > ([provenance](../images/photos/MANIFEST.md)). The bay's dimensions were measured separately and
@@ -511,14 +573,14 @@ mechanically, it just needs a secure, ventilated place to sit.
 > rectangle, one cut, one measurement, and the four individually-measured printed standoffs
 > disappear, because the rim is already one flat plane.
 >
-> **The structural reason is the better one.** A plate carried on four moulded bosses takes the
+> **The structural reason is the better one.** A plate carried on four molded bosses takes the
 > whole mast moment as **pull-out on two of them**, which is the failure this chassis invites. A
 > plate **bearing on a continuous rim** takes one side of that moment as **compression along a
 > plastic edge — which is where plastic is strong** — and only the lifting side reaches a fastener
 > at all. Simpler and stronger at the same time is rare; take it.
 >
-> **Keep the 250 mm base rail.** The rim fixes the anchoring; the rail stops the post foot crushing
-> a local patch of 12 mm plywood, and it is already part of the 900 mm cut.
+> **Keep the base rail.** The rim fixes the anchoring; the rail stops the post foot crushing
+> a local patch of 12 mm plywood. Its length is set in [§2.7.2](#272-the-layout-and-the-cut-plan).
 >
 > **Three rules, from what the bay turned out to contain.** *(D8, D9 and D10, answered 2026-10-19.)*
 >
@@ -526,7 +588,9 @@ mechanically, it just needs a secure, ventilated place to sit.
 >    on the wall between the bay and the footwell**, so the bay never has to be opened to charge —
 >    *as long as nothing covers that port*. Overhang the footwell edge and the charge port ends up
 >    buried under a plate with a mast bolted to it. The same applies on the floor: **do not park the
->    MDDS30 in the plug's approach.**
+>    MDDS30 in the plug's approach.** The full set of charging rules, including *never splice the
+>    pack's leads*, is in
+>    [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable).
 > 2. **Put the vent opening directly over the controller.** The bay is now a thermal enclosure and
 >    needs venting anyway — and the **controller's top is flat and flush with the rim**, which would
 >    otherwise mean the lid lands on it. A controller is an electronic part, not a structural one.
@@ -558,11 +622,11 @@ under exactly the bending load a mast sees, and that flex lands straight in the 
 extrinsics the bullet above calls load-bearing. The T-slot earns its place twice over: sensor height
 becomes adjustable **without reprinting a bracket**, which matters over sixteen weeks.
 
-**The plate is plywood, not aluminium or print.** A 30–40 cm span is past most printer beds, and a
+**The plate is plywood, not aluminum or print.** A 30–40 cm span is past most printer beds, and a
 split plate puts a glue joint directly under the mast base. Plywood also takes the **vent slots**
 the bay now needs with a jigsaw rather than a milling setup. Plywood is re-drillable on the bench
 with a cordless drill, which is what a cohort of thirteen moving the layout actually needs, and it
-damps better than aluminium — relevant because vibration is an IMU and camera problem here, not a
+damps better than aluminum — relevant because vibration is an IMU and camera problem here, not a
 comfort one.
 
 **Two enclosures, not one** — power (contactor, relay MUX, fuses, XT60, logic battery, UBECs) and
@@ -584,6 +648,10 @@ PWM harness out of the box students open every week.
 
 **A 700 mm and a 600 mm length of T-slot profile per vehicle. Three cuts, ₩9,100.**
 
+**This table is the cut list.** The figure above and the two fit-check notes below it were drawn
+for earlier plans (one 900 mm length, a 250 mm rail, then a 210 mm rail) and still show those
+numbers. They record how the sizes were reached. Cut to the table.
+
 | Piece | Length | From | Job |
 |---|---:|---|---|
 | **Post** | 500 mm | the 700 | vertical; carries everything |
@@ -604,7 +672,7 @@ PWM harness out of the box students open every week.
 > **±82.5 lands the rail's ends on the same line as the two seat screws**, which is luck rather
 > than design, but take it. **415 mm of the 600 is used; 185 spare.**
 
-That leaves **180 mm spare per vehicle** — 50 off the 700 and 130 off the 600, enough for a second
+That leaves **235 mm spare per vehicle** — 50 off the 700 and 185 off the 600, enough for a second
 stub if a cut goes wrong.
 
 > [!IMPORTANT]
@@ -615,7 +683,7 @@ stub if a cut goes wrong.
 > **Measured 2026-10-20: the bay is 370 × 210 × 130 deep**, the body rim sits **130** above it, the
 > **seat screws are 300 apart laterally**, and the **spare battery holes 100 apart**.
 >
-> ![The bay photographed from above with the measurements drawn on in yellow: 37 cm along its length and 21 cm across, 30 cm between the seat screws, 10 cm between the spare holes, and 13 cm twice for the depth of the bay and the height of the body rim above it. The stock controller lies flat at the left, the traction battery stands at the centre with its red connector, and the steering wheel is at the lower right](../images/photos/battery-bay-measured.jpg)
+> ![The bay photographed from above with the measurements drawn on in yellow: 37 cm along its length and 21 cm across, 30 cm between the seat screws, 10 cm between the spare holes, and 13 cm twice for the depth of the bay and the height of the body rim above it. The stock controller lies flat at the left, the traction battery stands at the center with its red connector, and the steering wheel is at the lower right](../images/photos/battery-bay-measured.jpg)
 >
 > *Vehicle #1, 2026-10-20, with the measurements marked at the time
 > ([provenance](../images/photos/MANIFEST.md)). **Your bay is one of three** — check yours against
@@ -631,14 +699,14 @@ stub if a cut goes wrong.
 >
 > **The lid was never oversized.** It is the size of the opening it covers, ~390 × 230 with the rim.
 >
-> **At these spans:** a 1 g kerb strike is **±13 N fore-aft, ±9 N lateral** — nothing. A 10 kgf lean
+> **At these spans:** a 1 g curb strike is **±13 N fore-aft, ±9 N lateral** — nothing. A 10 kgf lean
 > is **±257 N and ±180 N**. The short direction is also the loaded one, which is why the continuous
 > rail stays fore-aft — and why **NOT A HANDLE** still earns its label.
 
 > [!CAUTION]
 > **Buy only from the listing titled `DF2020 … 프로파일`. The same seller also lists `앵글 DAB 2020`.**
 >
-> The second is an **L-angle**, not a T-slot extrusion. It is cheaper per millimetre, carries the
+> The second is an **L-angle**, not a T-slot extrusion. It is cheaper per millimeter, carries the
 > same `DF2020-xxxmm` part numbers, and appears in the same search results — and it is **useless
 > here**: no T-slot means no T-nuts, no sliding brackets, and no way to clamp the boom.
 >
@@ -649,7 +717,7 @@ stub if a cut goes wrong.
 > The profile lengths actually listed are **50 · 80 · 100 · 300 · 600 · 700 · 900 mm**. The 200, 400,
 > 500 and 1000 mm entries are **angle only**, which is why the cut list above uses 700 + 600.
 
-Aluminium 2020 cuts with a hacksaw and a mitre box. **File each cut square** — a post that meets
+Aluminum 2020 cuts with a hacksaw and a miter box. **File each cut square** — a post that meets
 the rail out of square puts the whole mast out of plumb, and the camera pitch is then wrong by
 whatever the error is.
 
@@ -681,7 +749,7 @@ whatever the error is.
 > passes through **two bracket joints**. The brackets are strong enough — 216 N through a pair of M5
 > is nothing — but a bolted joint is never quite as stiff as a continuous beam.
 >
-> **The continuous member goes fore-aft because that is where the loads are:** braking and kerb
+> **The continuous member goes fore-aft because that is where the loads are:** braking and curb
 > strikes act front-to-back, and the camera boom overhangs forward, so its mass is a *standing*
 > fore-aft moment. Cornering is the only lateral case, and this vehicle corners at walking pace.
 >
@@ -765,12 +833,12 @@ onto the post's top end and carries its bolt pattern.
 > [!IMPORTANT]
 > **Stand the mast on the four spare battery-fixing holes**
 >
-> ![Bay interior: the battery held by a strap that uses only one of the three screw holes moulded into each side, leaving four spare that form a rectangle; a section showing printed pillars standing on those holes and reaching the lid's underside, through-bolted so the load runs bolt, pillar, boss, chassis](../images/battery-bay-layout.svg)
+> ![Bay interior: the battery held by a strap that uses only one of the three screw holes molded into each side, leaving four spare that form a rectangle; a section showing printed pillars standing on those holes and reaching the lid's underside, through-bolted so the load runs bolt, pillar, boss, chassis](../images/battery-bay-layout.svg)
 >
 > *(An earlier revision of this section claimed the bay had two fore-aft supports. **It does not** —
 > that was misread from a photograph. What it has is better.)*
 >
-> **Three screw holes are moulded into each side of the battery recess, and the retaining strap uses
+> **Three screw holes are molded into each side of the battery recess, and the retaining strap uses
 > only one of them per side. Four are spare**, and they form a rectangle straddling the battery.
 >
 > **These are the only points inside the bay engineered to hold something against vehicle motion**,
@@ -780,7 +848,7 @@ onto the post's top end and carries its bolt pattern.
 >
 > **But they are local support, not the mast's couple — corrected 2026-10-20.** The spare holes
 > measure **100 mm apart**, and a 54 N·m moment across 0.1 m is **540 N a side**, which would strip
-> a moulded boss. What the pillars actually buy is that **the lid cannot dish under the post** and
+> a molded boss. What the pillars actually buy is that **the lid cannot dish under the post** and
 > the post gets a hard footing straight onto chassis. **The couple that resists the mast is still
 > the rim in compression plus the perimeter bolts in lift** — which is what §2.7.1's lid-on-a-rim
 > argument said before the pillars were ever proposed. Claiming the load path ran through them was
@@ -803,12 +871,12 @@ onto the post's top end and carries its bolt pattern.
 > body and mast tube should "occlude as little as possible" — and the reason beats the ordering.**
 >
 > A post running past the side of a LiDAR subtends a **permanent blind sector of roughly 20°**: a
-> 20 mm post at ~55 mm from the scan centre. It is in every scan, every map and every costmap, and
+> 20 mm post at ~55 mm from the scan center. It is in every scan, every map and every costmap, and
 > it points backwards, which is where you most want to see while reversing. Put the post **under**
 > the scan plane instead and the occlusion is **zero** — the mast simply ends below the sensor.
 >
 > The price is camera height: **~390 mm instead of ~550 mm.** That is acceptable because the
-> camera's height only has to be **fixed and recorded**, not maximised — §5's own warning is that a
+> camera's height only has to be **fixed and recorded**, not maximized — §5's own warning is that a
 > policy trained at one height does not transfer, which is an argument for writing the number down,
 > not for making it large. At 390 mm and 12° down the optical axis meets the ground at ~1.8 m, so
 > the 2–8 m band §5 asks for is still well inside the frame.
@@ -819,10 +887,10 @@ onto the post's top end and carries its bolt pattern.
 > [!WARNING]
 > **The seat bolts thread into body plastic — confirmed 2026-10-19. Label the mast NOT A HANDLE.**
 >
-> Run the numbers rather than guessing. 0.5 kg of sensors at 0.555 m hitting a kerb at 1 g is
-> **2.7 N·m**; across the 250 mm base rail that is **±11 N, about 1 kgf per end** — a moulded boss
+> Run the numbers rather than guessing. 0.5 kg of sensors at 0.555 m hitting a curb at 1 g is
+> **2.7 N·m**; across the 250 mm base rail that is **±11 N, about 1 kgf per end** — a molded boss
 > shrugs it off. One adult leaning **10 kgf** on the mast top is **54 N·m**, which is **±216 N or
-> 22 kgf of pull-out per end**, and that is what tears a boss out of a moulding.
+> 22 kgf of pull-out per end**, and that is what tears a boss out of a molding.
 >
 > **Driving is not the hazard. Handling is.** So the response is three cheap changes rather than a
 > heavier mast — the **250 mm base rail** (a couple, not a point load), a **plate that extends past
@@ -842,7 +910,7 @@ and covers the opening. No template, no tracing — a saw cut.
 a 320 × 860 column of a 600 × 1200 board, so 280 × 1200 of offcut survives for enclosure backing and
 test pieces.
 
-> **If a cut comes out a millimetre proud, sand it.** A millimetre undersize is harmless — the rim
+> **If a cut comes out a millimeter proud, sand it.** A millimeter undersize is harmless — the rim
 > is 10–20 mm wide, so the lid still bears. **Oversize is the only error that stops it dropping in.**
 
 > [!WARNING]
@@ -873,8 +941,8 @@ test pieces.
 **Base, re-fitted to the lid: rail 165, stubs 125 — a 165 × 270 base**, which keeps **25 mm of edge
 distance** for every bolt in 12 mm plywood. Penny washers under all of them.
 
-**Mast centred, both ways**, and the reasons still agree: laterally centred keeps the LiDAR on the
-vehicle centreline rather than as a lateral offset in every transform forever; fore-aft centred puts
+**Mast centered, both ways**, and the reasons still agree: laterally centered keeps the LiDAR on the
+vehicle centerline rather than as a lateral offset in every transform forever; fore-aft centered puts
 the rail over the battery bosses so the pillars have something to stand on; and it is clear of the
 controller at the right rear where the vent must go.
 
@@ -887,7 +955,7 @@ controller at the right rear where the vent must go.
 
 ### 2.7.4 Before the first cut
 
-- [ ] [V4 **D2**, **D3**](../order-log.md) — the seat screw thread and the lid opening rim to rim. *Metal or plastic is already settled: moulded plastic, 2026-10-19 — what is missing is the thread size and the rim-to-rim rectangle*
+- [ ] [V4 **D2**, **D3**](../order-log.md) — the seat screw thread and the lid opening rim to rim. *Metal or plastic is already settled: molded plastic, 2026-10-19 — what is missing is the thread size and the rim-to-rim rectangle*
 - [ ] [V4 **L1–L3**, **C1–C3**](../order-log.md) — LiDAR and camera bodies; both parts are already in hand. *`S1`/`S2` on the sheet are the STEERING rows, not these*
 - [ ] [V4 **E1–E8**](../order-log.md) — every item destined for the two boxes, measured **and weighed**
 - [ ] Build **vehicle 1 only**, fit it, drive it, then repeat for 2 and 3
@@ -897,6 +965,9 @@ controller at the right rear where the vent must go.
 Before moving to electrical, satisfy yourself that this is still a stock vehicle underneath:
 
 - [ ] No stock harness wire has been **cut** — all interception is at inline connectors
+- [ ] Nothing is spliced onto the traction pack's leads or the charge-port lead, and the charge
+      port and the plug's approach are clear, so the pack still charges in place
+      ([vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable))
 - [ ] All removed trim and fasteners are bagged, tagged, and photographed
 - [ ] The stock steering path still functions mechanically if the gearmotor is unbolted
 - [ ] You can describe, out loud, how to return this vehicle to factory condition

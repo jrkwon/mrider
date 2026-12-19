@@ -126,8 +126,8 @@ def build(d):
          'Bottom left: the carrier wall over the lobed hub, with the screws seating '
          'on crests as the length calculation assumes, and the flank, which is the '
          'seat that causes trouble because three screws sharing a lobe phase push '
-         'the ring off centre together. Bottom right: the seating check in '
-         'millimetres, every figure read from the CAD model, and the witness '
+         'the ring off center together. Bottom right: the seating check in '
+         'millimeters, every figure read from the CAD model, and the witness '
          'mark.</desc>',
          rect(0, 0, W, H, "#ffffff"),
          txt(24, 34, "Grub-screw point types against the seat they actually land on",
@@ -197,7 +197,7 @@ def build(d):
             "— at a smaller radius. And %d lobes at %d° against %d screws at %d° is"
             % (d["N_LOBE"], 360 // d["N_LOBE"], d["N_SET"], 360 // d["N_SET"]),
             "exactly two lobe pitches, so all three share the phase and push the ring",
-            "off centre TOGETHER.",
+            "off center TOGETHER.",
             "",
             "Eccentric ring → varying air gap → the Hall latch drops out over part",
             "of a revolution."]):

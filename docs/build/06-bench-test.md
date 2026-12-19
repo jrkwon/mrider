@@ -51,7 +51,7 @@ specific way this vehicle can fail; each has a defined behavior; each is testabl
 | 3 | **RC loss** | Power off the transmitter | Teensy → `ESTOP`: throttle → 0 | Centered, then de-energized | | ☐ |
 | 4 | **Battery sag / brownout** | Force a stall while watching the logic rail; or bench-drop the logic rail | Logic rail below threshold → MUX coil drops → **revert to STOCK**. *The driver's own low-voltage cutoff was listed here as a second layer. It is not one: the MDDS30's `SW7:SW8` monitor — set to `10`, SLA, for this [`Aroma 6-FM-4.5` pack](../design/vehicle.md#311-the-traction-pack-from-its-own-label) — **blinks the error LED and maintains motor power**. The manual: *"the power to the motor will be maintained and will not be cut out."* It warns; it does not cut.* | steering motor de-energizes with the coil → **freewheel** | | ☐ |
 | 5 | **E-stop pressed** | Press it — **also repeat with the laptop powered off** | Traction power cut; MUX coil dropped → STOCK | steering motor loses power → **freewheel** | | ☐ |
-| 5a | **E-stop released mid-turn** *(added 2026-11-10)* | Command the steering well off centre, press the E-stop **while it is turned**, wait 5 s, release | **Nothing moves on release.** Scope or logic-probe `RC1` and `RC2` while the button is down: **both 1.5 ms**. After re-arming, with the wheels held still at their setpoint and zero speed commanded, neither motor LED on the driver is lit — no creep, no error LED | does not jump on release; tracks normally after re-arm | | ☐ |
+| 5a | **E-stop released mid-turn** *(added 2026-11-10)* | Command the steering well off center, press the E-stop **while it is turned**, wait 5 s, release | **Nothing moves on release.** Scope or logic-probe `RC1` and `RC2` while the button is down: **both 1.5 ms**. After re-arming, with the wheels held still at their setpoint and zero speed commanded, neither motor LED on the driver is lit — no creep, no error LED | does not jump on release; tracks normally after re-arm | | ☐ |
 | 6 | **Driver signal loss** | Halt the Teensy (hold reset) while a motor is commanded | **R/C signal-loss timeout** stops both motors — on the MDDS30 that is `SW6=0`, after **100 ms** | steering motor stops | | ☐ |
 | 7 | **Steering at limit / jam** | Command beyond the mechanical stop | Teensy clamps effort **toward center only**, sets stall bit | holds at limit, no further drive into the stop | | ☐ |
 | 8 | **Teensy firmware hang** | **Not the reset button — that is row 6.** Flash the build with the deliberate-hang command ([§4.4](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited)), command a motor, trigger the hang | **Motor keeps running until the watchdog fires**, then stops (row 6) while the Teensy reboots to neutral. Record the time from hang to stop | freewheel or held per §6.3 | | ☐ |
@@ -65,7 +65,7 @@ specific way this vehicle can fail; each has a defined behavior; each is testabl
 > carries the setpoint, so a dropout removes it and the vehicle goes to `ESTOP` — centered
 > and de-energized.
 >
-> This is an accepted, analysed regression
+> This is an accepted, analyzed regression
 > ([failsafe row 2](../design/safety.md#2-failsafe-matrix)): a stale setpoint with a live
 > actuator is more dangerous than a stop. But an operator who learned the old behavior will
 > misread it. Show them on the bench.
@@ -87,8 +87,8 @@ specific way this vehicle can fail; each has a defined behavior; each is testabl
 >
 > **Row 5a is the one that looks like nothing.** A pass is a vehicle that does not move. Run it
 > a second time with the signal MUX on SLAVE and the steering stick held over, to see what the
-> failure looks like — wheels off — and why the sticks are centred before the latch is released.
-> **That run leaves the driver mis-calibrated on purpose: press the E-stop, centre the sticks and
+> failure looks like — wheels off — and why the sticks are centered before the latch is released.
+> **That run leaves the driver mis-calibrated on purpose: press the E-stop, center the sticks and
 > release it again before going on to row 6.** *5a is not a row of safety.md §2; it tests the
 > recovery column of row 5.*
 
@@ -182,7 +182,7 @@ stamped with date, operator, vehicle serial, and the firmware/software git commi
 4. Store it via the Teensy's ROS 2 zeroing service. The Teensy persists `c0` in EEPROM, so
    center survives reboot — this boot-stable center is exactly what
    [ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding) bought, and the direct fix for
-   B-MROVER's arbitrary boot centre (finding F4).
+   B-MROVER's arbitrary boot center (finding F4).
 
 **Counts→degrees scale** ([calibration.md §1.2](../design/calibration.md#12-countsdegrees-scale-two-point-multi-point)):
 

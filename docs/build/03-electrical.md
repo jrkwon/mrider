@@ -142,7 +142,7 @@ receptacle mating MRider's male tab, then the red 14 AWG lead alone through the 
 the XT60 and the E-stop contactor to the JOTB barrier block, while the black lead runs from the
 pack to the XT60 to the barrier block and passes through neither, and the block forks to MRider's .250 receptacle
 receiving the stock lead back out to the ECU and to the motor driver's B plus and B minus. Every
-wire carries its gauge, colour and length; every connector its type, pin numbering and
+wire carries its gauge, color and length; every connector its type, pin numbering and
 whether it is the vehicle's part or one MRider buys](../images/traction-supply.svg)
 
 **Generated from [`harness/traction-supply.yml`](https://github.com/jrkwon/mrider/blob/main/harness/traction-supply.yml)**
@@ -160,7 +160,7 @@ by [`scripts/gen_harness.sh`](https://github.com/jrkwon/mrider/blob/main/scripts
 > **Only `+` passes through the fuse and the contactor. `−` goes pack → XT60 → barrier block and
 > is never switched.** If a harness was built from the old figure, the fuse will have blown the
 > first time the pack was plugged in. Check it against this one before replacing the fuse, and
-> look at the pack-side lead, its two crimps and the pack's own terminals for discolouration —
+> look at the pack-side lead, its two crimps and the pack's own terminals for discoloration —
 > a 25 A fuse takes long enough to clear that a marginal crimp will have got hot first.
 
 > [!NOTE]
@@ -179,6 +179,90 @@ by [`scripts/gen_harness.sh`](https://github.com/jrkwon/mrider/blob/main/scripts
 > project has made in prose more than once. Here the drawing and the count come from the same
 > four lines of YAML, so they cannot disagree.
 
+### Keep the stock pack chargeable
+
+> [!CAUTION]
+> **Never splice into the traction pack's leads. Loads connect at the barrier block, and nowhere
+> else.**
+>
+> The traction pack is charged **in place**, through the vehicle's own external charge port and
+> with the vehicle's own charger. The port is on the wall between the bay and the footwell. That
+> has to keep working with MRider fully installed, with no panel, lid or connector removed. The
+> facts, the rules and the open questions are in
+> [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable).
+> For this page that comes down to:
+>
+> - **Every MRider traction load hangs off the barrier block**, downstream of the 25 A fuse, the
+>   XT60 and the E-stop contactor, and reaches the pack only through the traction adapter lead and
+>   the pack's own keyed connector. No load is connected upstream of the fuse.
+> - **No cut, strip, solder joint, piggy-back spade or T-tap** on the pack's pigtail, on the stock
+>   lead to the ECU, or on the charge-port lead. A load spliced onto the pack's leads is unfused,
+>   the E-stop cannot cut it, and it drains the pack between sessions. Nothing on this vehicle
+>   protects the traction pack from being flattened (the MDDS30's battery monitor warns and does
+>   not cut, [§3.5](#35-signal-wiring)), and a lead-acid pack that is held flat stops accepting a
+>   normal charge.
+> - **The charge port and the plug's approach stay clear**: no cable across the port, and no box
+>   in front of it.
+> - **Charge with the vehicle safed** (E-stop latched, logic battery disconnected). If the pack
+>   will not charge that way, do not release the E-stop or bridge the XT60 to make it charge. Stop
+>   and tell the instructor.
+>
+> The **charge-path check** in vehicle.md §3.1.2 is part of [§3.8](#38-first-power-on-of-the-traction-rail)
+> and is repeated after any change to the traction harness.
+
+> [!NOTE]
+> **Neither power figure on this page draws the charge port**
+>
+> [power-wiring.svg](../images/power-wiring.svg) and
+> [traction-supply.svg](../images/traction-supply.svg) both start at the pack and stop at the
+> loads. The stock charge port is absent from both because where its lead joins the traction
+> circuit was not recorded as of 2026-12-14. It could join on the pack side of the pack's keyed
+> connector, or on the ECU side of MRider's interception, which would put the fuse, the XT60 and
+> the contactor in the charge path. **Read both figures as incomplete on this one point.** They are
+> not redrawn here. Once the lead has been traced, add it to
+> [`harness/traction-supply.yml`](https://github.com/jrkwon/mrider/blob/main/harness/traction-supply.yml)
+> and regenerate, so the drawing and the BOM still come from one source.
+
+### If your team already spliced into the pack's leads
+
+*For the Fall 2026 teams, added 2026-12-14.* Some teams tapped power by splicing onto the pack's
+leads, and now their pack is hard to charge. Do these steps in this order, and before the final
+demo:
+
+1. **Stop using the vehicle.** Do not drive it and do not charge it until the steps below are
+   done. Safe it: E-stop latched, logic battery disconnected, XT60 unplugged, **and the charger
+   unplugged from the charge port**.
+2. **Treat the splice as live.** None of those actions removes power from a splice on the pack's
+   leads. A pack this size can drive hundreds of amps into a short, with no fuse to stop it. Do not
+   cut, unsolder or unwrap a splice while it is live, and keep tools away from the two leads.
+3. **Find which side of the pack's keyed connector the splice is on.** That is the two-way
+   receptacle at the end of the pack's sealed pigtail.
+    - **Downstream of that connector**, on whatever now mates with it: **unplug the pack's keyed
+      connector by its housing first.** The spliced wire is then dead. Go to step 4.
+    - **On the sealed pigtail itself**, between the pack and its connector: **it cannot be
+      de-energized. Stop and call the instructor.** The instructor does step 4 for this case.
+      Students do not handle it.
+4. **Disconnect the spliced wire at its load end, not at the splice**, and insulate its free end.
+   Then tie it back so it cannot touch anything. Nothing then draws from the pack. If the wire is
+   still live, the instructor does this, with insulated tools, no rings or watches, the insulation
+   ready beforehand, and one conductor at a time, so a free `+` and a free `−` are never loose
+   together.
+5. **Record what was done.** Photograph it, then write down which lead was spliced, where (pack
+   side or ECU side of the keyed connector), how it was joined, the wire gauge, whether there was
+   a fuse, what it fed, and when it was done. This is a failure-analysis entry for your
+   [final report](../course/final-report.md): *Observed, Subsystem, Evidence, Change, Outcome*.
+6. **Tell the instructor before anyone repairs it.** Students do not repair a cut or soldered pack
+   lead. The instructor decides whether the lead is re-terminated with a mating keyed connector or
+   the pigtail or pack is replaced. *(TODO, instructor: the repair policy and whether a spare pack
+   is available.)*
+7. **Rewire the loads to the barrier block**, as this section and
+   [builder's path Phase 8](builders-path.md#phase-8-wiring) describe, once the splice is dealt
+   with.
+8. **Check that the pack takes a charge.** Run the
+   [charge-path check](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable),
+   then charge fully with the stock charger. If the pack has been held flat it may not recover. If
+   it still will not charge, tell the instructor. Do not try a different charger.
+
 ## 3.2 Per-rail fuse and gauge table
 
 Fuse for the **stall** current, not the nominal draw, and size wire for the fuse.
@@ -188,7 +272,7 @@ Fuse for the **stall** current, not the nominal draw, and size wire for the fuse
 >
 > A fuse protects everything **downstream** of it, and nothing upstream. Keep that unprotected stub
 > as short as the hardware allows: **at the traction pack** for the 25 A, **at the logic pack** for
-> the 5 A. On this vehicle the stub is a few centimetres of insulated lead between the stock
+> the 5 A. On this vehicle the stub is a few centimeters of insulated lead between the stock
 > connector and the fuse, which is what the rule is asking for.
 >
 > That placement decides the holder style, which is otherwise a coin toss:
@@ -265,8 +349,8 @@ branch**, for the reason the box below gives as its own exception. Not one per r
 > anywhere in the harness **MRider adds**.
 >
 > That is the realistic scenario, and it is duller than it sounds. The vehicle's own terminals are
-> insulated and connectorised, so there is nothing to drop a spanner across. What there *is*, is
-> several metres of new wiring routed by **thirteen students** through a chassis they are drilling,
+> insulated and connectorized, so there is nothing to drop a spanner across. What there *is*, is
+> several meters of new wiring routed by **thirteen students** through a chassis they are drilling,
 > bolting and re-opening across a semester — pinched under a panel, chafed on a bracket edge, or
 > landed on the wrong terminal. A pack of this chemistry will push hundreds of amps into any of
 > those, and nothing downstream of the pack ever sees it.
@@ -289,8 +373,8 @@ without cutting it ([dbw.md §11.5](../design/dbw.md#115-3-tap-connector-spec-mi
 
 | Tap | Intercepts | MUX side | Notes |
 |---|---|---|---|
-| **Throttle tap** | stock throttle motor leads | NC → stock ECU, NO → driver M2 | paralleled rear motors — **two** flat-blade contacts carrying **four** wires, two crimped on each blade, so this tap intercepts **four wires making two nets** and MRider's harness must keep each pair together on its `30` contact. **The pairing is preserved by construction** — the vehicle's own plug is reused intact, so the two wires that shared a receptacle still share it, and no colour has to be known. What is *not* visible in the plug is **which net the driver's `+` must feed**: a plug shows pairing, never polarity, and the stock remote drives forward normally with that one wrong. [07 §7.4 step 4](07-manual-drive.md#74-phase-1-rc-only-no-laptop-autonomy) is the only check that catches it. *The two tabs are keyed 90° apart, so this tap cannot be plugged in reversed; the relay side still can be crossed.* Traced on vehicle #1 2026-11-06 — [02-mechanical §2.2](02-mechanical.md#22-teardown) step 2 |
-| **Steering tap** | stock steering motor leads | NC → stock ECU, NO → driver M1 | **The stock steering motor exists and is connectorised at the ECU end** (`M2M3`, its own 2-pin socket) — confirmed 2026-11-06, so the tap **reuses the stock motor** rather than adding one. *That does not release BOM #4*, which stays funded until the duty-cycle test ([dbw.md §2.1](../design/dbw.md#21-actuator)). **Note the M1/M2 assignment is inverted vs. mrover** — intentional, see [dbw.md §2.1](../design/dbw.md#21-actuator) (finding F6) |
+| **Throttle tap** | stock throttle motor leads | NC → stock ECU, NO → driver M2 | paralleled rear motors — **two** flat-blade contacts carrying **four** wires, two crimped on each blade, so this tap intercepts **four wires making two nets** and MRider's harness must keep each pair together on its `30` contact. **The pairing is preserved by construction** — the vehicle's own plug is reused intact, so the two wires that shared a receptacle still share it, and no color has to be known. What is *not* visible in the plug is **which net the driver's `+` must feed**: a plug shows pairing, never polarity, and the stock remote drives forward normally with that one wrong. [07 §7.4 step 4](07-manual-drive.md#74-phase-1-rc-only-no-laptop-autonomy) is the only check that catches it. *The two tabs are keyed 90° apart, so this tap cannot be plugged in reversed; the relay side still can be crossed.* Traced on vehicle #1 2026-11-06 — [02-mechanical §2.2](02-mechanical.md#22-teardown) step 2 |
+| **Steering tap** | stock steering motor leads | NC → stock ECU, NO → driver M1 | **The stock steering motor exists and is connectorized at the ECU end** (`M2M3`, its own 2-pin socket) — confirmed 2026-11-06, so the tap **reuses the stock motor** rather than adding one. *That does not release BOM #4*, which stays funded until the duty-cycle test ([dbw.md §2.1](../design/dbw.md#21-actuator)). **Note the M1/M2 assignment is inverted vs. mrover** — intentional, see [dbw.md §2.1](../design/dbw.md#21-actuator) (finding F6) |
 | **Power tap** | chassis traction pack, **in the trunk** | feeds the driver's B+ **and the stock ECU, through the contactor** | fused. The logic rail is a **separate battery** (§3.1), not tapped from here. **Tap at the battery, upstream of the stock inline protector** — see the caution below, and the one after it |
 
 > [!CAUTION]
@@ -492,14 +576,14 @@ the laptop and the Teensy have both hung. It does two things at once:
 > | **T형 / 무탈피 분기 커넥터** (IDC T-tap) | a blade that bites through the insulation of a through-conductor | *it is the shape of the job and the wrong class of joint.* These are sold **by wire size, with no current rating stated at all** — the contact is a thin blade on a pierced strand, under vibration, and the pierce is a water path into the copper. **It ranks below the piggyback spades this table already says to avoid**, and the tee is carrying everything |
 >
 > *Both were reached by searching for exactly the right thing — "power distribution block",
-> "T형" — which is why they are named here rather than left to judgement.*
+> "T형" — which is why they are named here rather than left to judgment.*
 >
 > **It is a panel part, not an automotive one.** Screw terminals on a vehicle need the screws
 > locked — threadlocker or star washers — and the cable strain-relieved to a bracket, *which this
 > page already requires of every terminal and which is what kills hand-built boards.*
 >
 > **Check `85 · 86` on the body before assuming they are interchangeable.** A bare coil is not
-> polarised and either way round works; **a relay with an internal flyback diode is**, and the
+> polarized and either way round works; **a relay with an internal flyback diode is**, and the
 > markings say which. *Nothing drives this coil but a mechanical contact, so it needs no diode of
 > its own — unlike the four MUX coils, which are switched by a MOSFET and each carry a `1N4007`.*
 
@@ -555,7 +639,7 @@ the laptop and the Teensy have both hung. It does two things at once:
 > STOCK — you invert the entire failsafe analysis in
 > [safety.md](../design/safety.md). Check this twice.
 
-### Which relay is which — and wire by the numbers moulded on the body
+### Which relay is which — and wire by the numbers molded on the body
 
 `K1`–`K4` are this page's designators and they appear nowhere on the hardware.
 **Write them on the sockets in permanent marker as you assemble**, the same rule as the E-stop
@@ -629,14 +713,14 @@ is for.**
 **The numbers are DIN automotive relay terminals, not a part number:** `30` is the common input,
 `87` the **normally-open** output, `87a` the normally-closed one, and `85 · 86` the coil. *So the
 contactor's "`30→87`" means the traction current enters at `30` and leaves at `87` — a contact
-that is closed ONLY while the coil is energised, which is de-energise-to-safe stated in terminal
+that is closed ONLY while the coil is energized, which is de-energize-to-safe stated in terminal
 numbers.* The contactor is a **4-pin** relay and has no `87a`; the four MUX relays are **5-pin**
 and use both. `#8a` and `#8b` are this repo's part codes, not markings on the part.
 
-`30 · 87 · 87a · 85 · 86` are **moulded into the relay body**, confirmed on arrival
-([#7](../order-log.md)). Wire to those numbers, not to pigtail colour: #7's `RV-90` sockets put
+`30 · 87 · 87a · 85 · 86` are **molded into the relay body**, confirmed on arrival
+([#7](../order-log.md)). Wire to those numbers, not to pigtail color: #7's `RV-90` sockets put
 visibly heavier wire on the contacts than on the coil pair, which is the right arrangement, but
-**which colour lands on which contact is the socket maker's choice and has to be rung out** with a
+**which color lands on which contact is the socket maker's choice and has to be rung out** with a
 meter rather than assumed. Terminal `A`/`B` on the driver is likewise whatever its silkscreen
 says — the pairing is what matters, not the letter.
 
@@ -656,8 +740,8 @@ says — the pairing is what matters, not the letter.
 > modes agree about which way is forward. Fix the wire.
 
 **Coil polarity — pick one convention and hold it across all twelve.** Take **`86` to the
-E-stop-fed feed** and **`85` to the MOSFET drain**. A plain relay coil is not polarised, so either
-way energises it — **the `1N4007` across it is**, and a convention that drifts from relay to relay
+E-stop-fed feed** and **`85` to the MOSFET drain**. A plain relay coil is not polarized, so either
+way energizes it — **the `1N4007` across it is**, and a convention that drifts from relay to relay
 is exactly how one diode ends up reversed, which is a short across the logic battery.
 *Check the body for a diode symbol first: if the relay has an internal one, `85`/`86` are already
 fixed and the convention has to match the part.*
@@ -691,7 +775,7 @@ there and from the board's own manual, not from another board's table.
 > | `11` | Serial | `IN1` |
 >
 > **`SW3:SW4 = 11` (independent both) is the manual's own recommendation for microcontroller
-> control**, and it is what the [Order Log](../order-log.md#L122) records. *Terminals are labelled
+> control**, and it is what the [Order Log](../order-log.md#L122) records. *Terminals are labeled
 > `RC1`/`RC2` on the MDDS30 — `S1`/`S2` is Sabertooth naming and this page used it until
 > 2026-11-05.*
 >
@@ -707,7 +791,7 @@ there and from the board's own manual, not from another board's table.
 > | `SW1` `SW2` | **`0` `0`** | R/C input mode |
 > | `SW3` `SW4` | **`1` `1` — ON** | **independent both.** The manual's own words: *"Recommended this mode if controlled using Microcontroller"* |
 > | `SW5` | **`0`** | exponential OFF — response linear in the pulse width |
-> | `SW6` | **`0`** | centre calibrated at power-up; **100 ms signal-loss stop** |
+> | `SW6` | **`0`** | center calibrated at power-up; **100 ms signal-loss stop** |
 > | `SW7` `SW8` | **`1` `0` — SLA** | battery monitor. **`Aroma 6-FM-4.5`, 12 V 4.5 Ah VRLA** — `NON-SPILLABLE`, `Pb`, label read 2026-11-05 and the full plate transcribed 2026-11-09: [vehicle.md §3.1.1](../design/vehicle.md#311-the-traction-pack-from-its-own-label) |
 >
 > **`SW3:SW4 = 00` is MIXED, and on this vehicle that is not a degraded mode, it is a wrong one.**
@@ -745,7 +829,7 @@ there and from the board's own manual, not from another board's table.
 > **It is not the same thing as PWM speed control**, and the difference is which part of the
 > waveform means something: *a servo pulse carries its value in the **width** of one pulse, and the
 > duty ratio is incidental; PWM carries its value in the **duty ratio**.* That is exactly why one
-> wire can mean "full reverse" — **a value below centre is not a smaller duty, it is a shorter
+> wire can mean "full reverse" — **a value below center is not a smaller duty, it is a shorter
 > pulse** — and why PWM mode needs a second pin to say which way.
 
 > [!NOTE]
@@ -762,17 +846,17 @@ there and from the board's own manual, not from another board's table.
 > is not free — `SW6` turns it off**, which is why the [Order Log](../order-log.md#L122) calls that
 > switch the highest-consequence item in the whole substitution.
 >
-> | `SW6` | Behaviour, from the board's manual |
+> | `SW6` | Behavior, from the board's manual |
 > |---|---|
-> | **`0` — set it here** | centre point calibrated at power-up; **loss of signal for 100 ms stops the motor** |
-> | `1` | centre fixed at 1.5 ms, **timeout DISABLED — the motor keeps running at its last speed** |
+> | **`0` — set it here** | center point calibrated at power-up; **loss of signal for 100 ms stops the motor** |
+> | `1` | center fixed at 1.5 ms, **timeout DISABLED — the motor keeps running at its last speed** |
 
 > [!CAUTION]
-> **`SW6 = 0` calibrates the centre at power-up, so what is on `RC1`/`RC2` at that moment becomes
+> **`SW6 = 0` calibrates the center at power-up, so what is on `RC1`/`RC2` at that moment becomes
 > "stop"**
 >
 > The board's manual says it twice over: *the RC transmitter must be ON before the driver is
-> powered up*, and with `SW6 = 0` *the centre point is calibrated upon power up.* **Whatever pulse
+> powered up*, and with `SW6 = 0` *the center point is calibrated upon power up.* **Whatever pulse
 > is present then is what the driver will afterwards believe means zero.**
 >
 > **So the power-up order is part of the design, not a habit:** receiver on, **Teensy already
@@ -784,7 +868,7 @@ there and from the board's own manual, not from another board's table.
 > manual's first safety feature is *"every time SmartDriveDuo-30 is powered up, the input data
 > must be 'stop'"*, and otherwise the **error LED blinks twice**. *So the two failure shapes are
 > different and both worth knowing: **no signal at power-up → it will not run, error LED 2 blinks**;
-> a steady but wrong pulse at power-up → `SW6 = 0` adopts it as the centre and **every later
+> a steady but wrong pulse at power-up → `SW6 = 0` adopts it as the center and **every later
 > command is offset by that error**.*
 >
 > **Releasing the E-stop is one of those power-ups, and it is the one nobody sequences.** *Added
@@ -793,8 +877,8 @@ there and from the board's own manual, not from another board's table.
 >
 > | MUX on | What is on `RC1`/`RC2` | Whose job |
 > |---|---|---|
-> | **MASTER** | whatever the Teensy emits. A position loop left running against a dead motor emits its proportional term, which is not 1.5 ms unless the wheels happen to be centred | **firmware** — [§4, *The E-stop sense input*](04-firmware.md): while E-stop sense is low, and for a hold-off after it returns, both lines are **exactly 1.5 ms** |
-> | **SLAVE** | the transmitter's sticks | **the operator** — sticks centred and hands off **before** the button is released. Firmware is not in this path |
+> | **MASTER** | whatever the Teensy emits. A position loop left running against a dead motor emits its proportional term, which is not 1.5 ms unless the wheels happen to be centered | **firmware** — [§4, *The E-stop sense input*](04-firmware.md): while E-stop sense is low, and for a hold-off after it returns, both lines are **exactly 1.5 ms** |
+> | **SLAVE** | the transmitter's sticks | **the operator** — sticks centered and hands off **before** the button is released. Firmware is not in this path |
 >
 > **The E-stop is the only driver power-up the firmware can see.** Three others reach the driver
 > with the loop possibly running, and the sense line — which watches the coil supply, not `B+` —
@@ -804,7 +888,7 @@ there and from the board's own manual, not from another board's table.
 > |---|---|
 > | **XT60 re-mated** | **Press the E-stop first, every time.** Then the release is the guarded path above |
 > | **25 A fuse replaced** | The same |
-> | **Traction sag resets the driver** while everything else stays up | **Open as of 2026-11-10.** Nothing detects it. A sense divider on `B+` downstream of the contactor, in place of or beside the coil tap, would cover all three rows; it is not designed or fitted. Until it is, a driver that creeps or sits offset after a hard stall is this, and the fix is E-stop down, sticks centred, release |
+> | **Traction sag resets the driver** while everything else stays up | **Open as of 2026-11-10.** Nothing detects it. A sense divider on `B+` downstream of the contactor, in place of or beside the coil tap, would cover all three rows; it is not designed or fitted. Until it is, a driver that creeps or sits offset after a hard stall is this, and the fix is E-stop down, sticks centered, release |
 >
 > *Write the order into the bring-up checklist before the first powered test, and give the Teensy
 > firmware a startup state that emits neutral before anything else
@@ -818,11 +902,11 @@ there and from the board's own manual, not from another board's table.
 | Absolute angle sensor — **AS5600** | Teensy **I²C** (SDA/SCL) | **3.3 V from the Teensy's own pin, not from the logic rail** — the logic rail is 5 V and the AS5600 is a 3.3 V part. Address is fixed at `0x36`, which is fine because the drive side went to Hall latches, leaving one per bus |
 | Drive encoder A/B — **2 × DRV5013 Hall latch** | Teensy **hardware quadrature decoder** pins | Not software interrupts — the Teensy has 4 dedicated QDC channels. **The latches are OPEN-DRAIN: each output needs a pull-up to 3.3 V.** Without them the decoder sees a line that never rises, which looks exactly like a dead sensor |
 | ~~Steering motor encoder A/B~~ | — | **There is none.** The stock steering gearmotor has no shaft encoder ([dbw.md §2.1](../design/dbw.md#21-actuator)), so the auxiliary incremental channel ADR B specifies does not exist on this vehicle and stall detection moves to the absolute sensor |
-| RC receiver **RC serial (i-BUS)** | Teensy hardware serial RX | Layer A override (closed-loop). **The Teensy 4.1 is NOT 5 V tolerant — meter the i-BUS idle level before it touches a serial pin.** The receiver runs on 5 V; if its signal swings to 5 V it needs a divider or a level shifter. One wire, one meter, one minute, and the alternative is a dead pin on a board that is soldered in |
+| RC receiver **RC serial (i-BUS)** | Teensy hardware serial RX | Layer A override (closed-loop). **The Teensy 4.1 is NOT 5 V tolerant.** The receiver runs on 5 V, but the FS-iA6B's i-BUS was metered at the bench (2026-12) and idles at **3.3 V**, so it goes to the serial pin directly: R5 is a wire link, R6 is not fitted ([§3.5.4](#354-transferring-to-perfboard-three-boards-become-one)). **A different receiver is metered again before it touches the pin** — one swinging to 5 V needs a divider or a level shifter, and the alternative is a dead pin on a board that is soldered in |
 | RC receiver **MUX channel** | Hardware RC signal MUX select | Layer B override — see below |
 | RC receiver PWM out ×2 | RC signal MUX **slave** inputs | Emergency path |
-| Signal MUX outputs ×2 | Motor driver **`RC1`** and **`RC2`** | Whichever source the MUX selects. **Signal and ground only — the centre `+5` wire is not connected** ([§3.5.1](#351-hardware-rc-signal-mux-wire-this-it-is-not-optional)) |
-| **E-stop sense** — divider off the coil supply | Teensy digital input | **It does not stop anything — the contactor does that with the Teensy dead.** It is what makes the *resume* safe: the firmware holds both pulse lines at neutral while it is low, because the driver calibrates its centre when power returns (caution above). *Called "not a safety function" until 2026-11-10; a sense line stuck high now reproduces the mis-calibration, so it is one.* High = authority chain energised. Tap the node the button's NC contacts feed, through a divider to ≈2.3–3.0 V. See the caution below |
+| Signal MUX outputs ×2 | Motor driver **`RC1`** and **`RC2`** | Whichever source the MUX selects. **Signal and ground only — the center `+5` wire is not connected** ([§3.5.1](#351-hardware-rc-signal-mux-wire-this-it-is-not-optional)) |
+| **E-stop sense** — divider off the coil supply | Teensy digital input | **It does not stop anything — the contactor does that with the Teensy dead.** It is what makes the *resume* safe: the firmware holds both pulse lines at neutral while it is low, because the driver calibrates its center when power returns (caution above). *Called "not a safety function" until 2026-11-10; a sense line stuck high now reproduces the mis-calibration, so it is one.* High = authority chain energized. Tap the node the button's NC contacts feed, through a divider to ≈2.3–3.0 V. See the caution below |
 | Teensy **USB** | Laptop | micro-ROS — carries **command *and* feedback** |
 
 > [!CAUTION]
@@ -859,7 +943,7 @@ there and from the board's own manual, not from another board's table.
 > 10 µs** — enough to kill PWM pickup, fast enough to keep the edge square.
 >
 > **What the 1 nF is actually for.** A 10 kΩ pull-up on an open-drain output is a **high-impedance
-> node**, and this one runs a metre alongside leads carrying PWM'd motor current. Capacitive
+> node**, and this one runs a meter alongside leads carrying PWM'd motor current. Capacitive
 > coupling puts spikes on it, and **the quadrature decoder cannot tell a spike from an edge** — it
 > counts it. The counts then drift in a way that looks like wheel slip or a mechanical fault, which
 > is the expensive way to find a missing ₩4 capacitor. **Any 0.5–1.5 nF part does the job**, so
@@ -874,11 +958,11 @@ to the driver's star, not to a convenient chassis screw.
 > [!TIP]
 > **I²C is the link that will misbehave first — and the escape hatch is inside the chip**
 >
-> I²C was designed as a *board-level* bus. This run is about a metre, from a front kingpin to a box
+> I²C was designed as a *board-level* bus. This run is about a meter, from a front kingpin to a box
 > in the bay, past a motor. **Run it at 100 kHz, not 400.**
 >
 > If it proves flaky, the AS5600's **`OUT` pin can be configured as a PWM output** instead of
-> analog: one wire, timing-based, and far more robust over a metre of cable — **a corrupted bit
+> analog: one wire, timing-based, and far more robust over a meter of cable — **a corrupted bit
 > becomes a slightly wrong angle rather than a hung bus.**
 >
 > **Bench it on I²C and keep PWM in reserve.** Switching it over is an I²C register write, so the
@@ -907,7 +991,7 @@ to the driver's star, not to a convenient chassis screw.
 > Teensy would be a parallel path — a loop, which is the thing
 > [§3.5.3](#353-build-the-circuit-twice-and-not-for-the-reason-it-sounds-like) forbids one page
 > earlier. *What you accept instead is the IR drop in that single wire: 600 mA × ~0.011 Ω
-> (1.5 mm² over a metre) ≈ **7 mV**, against a worst-case `Vgs(th)` of 1.0 V. Under a percent.*
+> (1.5 mm² over a meter) ≈ **7 mV**, against a worst-case `Vgs(th)` of 1.0 V. Under a percent.*
 >
 > **And the way it took was needed by something else.** The **E-stop sense divider sits on the
 > relay board** — it is tapped off the coil feed ([§3.4](#34-wire-the-e-stop-and-mux-first)) — and
@@ -978,7 +1062,7 @@ breadboard and the *authority* side on the perfboard you will actually fit.** Bu
 
 #### The bench layout, hole by hole
 
-![Three 400-point half-size breadboards drawn at 30 columns by 10 rows: board A with the Teensy straddling the centre channel, its USB end at the left so the Vin/GND/3V3 edge is the upper row and the pin 0 edge the lower, rail-bridge jumpers carrying its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns below and 4.7k on the I2C columns above; board B with both Hall latches; board C with the AS5600](../images/breadboard-layout.svg)
+![Three 400-point half-size breadboards drawn at 30 columns by 10 rows: board A with the Teensy straddling the center channel, its USB end at the left so the Vin/GND/3V3 edge is the upper row and the pin 0 edge the lower, rail-bridge jumpers carrying its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns below and 4.7k on the I2C columns above; board B with both Hall latches; board C with the AS5600](../images/breadboard-layout.svg)
 
 *Drawn to the board actually ordered — `SZH-BBAD-005`, **30 columns × 10 rows + four rails = 400
 tie points**. Rows A–E go unused; a half-size board has far more holes than this needs.*
@@ -1049,7 +1133,7 @@ then fit to that vehicle** — which is better practice anyway, since AGC is tun
 > `DRV5013` datasheet and confirm it before inserting anything.** That is what the fourteen spares
 > are for, and it is a cheaper lesson here than on a soldered board.
 >
-> **Keep them in their labelled bag until each one is fitted.** TI marks a TO-92 body with an
+> **Keep them in their labeled bag until each one is fitted.** TI marks a TO-92 body with an
 > abbreviated code, so loose parts are unidentifiable and `BC` looks exactly like `AG`. And **bend
 > the legs out to 2.54 mm** — they leave the package closer together than a breadboard pitch.
 
@@ -1114,7 +1198,7 @@ repository rather than in a copy.
 
 #### 3.5.4 Transferring to perfboard — three boards become one
 
-![Mapping from the three bench breadboards to what is actually built: only the Teensy board becomes a perfboard, the two sensor boards disappear because the sensors live on the ends of cables, and a relay-driver board that was never breadboarded appears; plus the signal perfboard layout with each passive labelled by the signal it serves — 10 k and 1 nF on drive A and B, 4.7 k on SDA and SCL — the build order, and the cautions](../images/perfboard-transfer.svg)
+![Mapping from the three bench breadboards to what is actually built: only the Teensy board becomes a perfboard, the two sensor boards disappear because the sensors live on the ends of cables, and a relay-driver board that was never breadboarded appears; plus the signal perfboard layout with each passive labeled by the signal it serves — 10 k and 1 nF on drive A and B, 4.7 k on SDA and SCL — the build order, and the cautions](../images/perfboard-transfer.svg)
 
 > [!NOTE]
 > **This figure is the map, not the build. Two further figures place every hole.**
@@ -1194,7 +1278,7 @@ assumed pin order printed along both rows; a 3.3 V bus above it fed from one 3V3
 bare-wire stubs soldered to the pads of pins 0, 1, 18 and 19 so each can carry more than one
 connection; two 4.7 k pull-ups up to the upper 3.3 V bus from the I2C stubs; two 1 nF down to GND
 and two 10 k up to the lower 3.3 V bus from the drive stubs, the 10 k on the reverse side because
-each crosses the GND bus; a level-shift position R5 and R6 in the i-BUS line; eight screw terminals
+each crosses the GND bus; a level-shift position R5 and R6 in the i-BUS line (R5 a wire link, R6 not fitted, for the 3.3 V i-BUS); eight screw terminals
 along the top and bottom edges, the two added for the IMU in the bottom corners with dashed wires
 from the right-hand one up to pins 16 and 17; and three servo headers whose middle +5 pad is drawn hollow and
 marked n/c; and panels on the pin order, the build order and why each passive sits where it
@@ -1253,20 +1337,23 @@ does](../images/signal-board-perfboard-layout.svg)
 > driver directly; that is what makes the RC override a hardware path.*
 
 > [!CAUTION]
-> **R5 and R6 are an i-BUS level-shift position, and which one you fit is a measurement**
+> **R5 and R6 are an i-BUS level-shift position, and which one you fit was a measurement**
 >
 > **The i-BUS signal comes from a receiver on 5 V, and the Teensy 4.1 is not 5 V tolerant.**
-> [§3.4](#34-wire-the-e-stop-and-mux-first) already says to meter the idle level before it touches
-> a serial pin — but no figure had anywhere to *put* the answer, so the wire went straight to
-> pin 15.
+> [§3.5](#35-signal-wiring) says to meter the idle level before it touches a serial pin — but no
+> figure had anywhere to *put* the answer, so the wire went straight to pin 15.
+>
+> **Metered at the bench, 2026-12: the FS-iA6B's i-BUS idles at 3.3 V.** So **R5 is a wire link
+> and R6 is not fitted.**
 >
 > | Metered idle | Fit |
 > |---|---|
-> | **3.3 V** | **R5 is a wire link**, R6 omitted |
+> | **3.3 V** — the FS-iA6B | **R5 is a wire link**, R6 omitted |
 > | **5 V** | **R5 / R6 as a divider** to the measured ratio |
 >
-> *Two holes reserved now cost nothing. Finding out after the header is soldered and the wire is
-> on the pin costs a Teensy — ₩74,250, and the board is in the box.*
+> *The 3.3 V result is for this receiver model. A different receiver is metered again before it
+> touches a Teensy pin, which is why the two holes stay reserved: they cost nothing, and finding a
+> 5 V receiver after the wire is on the pin costs a Teensy — ₩74,250, and the board is in the box.*
 
 > [!NOTE]
 > **Three of those connectors are on the board and not on the bench, and that is on purpose**
@@ -1309,7 +1396,7 @@ does](../images/signal-board-perfboard-layout.svg)
 > **Add a 100 nF across each Hall latch's own `VCC` and `GND`, at the bracket**
 >
 > TI's `DRV5013` datasheet asks for a bypass capacitor close to the device, and **a sensor on the
-> end of a metre of cable beside a PWM'd motor is exactly the case it exists for.** Six are needed,
+> end of a meter of cable beside a PWM'd motor is exactly the case it exists for.** Six are needed,
 > two per vehicle.
 >
 > **Soldered at the bracket, not at the board end** — a capacitor at the far end of the cable does
@@ -1328,7 +1415,7 @@ decided entirely by **what you put it across**, and this build uses three.
 | | Across | Must sit | Without it |
 |---|---|---|---|
 | **1000 µF** | the whole logic rail | anywhere on the rail | a current step sags the rail and the Teensy resets |
-| **100 nF** | **one sensor's own supply** | **at the bracket** | the latch's supply dips as it switches — a metre of wire cannot deliver fast |
+| **100 nF** | **one sensor's own supply** | **at the bracket** | the latch's supply dips as it switches — a meter of wire cannot deliver fast |
 | **1 nF** | **one signal line** | **at the Teensy** | a motor-edge spike lands on a 10 kΩ node and the decoder **counts it** |
 
 **Only the 1 nF is about the signal.** The 100 nF is about the *supply*, and improves the signal
@@ -1340,7 +1427,7 @@ academic: it is what decides which end of the cable each one is soldered to.**
 >
 > What they buy is that the failure they prevent is **one of the hardest to diagnose on this
 > vehicle**: a count that is slightly wrong, only while the motor is running, and that looks exactly
-> like tyre slip.
+> like tire slip.
 >
 > **Fit them from the start. Do not wait to see whether they are needed** — by then you are
 > debugging a vehicle instead of a bench.
@@ -1350,7 +1437,7 @@ academic: it is what decides which end of the cable each one is soldered to.**
 > part turns up in the same search at a similar price and is the wrong family.
 
 **Four things the breadboard could not teach.** **Pin assignment freezes here** — on a breadboard
-you move a wire, on perfboard you desolder, so **finalise the pins at the bench and write them into
+you move a wire, on perfboard you desolder, so **finalize the pins at the bench and write them into
 [04-firmware](04-firmware.md) before soldering anything.** **Strain relief:** cable movement must
 pull on a tie or a bracket, never on a terminal — *this is what kills hand-built boards, not the
 soldering but the five hundred tugs a loom gets.* **One ground wire off this board**, to the star
@@ -1358,7 +1445,7 @@ at the motor driver; a second path is a loop and a loop is
 [FMEA row 5](../design/safety.md#7-fmea-lightweight). And **standoffs, not loose** — perfboard
 flexes, and a flexing board works a socketed Teensy loose.
 
-![Relay-driver board schematic: 12 V through the E-stop NC contact to four relay coils in parallel, each with a 1N4007; the low sides joined to an IRLZ44N drain; gate driven from a Teensy pin through 100 ohms, with the 10 kilohm pulldown tapped on the MOSFET side of that resistor; and the sense divider tapped off the coil feed. Coils are labelled K1-K4 with the motor lead each one's contacts carry, and 85/86 marked; the contacts themselves are not on this board](../images/relay-driver-board.svg)
+![Relay-driver board schematic: 12 V through the E-stop NC contact to four relay coils in parallel, each with a 1N4007; the low sides joined to an IRLZ44N drain; gate driven from a Teensy pin through 100 ohms, with the 10 kilohm pulldown tapped on the MOSFET side of that resistor; and the sense divider tapped off the coil feed. Coils are labeled K1-K4 with the motor lead each one's contacts carry, and 85/86 marked; the contacts themselves are not on this board](../images/relay-driver-board.svg)
 
 > [!WARNING]
 > **The relay-driver board has no bench version, and that was deliberate**
@@ -1368,7 +1455,7 @@ flexes, and a flexing board works a socketed Teensy loose.
 > pulldown first, before the MOSFET**, because a floating gate chatters the relays between STOCK
 > and DBW. **Then meter gate-to-GND for 10 kΩ before a single coil is connected.**
 >
-> *De-energise-to-safe is a property of that one resistor, so it is tested on its own.* **The
+> *De-energize-to-safe is a property of that one resistor, so it is tested on its own.* **The
 > reading is of the two joints and the two holes, not of the resistor** — a meter can check a
 > loose 10 kΩ before it goes anywhere near the board, and cannot check a cold joint or a ground
 > lead one pad short of the bus until it is in. **With nothing else fitted, a wrong number has
@@ -1387,7 +1474,7 @@ flexes, and a flexing board works a socketed Teensy loose.
 > side nothing upstream can float the gate. *The cost is 1 % of gate drive to the R2/R1 divider:
 > 3.3 V × 10 k / 10.1 k = 3.27 V, against a worst-case `Vgs(th)` of 2.0 V.*
 >
-> **The generator now asserts the node rather than the neighbourhood.** The old check only asked
+> **The generator now asserts the node rather than the neighborhood.** The old check only asked
 > whether the pulldown was *near* the gate, and the wrong version would have passed it.
 
 #### Where it all sits on the board
@@ -1522,19 +1609,19 @@ two grounds means the driver reads a different number than the one that was sent
 >
 > *Added 2026-11-10.* This page used to list *"motor driver signal logic"* as a load on UBEC B.
 > **On the evidence below, the MDDS30 is not a load on the logic rail at all:** its logic runs
-> from `B+`, and the centre pin of each of its two RC positions is **the board's own 5 V coming
+> from `B+`, and the center pin of each of its two RC positions is **the board's own 5 V coming
 > out**, not a place to feed one in.
 >
 > **A stock 3-wire servo lead between the MUX's `OUT` and that header joins the two.** On the
-> Pololu MUX the centre pins of `SEL`, the master inputs and the outputs are all one rail, `VM`,
+> Pololu MUX the center pins of `SEL`, the master inputs and the outputs are all one rail, `VM`,
 > which here is UBEC B. So the red wire ties **a regulator on the logic battery to a regulator on
 > the traction pack**, output to output — the same fault the cut `VUSB` pads and the empty middle
 > pads on the signal board exist to prevent, in the one place nothing was preventing it. It also
 > bridges the two rails this design keeps apart.
 >
-> **Lift the centre contact out of the housing at one end of each lead, and tape it back.** Signal
+> **Lift the center contact out of the housing at one end of each lead, and tape it back.** Signal
 > and ground go through; `+5` does not. *Then meter it rather than trust this page: driver
-> powered, leads unplugged, centre pin to ground. About 5 V there is the board's supply coming
+> powered, leads unplugged, center pin to ground. About 5 V there is the board's supply coming
 > out, and confirms the paragraph above. Nothing there means the inference was wrong, and the
 > driver would not have responded to pulses either — which the bench shows at once.*
 >
@@ -1568,7 +1655,7 @@ two grounds means the driver reads a different number than the one that was sent
 > in — **which is correct, because with traction cut and the relay MUX dropped it is driving
 > nothing.** Say which mux you mean, every time.
 >
-> **De-energise-to-safe falls out of this for free.** Both coils are fed through NC contacts from
+> **De-energize-to-safe falls out of this for free.** Both coils are fed through NC contacts from
 > the logic battery, so **pressing the button, a dead logic battery, and a broken wire all do the
 > same thing.** There is no state in which something must *work* for the E-stop to work — which is
 > why the button is wired to coils rather than to anything clever.
@@ -1581,7 +1668,7 @@ two grounds means the driver reads a different number than the one that was sent
 > and **no wire was ever specified.** Two arcs of a published state machine were unimplementable.
 >
 > **The practical consequence is concrete.** Both coils are fed through the button's NC contacts, so
-> **turning the button to reset re-energises both at once.** The Teensy never noticed anything — it
+> **turning the button to reset re-energizes both at once.** The Teensy never noticed anything — it
 > has been closing a loop against a sensor that was not moving, **winding up its integrator** — so
 > the vehicle **resumes under whatever command was last in flight.**
 >
@@ -1607,9 +1694,9 @@ two grounds means the driver reads a different number than the one that was sent
 > | **broken wire · pulled connector · blown coil fuse · dead logic pack** | **low** |
 >
 > **Every failure reads "stopped", which is the conservative direction** — and it senses *whether
-> the authority chain is energised*, not merely whether a finger is on the button. **A spare `NO`
+> the authority chain is energized*, not merely whether a finger is on the button. **A spare `NO`
 > contact would be simpler and worse:** an open circuit would read *"not pressed"*, silently
-> restoring the instant-resume behaviour this exists to prevent. The `NO` pair stays spare.
+> restoring the instant-resume behavior this exists to prevent. The `NO` pair stays spare.
 >
 > **Pick the divider so the output lands between 2.2 V and 3.1 V** across the pack's whole range —
 > **12.0 V flat to 14.6 V on charge.** `10 k / 2.7 k` gives 2.56 V and 3.11 V. **Then meter it
@@ -1722,6 +1809,11 @@ Only after §3.6 and §3.7 pass.
 5. Measure the logic rail while someone forces a stock steering stall. **The logic rail must
    not sag.** If it does, your isolation is inadequate — add hold-up capacitance before
    continuing.
+6. **Run the charge-path check** from
+   [vehicle.md §3.1.2](../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable):
+   vehicle safed, XT60 unplugged, stock charger on the external port, and the pack-side XT60
+   reading must rise. If it does not, the charge path runs through MRider's switched branch.
+   Stop and report it ([§3.1](#keep-the-stock-pack-chargeable)).
 
 **Record sheet — rail measurements** · [how to read the Reference column](index.md#reference-and-yours)
 
@@ -1740,6 +1832,8 @@ Only after §3.6 and §3.7 pass.
 - [ ] Fuse table complete with measured values; every holder populated
 - [ ] Paralleled drive-motor stall current measured and confirmed **< 30 A/channel continuous** (MDDS30)
 - [ ] Three keyed taps installed; no stock wire cut
+- [ ] **No splice on the traction pack's leads**; every traction load hangs off the barrier block,
+      and the pack passes the charge-path check with MRider installed (§3.8 step 6)
 - [ ] E-stop hardwired in the traction path, latching, drops the MUX coil
 - [ ] MUX defaults to STOCK de-energized; verified 10× without chatter
 - [ ] All flyback diodes present and correctly oriented

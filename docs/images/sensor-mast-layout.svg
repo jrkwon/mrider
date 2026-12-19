@@ -152,7 +152,7 @@
   <!-- ================= PANEL B : the cut plan ================= -->
   <rect x="556" y="76" width="540" height="316" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
   <text x="576" y="102" font-size="14.5" font-weight="bold" fill="#14532d">B · Cut list — a 700 mm and a 600 mm length, per vehicle</text>
-  <text x="576" y="121" font-size="11.5" fill="#15803d">Yes, it is cut. 2020 aluminium cuts with a hacksaw and a mitre box; four cuts in all.</text>
+  <text x="576" y="121" font-size="11.5" fill="#15803d">Yes, it is cut. 2020 aluminum cuts with a hacksaw and a miter box; four cuts in all.</text>
 
   <rect x="580" y="148" width="420" height="30" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
   <line x1="790" y1="142" x2="790" y2="184" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6 4"/>
@@ -215,10 +215,10 @@
     The seat bolts thread into body PLASTIC — so run the numbers rather than guessing
   </text>
   <text x="44" y="762" font-size="12" fill="#78350f">
-    0.5 kg of sensors at 0.555 m, hitting a kerb at 1 g → 2.7 N·m. Over the 250 mm base rail that is <tspan font-weight="bold">±11 N, about 1 kgf per end.</tspan> A plastic boss shrugs that off.
+    0.5 kg of sensors at 0.555 m, hitting a curb at 1 g → 2.7 N·m. Over the 250 mm base rail that is <tspan font-weight="bold">±11 N, about 1 kgf per end.</tspan> A plastic boss shrugs that off.
   </text>
   <text x="44" y="782" font-size="12" fill="#78350f">
-    One adult leaning 10 kgf on the mast top → 54 N·m → <tspan font-weight="bold">±216 N, 22 kgf of pull-out per end.</tspan> That is what tears a boss out of a moulding.
+    One adult leaning 10 kgf on the mast top → 54 N·m → <tspan font-weight="bold">±216 N, 22 kgf of pull-out per end.</tspan> That is what tears a boss out of a molding.
   </text>
   <text x="44" y="803" font-size="12" font-weight="bold" fill="#b45309">
     Driving is not the hazard; handling is. Label the mast NOT A HANDLE, and never lift, push or park the vehicle by it.

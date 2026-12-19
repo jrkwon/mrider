@@ -41,7 +41,7 @@ A gate you did not reach has a row with the number you did reach. A gate you did
 row that says why.
 
 **Failure analysis.** For each significant failure: what was observed, which subsystem, what
-evidence localised it there, what you changed, and whether that worked. Include the failures you
+evidence localized it there, what you changed, and whether that worked. Include the failures you
 did **not** fix. See [Week 14](weeks/w14.md#2-how-to-write-a-failure-analysis).
 
 **Reproduction.** Commits, files, commands. Have someone outside the track follow it before you

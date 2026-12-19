@@ -3,7 +3,7 @@
   The dimensions every other xacro file reads, as the one property `dims`.
 
     vehicle:=0      config/mitt_dimensions.yaml as it stands: the estimates.
-    vehicle:=1|2|3  the same file, with config/vehicles/vehicle<N>.yaml laid
+    vehicle:=1|2|3|88  the same file, with config/vehicles/vehicle<N>.yaml laid
                     over it: that vehicle's measured values replace the
                     estimates, key by key.
 

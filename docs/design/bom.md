@@ -42,10 +42,10 @@ Tier 2 has not been bought yet.
 | 6 | **Drive encoder + adapter + bracket** | **Quadrature A/B, 3.3 V logic** encoder · shaft adapter · **mounting bracket** · fasteners | [dbw.md §8](dbw.md#8-adr-c-drive-distance-encoding) | Yes | 18 | mrover shaft-adapter method. **Verify PPR on the part fitted** (F7). The Teensy is **not 5 V tolerant**, and the bracket was previously missing from this BOM — see [§1.2.3](../build/01-bom-sourcing.md#6-drive-encoder-what-to-actually-buy) |
 | 7 | **Relay MUX hardware** | 2× DPDT automotive relays/contactors + sockets + flyback diodes + drive transistors | [safety.md §1.1](safety.md#11-relay-mux-stock-vs-dbw-selection) | New | 25 | Default de-energized = STOCK |
 | 8 | **E-stop switch** | Latching mushroom, traction-rated | [safety.md §3](safety.md#3-e-stop-semantics) | New | 15 | Cuts traction power only |
-| 9 | **Hardware RC signal MUX** | **Pololu 4-Channel RC Servo Multiplexer #2806** | [dbw.md §11.2](dbw.md#112-hardware-rc-signal-mux-the-d3-condition) | New | 18 | **Required — the condition of D3's adoption.** $17.95, 4 ch (2 used), `FAILMODE` jumper sets loss-of-select behaviour |
+| 9 | **Hardware RC signal MUX** | **Pololu 4-Channel RC Servo Multiplexer #2806** | [dbw.md §11.2](dbw.md#112-hardware-rc-signal-mux-the-d3-condition) | New | 18 | **Required — the condition of D3's adoption.** $17.95, 4 ch (2 used), `FAILMODE` jumper sets loss-of-select behavior |
 | 10 | **RC transmitter + receiver** | 6-ch 2.4 GHz with a **serial channel stream** — **i-BUS** (FlySky FS-i6 + FS-iA6B) or SBUS | [safety.md §1.2](safety.md#12-live-override-inside-dbw-mode-two-layers) | New | 55 | Was $120 for a PX4-bindable FrSky set. **Not SBUS specifically** — see the note below |
 | 11 | **Isolated logic rail** | **LiFePO₄ 12.8 V 6 Ah** (`SLB1206`) + `SLC 1202` 14.6 V 2 A charger + 2× UBEC *(specified as 12 V 7 Ah SLA; LiFePO₄ bought instead — [order log #11a](../order-log.md))* | [safety.md §5](safety.md#5-power-rail-isolation-and-brownout-protection) | New | 45 | Replaces the PM02's isolation role. **Not a retrofit** — the Teensy holds the whole safety supervisor |
-| 12 | **Wiring / connectors / fuses** | Silicone wire, spade/XT60, inline fuses, terminals, heatshrink | [safety.md](safety.md) | Partial | 40 | |
+| 12 | **Wiring / connectors / fuses** | Silicone wire, spade/XT60, inline fuses, terminals, heatshrink | [safety.md](safety.md) | Partial | 40 | Loads connect at the barrier block. **Nothing is spliced onto the traction pack's leads**, and the pack stays chargeable in place ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)) |
 | 13 | **Steering shaft coupler / adapter** | Column coupler, set screws, bracket, magnet mount | [dbw.md](dbw.md) · [calibration.md](calibration.md) | New | 15 | Couples gearmotor + angle sensor. Magnet mount needs concentricity — see [dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer) |
 | 14 | **Mounts / 3D prints** | Sensor mast + camera/LiDAR mounts + enclosures | [sensors.md §5](sensors.md) | Partial | 30 | Print filament/hardware; mrover STLs need reworking for the new controller |
 | 15 | **USB gamepad (teleop)** | Xbox-layout USB/2.4 GHz pad — Logitech F710 class | [build/07](../build/07-manual-drive.md) · `mitt_control/launch/teleop.launch.py` | New | 40 | **Not the same thing as the RC set (#10)** — see the note below |
@@ -69,8 +69,9 @@ Tier 2 has not been bought yet.
 > Buying only the gamepad leaves the vehicle with no firmware-independent override, which
 > is the condition D3 was adopted under. Buy both.
 >
-> **Get an Xbox-layout pad.** `teleop.launch.py` pins deadman = button 4 (LB),
-> turbo = button 5 (RB), throttle = axis 1, steering = axis 3. A different layout is not a
+> **Get an Xbox-layout pad.** `teleop.launch.py` defaults to deadman = button 4 (LB,
+> `enable_button`), turbo = button 5 (RB, `enable_turbo_button`), throttle = axis 1
+> (`axis_linear`), steering = axis 3 (`axis_angular`). A different layout is not a
 > blocker — the numbers are launch arguments — but you will spend an evening with
 > `ros2 topic echo /joy` working out which is which.
 
@@ -103,7 +104,7 @@ Tier 2 has not been bought yet.
 > and they are **not interchangeable**: SBUS is 100000 baud 8E2 *inverted*, i-BUS is 115200 8N1
 > non-inverted.
 >
-> Sourcing it forced the question, and the answer favours i-BUS. The Teensy needs **no inverter**
+> Sourcing it forced the question, and the answer favors i-BUS. The Teensy needs **no inverter**
 > for it, and the [hardware signal MUX](dbw.md#112-hardware-rc-signal-mux-the-d3-condition) is
 > unaffected either way — it multiplexes *servo pulses*, which the FS-iA6B also provides on its six
 > PWM channels.

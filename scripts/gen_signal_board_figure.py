@@ -132,11 +132,12 @@ PARTS = [
     ("C2", "1 nF",  (5, 18),  (5, 21),  "cap", "R", False),
     ("R3", "10 k",  (4, 19),  (4, 24),  "res", "L", True),
     ("R4", "10 k",  (5, 19),  (5, 24),  "res", "R", True),
-    # i-BUS level. R5 is a WIRE LINK if the receiver idles at 3.3 V, and the
-    # upper leg of a divider with R6 if it idles at 5 V. 3.4 forbids finding
-    # that out after the wire is on the pin: the Teensy 4.1 is not 5 V tolerant.
-    ("R5", "series", (23, 4), (23, 8),  "res", "L", False),
-    ("R6", "to GND", (23, 10), (27, 10), "res", "R", False),
+    # i-BUS level. The FS-iA6B was metered at the bench (2026-12): its i-BUS
+    # idles at 3.3 V, so R5 is a WIRE LINK and R6 is not fitted. Both positions
+    # stay drawn: a different receiver must be metered again, and one idling at
+    # 5 V needs R5/R6 as a divider. The Teensy 4.1 is not 5 V tolerant.
+    ("R5", "link",   (23, 4), (23, 8),  "res", "L", False),
+    ("R6", "omit",   (23, 10), (27, 10), "res", "R", False),
 ]
 
 # Pluggable terminal blocks, 5.08 mm -> the two ways are TWO holes apart.
@@ -517,17 +518,17 @@ for d, c, r, col, label in HEADERS:
 e(f'<text x="{hx(22)-10}" y="{hy(9)-8}" font-size="10" font-weight="bold" '
   f'fill="#be123c" text-anchor="end">&#8594; pin 15</text>')
 
-# ---- the one place on this board where a value is decided by a measurement
+# ---- the one place on this board where a value was decided by a measurement
 # in the clear margin beside R5, where nothing else is drawn
 _cx, _cy = bx1 + 18, hy(4)
 e(f'<text x="{_cx}" y="{_cy}" font-size="11" font-weight="bold" fill="#be123c">'
-  f'i-BUS LEVEL &#8212; meter it first</text>')
+  f'i-BUS LEVEL &#8212; metered: 3.3 V</text>')
 for _i, _ln in enumerate([
-        "3.3 V idle &#8594; R5 is a WIRE",
-        "LINK, and no R6 at all.",
-        "5 V idle &#8594; R5 / R6 as a",
-        "divider, to the ratio you",
-        "measured. &#167;3.4, and the",
+        "FS-iA6B, bench, 2026-12.",
+        "R5 is a WIRE LINK, and",
+        "R6 is not fitted.",
+        "Another receiver: meter it",
+        "again first. &#167;3.5, and the",
         "Teensy is not 5 V tolerant."]):
     e(f'<text x="{_cx}" y="{_cy+18+_i*15}" font-size="10.5" fill="#be123c">{_ln}</text>')
 
@@ -580,7 +581,7 @@ y2 = panel(24, y + 16, 556, 0, "#f0fdf4", "#22c55e",
     "**6.** Only now fit the Teensy.",
 ], "#166534", fs=12, ls=18)
 
-panel(600, y + 16, 556, 0, "#fffbeb", "#f59e0b",
+y3 = panel(600, y + 16, 556, 0, "#fffbeb", "#f59e0b",
       "Why the passives sit where they do", "#92400e", [
     "**Both 3.3 V buses come from the Teensy's own 3V3 pins**,",
     "  one on each row &#8212; so they are joined only when the",
@@ -602,13 +603,14 @@ panel(600, y + 16, 556, 0, "#fffbeb", "#f59e0b",
     "  and the MUX and receiver on **UBEC B** &#8212; joining them",
     "  undoes the authority split the two UBECs exist for.",
     "  Signal and ground land; +5 does not.",
-    "**R5 is a wire LINK or half a divider**, and which one is",
-    "  decided by a meter: i-BUS idling at 3.3 V takes the",
-    "  link, 5 V takes R5/R6. **The Teensy 4.1 is not 5 V**",
-    "  **tolerant**, and the wire goes on the pin last.",
+    "**R5 is a wire LINK and R6 is not fitted.** The FS-iA6B's",
+    "  i-BUS metered 3.3 V at the bench (2026-12). Another",
+    "  receiver is metered again first: 5 V takes R5/R6 as a",
+    "  divider. **The Teensy 4.1 is not 5 V tolerant.**",
 ], "#b45309", fs=12, ls=18)
 
-H = int(y2 + 30)
+# Both panels set the height: the right one runs longer than the left.
+H = int(max(y2, y3) + 30)
 out[0] = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
           f'viewBox="0 0 {W} {H}" font-family="-apple-system,BlinkMacSystemFont,'
           f"'Segoe UI',Roboto,sans-serif\">")

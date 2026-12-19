@@ -47,7 +47,7 @@ chassis. So the name is allowed:
   * anywhere in the procurement and decision records listed in HISTORICAL
   * in a LINK, including an anchor that contains the word, because a link is
     not a claim
-  * in a sentence that marks it as superseded - "never fitted", "cancelled",
+  * in a sentence that marks it as superseded - "never fitted", "canceled",
     "replaced", a ~~strikethrough~~, or a pointer to dbw.md 4.1
 
 Everything else fails, and so does a live page still asserting 32 A.
@@ -85,7 +85,9 @@ HISTORICAL_SECTIONS = {
 #: replaced it" is a rule a reader can apply, which a list of allowed phrasings
 #: is not - the first version of this check had eight such phrases and still
 #: produced nine false alarms.
-TOGETHER = ('mdds30', '4.1', 'never fitted', 'cancelled')
+#: 'canceled' is the American spelling the docs use since 2026-12-14; 'cancelled'
+#: stays accepted so an older page or a quotation still passes.
+TOGETHER = ('mdds30', '4.1', 'never fitted', 'canceled', 'cancelled')
 
 #: 32 A is only a defect when the line is CLAIMING it of the driver. The first
 #: version banned the string, and flagged "25-32 A" twice - the ampacity of

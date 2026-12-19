@@ -224,7 +224,7 @@ def build(d):
     f.y = max(f.y, g.y + 14)
 
     f.text("Three ways this has already gone wrong", 12.5, "bold", INK, gap=30)
-    f.bullet("The fixed grey collar around the hub is not the hub.",
+    f.bullet("The fixed gray collar around the hub is not the hub.",
              "It does not rotate — that one takes the sensor bracket.")
     f.bullet("Root Ø is not crest Ø.",
              "The bore has to clear the CRESTS, which is the larger of the two.")
@@ -244,7 +244,7 @@ def build(d):
             'carrier’s own larger outside diameter which carries the magnets. '
             'Bottom: the two together, the deliberate clearance between them, and '
             'the arithmetic showing a grub screw clears the worst-case gap by five '
-            'hundredths of a millimetre - not by the wide margin an earlier version '
+            'hundredths of a millimeter - not by the wide margin an earlier version '
             'of this figure claimed.</desc>',
             f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
             f'<text x="24" y="36" font-size="19" font-weight="bold" fill="{INK}">'

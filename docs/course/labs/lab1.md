@@ -151,7 +151,7 @@ Answer these in your submission, from what you observed — not from guessing:
 
 ## Part 4 — Make it move
 
-You have no gamepad yet, so command the vehicle the way the joystick would — by publishing to the
+You have no gamepad yet, so command the vehicle the way the gamepad (F710) would — by publishing to the
 mux's high-priority input.
 
 **Terminal 3:**
@@ -246,7 +246,7 @@ Write down, in your own words:
 > code.**
 >
 > This is the most common mistake in this course, and you will make it again. The goal is that next
-> time you recognise it in thirty seconds instead of losing an evening.
+> time you recognize it in thirty seconds instead of losing an evening.
 
 > [!NOTE]
 > **The same signature, a different cause: `ROS_DOMAIN_ID`**

@@ -103,7 +103,7 @@ timestamp** is what that is read from, so a pushed commit alone is not a submiss
 | | |
 |---|---|
 | **3** | Every block carries real, complete output, and it **corroborates the Measurements block** |
-| **2** | Present but thin — trimmed to the one good line, or summarised instead of pasted |
+| **2** | Present but thin — trimmed to the one good line, or summarized instead of pasted |
 | **1** | Present but does not support the claim: the output disagrees with the report's own numbers, or has clearly been retyped |
 | **0** | Assertions only |
 
@@ -181,6 +181,9 @@ that is its real purpose. Present to your classmates, not to me.
 
 **Due Week 15.** The subsystem your track owns, in the repository, with its evidence.
 
+One submission per team on Canvas by 12/21, 13:00 (KST): a text entry with your fork URL and the
+commit hash your report describes. What is graded is the fork as it stands at that time.
+
 ### Rubric (100 points)
 
 | | Points | |
@@ -192,7 +195,9 @@ that is its real purpose. Present to your classmates, not to me.
 | **Failure analysis** | 10 | What did not work, why, and what you would do differently |
 
 **Adjusted by peer evaluation, up to ±15%** on your individual share. This is the only component
-peer evaluation touches; [how the adjustment is computed](teams.md#peer-evaluation).
+with that adjustment; [how it is computed](teams.md#peer-evaluation). The three team components are
+graded per team, but an individual may be given a different score where the
+[evidence warrants it](teams.md#effect-on-grade).
 
 ### On acceptance evidence
 
@@ -212,6 +217,9 @@ replication claim**.
 ## Final demo & presentation (20%)
 
 **Week 15, 12/21.** 15 minutes of presentation, 5 of questions, plus the live vehicle demo.
+
+Each team submits its slides (PDF) on Canvas by 12/21, 13:00 (KST), and still presents from its own
+laptop.
 
 ### Rubric (100 points)
 
@@ -233,7 +241,8 @@ These weights are inherited deliberately from the
 > The [staged bring-up protocol](../design/safety.md) is: **bench before vehicle; wheels-off before
 > wheels-on; walking pace before anything faster.** No stage begins until the previous one passes.
 >
-> A team that skips a stage does not lose 10 points. It does not demo. This vehicle is heavy enough
+> A team that skips a stage does not lose 10 points. **It does not drive.** It presents, and it
+> demonstrates on stands ([Week 15](weeks/w15.md#the-demo)). This vehicle is heavy enough
 > to hurt someone, and the protocol exists so that a class can work on it safely without an
 > instructor watching every single action.
 

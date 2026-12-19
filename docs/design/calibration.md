@@ -26,7 +26,7 @@ The absolute angle sensor (AS5600-class magnetic, mounted **load-side**; potenti
 1. Vehicle wheels **off the ground** (bench stands), steering motor **unpowered** (freewheel).
 2. By hand, set the front wheels physically straight — use a straightedge across both front tires, or drive a short straight line first and mark the neutral.
 3. With the wheels straight, read the absolute-sensor raw counts. Record as `c0` (zero-offset counts).
-4. Store `c0` via the Teensy's ROS 2 zeroing service ([dbw.md §10.1](dbw.md#101-primary-transport-micro-ros-typed-messages)); the Teensy persists it (EEPROM) so center survives reboot — this is the boot-stable center that ADR B buys us, and the direct fix for B-MROVER's arbitrary boot centre (finding F4).
+4. Store `c0` via the Teensy's ROS 2 zeroing service ([dbw.md §10.1](dbw.md#101-primary-transport-micro-ros-typed-messages)); the Teensy persists it (EEPROM) so center survives reboot — this is the boot-stable center that ADR B buys us, and the direct fix for B-MROVER's arbitrary boot center (finding F4).
 
 ### 1.2 Counts→degrees scale (two-point / multi-point)
 
@@ -56,7 +56,7 @@ Nav2 plans every path against one number, `minimum_turning_radius`
 measures the radius on its own vehicle**, because the formula assumes both locks reach the design
 angle and the linkage has no slack, and neither has been shown.
 
-What is measured is the radius of the path of **`base_link`** — the centre of the rear axle —
+What is measured is the radius of the path of **`base_link`** — the center of the rear axle —
 since that is the point the planner moves.
 
 1. Wheels on the ground, an open floor at least 4 m × 4 m, walking pace, operator alongside.
@@ -75,7 +75,7 @@ since that is the point the planner moves.
    Until this value is in your overlay, `nav2.launch.py` will not start on the real vehicle.
 
 **Verification:** compare the result with `wheelbase / tan(steer limit)` from your own measured
-wheelbase and lock angle. Agreement within a few centimetres says the three measurements are
+wheelbase and lock angle. Agreement within a few centimeters says the three measurements are
 consistent. A measured radius well **above** the formula means the wheels are not reaching the
 angle the sensor reports — re-check §1.2 before trusting either number.
 
@@ -208,7 +208,7 @@ data.
 > The superseded design had **two clocks** — the laptop and PX4 boot-time microseconds — and
 > required estimating a constant offset plus drift between them via MAVLink
 > `TIMESYNC`/`SYSTEM_TIME` round-trips. That machinery is gone. **micro-ROS provides session
-> time synchronisation**, so the Teensy stamps in a clock already related to the laptop's,
+> time synchronization**, so the Teensy stamps in a clock already related to the laptop's,
 > and every other sensor is physically connected to the laptop. One clock domain, no offset
 > estimation.
 
