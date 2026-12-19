@@ -1,7 +1,7 @@
 # Vehicle 1 — Final Report
 
-> **초안 (2026-12-18).** Simulation & Validation 부분과 저장소에서 확인되는 사실만 채웠다.
-> `<…>`로 둔 곳은 담당 track이 채운다. 제출 전에 이 상자를 지운다.
+> **초안 (2026-12-19).** Simulation & Validation 부분과 저장소에서 확인되는 사실만 채웠다.
+> `<…>`로 둔 곳은 담당 track이 **각자 branch를 만들어 PR로** 채운다. 제출 전에 이 상자를 지운다.
 
 | | |
 |---|---|
@@ -36,7 +36,7 @@
 
 | 있는 것 | 위치 |
 |---|---|
-| Functional test 40개 | `ros2_ws/src/mitt_bringup/test/test_vehicle_geometry.py`, `test_launch_refusal.py` |
+| Functional test (11/28에 40개, PR #6이 `test_vehicle_geometry.py`에 더해 지금 51개) | `ros2_ws/src/mitt_bringup/test/test_vehicle_geometry.py`, `test_launch_refusal.py` |
 | CI의 `colcon test` 단계 | `.github/workflows/workspace.yml` 끝의 두 단계 |
 | vehicle 1 twin의 주행 기록 | `docs/build/evidence/merge2-sim-2026-11-28/` |
 | gate 기록 3개와 측정 스크립트 | `docs/build/records/vehicle1/` |
@@ -56,12 +56,12 @@
 
 | Gate | Target | Measured | Trials | Procedure and conditions | Raw data |
 |---|---|---|---|---|---|
-| `colcon build && colcon test` | clean, non-linter tests | build 성공. functional test 37 통과 · 2 skip · 1 xfail · 실패 0. **linter 61건 실패**(upstream 파일) | 로컬 1, CI 2 | `colcon build && colcon test`, commit `fe5c6ee`, Humble, Gazebo Harmonic | [gate-colcon-build-test.md](../../build/records/vehicle1/gate-colcon-build-test.md) |
+| `colcon build && colcon test` | clean, non-linter tests | build 성공(10개 패키지). 315개 중 실패 63, 전부 linter(flake8, pep257). **기능 테스트 실패 0** | 로컬 1 | `colcon build && colcon test`, PR #6과 upstream을 merge한 main, Humble, Gazebo Harmonic | [gate-colcon-build-test.md](../../build/records/vehicle1/gate-colcon-build-test.md) |
 | `/mitt/dbw/status` rate | ≥ 50 Hz | `<>` | | | |
 | USB session dropouts | 0 over ≥ 30 min | `<>` | | | |
 | Joystick to wheel latency | ≤ 100 ms p95 | `<>` | | | |
 | Same launch, sim and hardware | plugin only | **미측정.** sim 쪽은 실행해 기록, real 쪽은 launch 파일을 읽어 비교 | sim 1 | `ros2 node list`, `ros2 control list_controllers` | [gate-same-launch-sim-hardware.md](../../build/records/vehicle1/gate-same-launch-sim-hardware.md) |
-| Twin vs vehicle | within 10% | wheelbase 0%. **조향 범위, 조향 속도, 명령 지연은 실차 값이 없어 비교 못 함.** twin: ±22.5°, 1.00 rad/s, 지연 median 20 ms | twin n = 42 | 조향 step test, headless twin | [gate-twin-vs-vehicle.md](../../build/records/vehicle1/gate-twin-vs-vehicle.md) |
+| Twin vs vehicle | within 10% | wheelbase 0%. **조향 범위, 조향 속도, 명령 지연은 실차 값이 없어 비교 못 함**(각도기 없음, 조향 각도 센서의 자력 문제). twin: ±22.5°, 1.00 rad/s, 지연 median 20 ms | twin n = 42 | 조향 step test, headless twin | [gate-twin-vs-vehicle.md](../../build/records/vehicle1/gate-twin-vs-vehicle.md) |
 | Odometry drift, 20 m straight | ≤ 2% | `<>` | | | |
 | Heading after 20 m figure-8 | ≤ 5° | `<>` | | | |
 | SLAM loop | ≥ 30 m, walls within 10 cm | `<>` | | | |
@@ -82,7 +82,7 @@ Merge ladder, as it happened:
 - **Observed:** `vehicle:=1` twin의 조향 관절이 주행 중 22.5°까지 꺾였다. 조향한 38.6초 중 13.2초(34%)가 14.2°를 넘었다. wheelbase 0.533 m에서 22.5°는 반경 1.29 m이고, 실차에서 측정한 최소 회전 반경은 2.10 m다.
 - **Subsystem:** 차 모델의 조향 한계(`steer_limit_deg`). `mitt_dimensions.yaml`의 추정값 22.5°가 그대로 쓰였고 `vehicle1.yaml`에 측정값이 없다. 측정한 `min_turning_radius`는 Nav2 planner에만 들어가고 조향 관절에는 들어가지 않는다.
 - **Evidence:** `docs/build/evidence/merge2-sim-2026-11-28/twin_v1_steering.png`와 README 5절. 조향 step test에서 twin의 lock이 ±22.5°(n = 42, 편차 0): `docs/build/records/vehicle1/gate-twin-vs-vehicle.md`. calibration.md 1.5의 검증(`wheelbase / tan(steer limit)`과 비교)에서 0.81 m 차이.
-- **Change:** 없음. 11/28에 Chassis에 조향 한계 실측을 요청했다. `<실측했다면 값과 반영 여부>`
+- **Change:** 없음. 11/28에 Chassis에 조향 한계 실측을 요청했다. 12/19까지 재지 못했다. 팀에 각도기가 없고, 조향 각도 센서의 자력이 약해 센서 값으로도 조향각을 읽지 못한다.
 - **Outcome:** **고치지 못했다.** twin은 지금도 ±22.5°, 반경 1.29 m로 돈다. twin에서 성공한 goal이 실차에서도 성공한다고 볼 수 없다. 실차의 조향 한계가 정말 14° 부근인지도 확인되지 않았다(14.2°는 계산값이다).
 
 ### 거부된 `real.launch.py`가 exit status 0으로 끝난다
@@ -112,8 +112,8 @@ Merge ladder, as it happened:
 ### Failures we did not fix
 
 - 위 세 가지 모두.
-- sim과 real 비교의 세 항목(조향 범위, 조향 속도 한계, 명령 지연)을 실차에서 재지 못했다.
-- `colcon test`가 linter 61건 때문에 깨끗하지 않다.
+- sim과 real 비교의 세 항목(조향 범위, 조향 속도 한계, 명령 지연)을 실차에서 재지 못했다. 각도기가 없었고, 조향 각도 센서의 자력이 약해 조향각을 읽지 못한다.
+- `colcon test`가 linter 63건 때문에 깨끗하지 않다.
 - `<>`
 
 ## 5. Reproduction

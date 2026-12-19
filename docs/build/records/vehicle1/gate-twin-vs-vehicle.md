@@ -1,6 +1,6 @@
 # Gate: twin 대 실차
 
-**vehicle 1 · Simulation & Validation · 2026-12-18 · fork commit `fe5c6ee`**
+**vehicle 1 · Simulation & Validation · twin 측정 2026-12-18 (fork commit `fe5c6ee`), 실차 쪽 사유 2026-12-19**
 
 | | |
 |---|---|
@@ -13,9 +13,9 @@
 | 항목 | twin (`vehicle:=1`) | 실차 vehicle 1 | 차이 |
 |---|---|---|---|
 | wheelbase | 0.533 m (URDF, 테스트가 확인) | 0.533 m (줄자, 2026-10-28) | 0% |
-| 조향 범위 | **±22.5°** (좌우 바퀴 모두, 편차 0) | **미측정.** 측정한 최소 회전 반경 2.10 m에서 계산하면 약 14.2° | 계산값 기준 +58% |
-| 조향 속도 한계 | **1.00 rad/s** (min 1.00, max 1.00) | **미측정** | |
-| 명령 지연 | **median 20 ms, p95 20 ms** (min 19, max 20) | **미측정** | |
+| 조향 범위 | **±22.5°** (좌우 바퀴 모두, 편차 0) | **미측정**(각도기 없음, 조향 각도 센서의 자력 문제). 측정한 최소 회전 반경 2.10 m에서 계산하면 약 14.2° | 계산값 기준 +58% |
+| 조향 속도 한계 | **1.00 rad/s** (min 1.00, max 1.00) | **미측정**(조향 각도 센서의 자력 문제) | |
+| 명령 지연 | **median 20 ms, p95 20 ms** (min 19, max 20) | **미측정**(조향 각도 센서의 자력 문제) | |
 
 twin 값은 2회 실행, 실행당 lock-to-lock 21회, 합 **n = 42**다. 두 실행의 결과가 같다.
 
@@ -41,8 +41,13 @@ python3 docs/build/records/vehicle1/tools/steer_step_analyze.py twin.csv
 
 ## 실차 값이 없는 이유
 
-- **조향 범위**: 바퀴 각도를 직접 잰 기록이 저장소에 없다. `vehicle1.yaml`에 `steer_limit_deg`가 없다. 11/28에 이 불일치를 찾아 Chassis에 실측을 요청했다([../../evidence/merge2-sim-2026-11-28/README.md](../../evidence/merge2-sim-2026-11-28/README.md) 5절).
-- **조향 속도, 명령 지연**: 실차에서 `/joint_states`가 나오려면 `mitt_hardware`가 동작해야 한다. `fe5c6ee`에는 `mitt_hardware`가 없다. PR #6의 `mitt_hardware/config/vehicles.yaml`은 `932a7d1` 시점에 vehicle 1을 `firmware_drive_verified: false`, `calibration_verified: false`로 두고 있다.
+2026-12-19 기준이다.
+
+- **조향 범위(바퀴 각도를 직접 재는 방법)**: 팀에 각도기가 없어서 재지 못했다. calibration.md 1.2의 절차는 양쪽 끝에서 바퀴에 각도기나 경사계를 대는 것이다.
+- **조향 범위(조향 각도 센서로 읽는 방법)**: 조향 각도 센서의 자력이 약한 문제가 있어 센서 값으로 조향각을 읽지 못한다. 센서가 안정된 각도를 내지 않으면 firmware의 조향 영점과 환산계수(`steer_zero_counts`, `steer_rad_per_count`)를 정할 수 없고, `/mitt/dbw/status`의 `steering_angle`도 믿을 수 없다.
+- **조향 속도, 명령 지연**: 둘 다 조향각을 시간에 따라 읽어야 나오는 값이다. 위와 같은 이유로 재지 못했다. `mitt_hardware/config/vehicles.yaml`도 vehicle 1을 `calibration_verified: false`, `steering_reference: unconfirmed`로 두고 있다.
+
+그래서 실차의 조향 한계에 대해 가진 것은 **측정한 최소 회전 반경 2.10 m에서 계산한 약 14.2°**뿐이다. 이 값은 측정이 아니다. 11/28에 이 불일치를 찾아 기록했다([../../evidence/merge2-sim-2026-11-28/README.md](../../evidence/merge2-sim-2026-11-28/README.md) 5절).
 
 ## 실차에서 재는 방법
 
@@ -54,7 +59,7 @@ python3 docs/build/records/vehicle1/tools/steer_step_test.py --real --out vehicl
 python3 docs/build/records/vehicle1/tools/steer_step_analyze.py vehicle.csv
 ```
 
-이 스크립트는 실차에서 한 번도 돌리지 않았다. 조향 범위는 firmware 없이도 잴 수 있다(calibration.md 1.2: 양쪽 끝에서 바퀴에 각도기를 댄다).
+이 스크립트는 실차에서 한 번도 돌리지 않았다. 조향 각도 센서가 믿을 수 있는 값을 내기 전에는 돌려도 의미가 없다. 조향 범위는 각도기만 있으면 firmware 없이 잴 수 있다(calibration.md 1.2).
 
 ## 원자료
 

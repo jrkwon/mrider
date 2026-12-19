@@ -1,6 +1,6 @@
 # Gate: 같은 launch가 sim과 hardware에서 동작
 
-**vehicle 1 · Simulation & Validation · 2026-12-18**
+**vehicle 1 · Simulation & Validation · 2026-12-18, 2026-12-19 갱신**
 
 | | |
 |---|---|
@@ -19,11 +19,11 @@ ros2 node list ; ros2 topic list ; ros2 control list_controllers
 - 컨트롤러 2개가 `active` ([data/sim_controllers.txt](data/sim_controllers.txt))
 - topic 목록: [data/sim_topics.txt](data/sim_topics.txt)
 
-## real 쪽: 파일을 읽은 결과 (PR #6 `plugin&odometry`, commit `932a7d1`)
+## real 쪽: 파일을 읽은 결과 (PR #6, 12/19에 main으로 merge)
 
-**실행한 것이 아니다.** `mitt_hardware`가 main(`fe5c6ee`)에 없고 이 PC에는 차가 없다.
+**실행한 것이 아니다.** 이 PC에는 차가 없다. `mitt_hardware`는 build되고 그 테스트 79개가 통과하지만, 테스트는 가상 DBW 피드백을 쓴다.
 
-| | `sim.launch.py` | `real.launch.py` (PR #6) |
+| | `sim.launch.py` | `real.launch.py` |
 |---|---|---|
 | 차 모델 | `xacro sim:=true vehicle:=1` | `xacro sim:=false vehicle:=1` |
 | ros2_control plugin | `gz_ros2_control/GazeboSimSystem` | `mitt_hardware/MittSystem` |
@@ -40,7 +40,7 @@ ros2 node list ; ros2 topic list ; ros2 control list_controllers
 
 ## 설계 문서와 달라진 점 (PR #6이 함께 쓰는 파일에 넣은 변경)
 
-PR #6은 plugin 외에 다음을 바꾼다. "차이는 plugin뿐"이라는 주장을 약하게 하는 변경이라 그대로 적는다.
+PR #6은 plugin 외에 다음을 바꿨다. "차이는 plugin뿐"이라는 주장을 약하게 하는 변경이라 그대로 적는다.
 
 - `mitt_dimensions.yaml`에 key `real_lidar_yaw_deg` 추가, `vehicle1.yaml`에 `real_lidar_yaw_deg: 180.0`
 - `nav2.launch.py`: `vehicle:=1 use_sim_time:=false`일 때 전진 전용(Dubins) 경로, 속도 상한 0.30 m/s
