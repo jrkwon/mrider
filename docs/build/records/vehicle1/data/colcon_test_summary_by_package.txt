@@ -1,0 +1,8 @@
+mitt_bench: Summary: 0 tests, 0 errors, 0 failures, 0 skipped
+mitt_bringup: Summary: 79 tests, 0 errors, 25 failures, 3 skipped
+mitt_control: Summary: 12 tests, 0 errors, 0 failures, 0 skipped
+mitt_description: Summary: 41 tests, 0 errors, 29 failures, 0 skipped
+mitt_localization: Summary: 10 tests, 0 errors, 0 failures, 0 skipped
+mitt_msgs: Summary: 5 tests, 0 errors, 0 failures, 0 skipped
+mitt_navigation: Summary: 19 tests, 0 errors, 7 failures, 0 skipped
+mitt_sim: Summary: 5 tests, 0 errors, 0 failures, 0 skipped

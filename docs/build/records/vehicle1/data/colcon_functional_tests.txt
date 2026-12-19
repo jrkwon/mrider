@@ -1,0 +1,13 @@
+1: ============================= test session starts ==============================
+1: collected 35 items
+1: ../../src/mitt_bringup/test/test_vehicle_geometry.py ................... [ 54%]
+1: ======================== 33 passed, 2 skipped in 1.40s =========================
+1/2 Test #1: test_vehicle_geometry ............   Passed    1.66 sec
+2: ============================= test session starts ==============================
+2: collected 5 items
+2: ../../src/mitt_bringup/test/test_launch_refusal.py ...x.                 [100%]
+2: ========================= 4 passed, 1 xfailed in 0.63s =========================
+2/2 Test #2: test_launch_refusal ..............   Passed    0.79 sec
+The following tests passed:
+100% tests passed, 0 tests failed out of 2
+Summary: 42 tests, 0 errors, 0 failures, 3 skipped
