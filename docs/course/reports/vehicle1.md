@@ -57,23 +57,25 @@
 | Gate | Target | Measured | Trials | Procedure and conditions | Raw data |
 |---|---|---|---|---|---|
 | `colcon build && colcon test` | clean, non-linter tests | build 성공(10개 패키지). 315개 중 실패 63, 전부 linter(flake8, pep257). **기능 테스트 실패 0** | 로컬 1 | `colcon build && colcon test`, PR #6과 upstream을 merge한 main, Humble, Gazebo Harmonic | [gate-colcon-build-test.md](../../build/records/vehicle1/gate-colcon-build-test.md) |
-| `/mitt/dbw/status` rate | ≥ 50 Hz | `<>` | | | |
-| USB session dropouts | 0 over ≥ 30 min | `<>` | | | |
-| Joystick to wheel latency | ≤ 100 ms p95 | `<>` | | | |
+| `/mitt/dbw/status` rate | ≥ 50 Hz | `<>` | | | [gate-dbw-status-rate.md](../../build/records/vehicle1/gate-dbw-status-rate.md) |
+| USB session dropouts | 0 over ≥ 30 min | `<>` | | | [gate-dbw-status-rate.md](../../build/records/vehicle1/gate-dbw-status-rate.md) |
+| Joystick to wheel latency | ≤ 100 ms p95 | `<>` | | | [gate-joystick-latency.md](../../build/records/vehicle1/gate-joystick-latency.md) |
 | Same launch, sim and hardware | plugin only | **미측정.** sim 쪽은 실행해 기록, real 쪽은 launch 파일을 읽어 비교 | sim 1 | `ros2 node list`, `ros2 control list_controllers` | [gate-same-launch-sim-hardware.md](../../build/records/vehicle1/gate-same-launch-sim-hardware.md) |
 | Twin vs vehicle | within 10% | wheelbase 0%. **조향 범위, 조향 속도, 명령 지연은 실차 값이 없어 비교 못 함**(각도기 없음, 조향 각도 센서의 자력 문제). twin: ±22.5°, 1.00 rad/s, 지연 median 20 ms | twin n = 42 | 조향 step test, headless twin | [gate-twin-vs-vehicle.md](../../build/records/vehicle1/gate-twin-vs-vehicle.md) |
-| Odometry drift, 20 m straight | ≤ 2% | `<>` | | | |
-| Heading after 20 m figure-8 | ≤ 5° | `<>` | | | |
-| SLAM loop | ≥ 30 m, walls within 10 cm | `<>` | | | |
+| Odometry drift, 20 m straight | ≤ 2% | `<>` | | | [gate-odometry.md](../../build/records/vehicle1/gate-odometry.md) |
+| Heading after 20 m figure-8 | ≤ 5° | `<>` | | | [gate-odometry.md](../../build/records/vehicle1/gate-odometry.md) |
+| SLAM loop | ≥ 30 m, walls within 10 cm | `<>` | | | [gate-slam-loop.md](../../build/records/vehicle1/gate-slam-loop.md) |
+
+시연 기록: [run-log.md](../../build/records/vehicle1/run-log.md)
 
 Merge ladder, as it happened:
 
 | Merge | Date | Shown | Not shown, and why |
 |---|---|---|---|
-| 1 — Electrical + Chassis | 11/23 | `<>` | `<>` |
+| 1 — Electrical + Chassis | 11/23 | **저장소 기록 기준:** vehicle 1 측정값 4개(wheelbase, track, wheel radius, 최소 회전 반경)를 11/23에 commit(윤지상, upstream PR #4로 11/26 merge). 【현장에서 보여 준 것: 구자현·윤지상 확인】 | firmware는 다음 날(11/24) 저장소에 처음 올라왔고, 11/26의 `firmware/mitt_dbw/TODO.md`는 "코드는 다 썼고 빌드도 되지만 차에서 한 번도 돌려 보지 않았다"고 적고 있다. 조향 오차 1°, loop 200 Hz 등 Merge 1 항목의 실차 측정 기록은 저장소에 없다. 【이유: 구자현 확인】 |
 | 2 — Simulation + Software | 11/30 | vehicle 1 twin이 측정 치수로 기동(컨트롤러 2개 active). Nav2가 2.21 m로 계획해 goal 2개 도착(2회 중 2회). functional test 40개. CI에서 build와 test 통과 | sim과 real 비교: 조향 범위·조향 속도·명령 지연은 실차 값이 없었다 |
-| 3 — the ADR-SW4 gate | 12/07 | `<>` | `<>` |
-| 4 — full integration | 12/14 | `<>` | `<>` |
+| 3 — the ADR-SW4 gate | 12/07 | **저장소 기록 기준:** `mitt_hardware`가 합성 DBW로 동작(11/30 테스트 56개 통과, 12/08 63개 통과, 명령 주기 100 Hz). 공식 bringup 테스트 44개 통과. 【현장에서 보여 준 것: 김민준·구자현 확인】 | 팀 실험 기록(`docs/experiment-log.md`, PR #2 branch)은 12/08 기준 "실제 Teensy·구동·정지 시험은 NOT RUN", 12/10 기준 "실제 flash는 미확인"이라고 적고 있다. `/mitt/dbw/status` 100 Hz 관측은 Merge 3 뒤인 12/09다(`ros2_ws/setup_env.sh`). 【이유: 김민준·구자현 확인】 |
+| 4 — full integration | 12/14 | **저장소 기록 기준:** 당일 vehicle 1용 drive firmware 설정과 실차 Nav2를 전진 전용·0.30 m/s로 제한하는 설정을 commit(김민준, `932a7d1`). 【현장에서 보여 준 것: teleop / 지도 / Nav2 goal 중 무엇까지 했는지 확인】 | `mitt_hardware/config/vehicles.yaml`이 vehicle 1을 `firmware_drive_verified: false`, `meters_per_tick: 0.0`으로 두고 있고, README는 이 설정이면 plugin이 초기화 단계에서 멈춘다고 적고 있다. 저장된 지도와 바닥 주행 기록은 저장소에 없다. 조향 각도 센서의 자력이 약한 문제가 있다. 【이유: 김민준·구자현 확인】 |
 
 ## 4. Failure analysis
 
@@ -156,7 +158,12 @@ What is set outside the repository (udev rules, exported variables, firmware bui
 
 What a reader outside the track got stuck on when they followed this:
 
-`<track 밖의 사람이 README만 보고 따라 했을 때 막힌 곳>`
+Simulation track이 Software의 `mitt_hardware/README.md`를 새 clone에서 차 없이 따라 했다(2026-12-19, [readme-run-2026-12-19.md](../../build/records/vehicle1/readme-run-2026-12-19.md)).
+
+- `colcon test --return-code-on-test-failure`가 exit status 1로 끝난다. 실패는 전부 linter인데 README에 그 말이 없어 빌드가 깨진 것으로 읽힌다.
+- micro-ROS agent(`~/uros_ws`)를 `scripts/setup_dbw_laptop.sh`로 먼저 설치해야 한다는 순서가 단계 목록에 드러나지 않는다.
+- 새 clone에는 `gz_ros2_control`이 없다. twin을 띄우려면 `docs/course/environment.md` 6절대로 따로 받아야 한다.
+- `<실차 단계를 따라 한 사람이 막힌 곳>`
 
 ## AI assistance
 
