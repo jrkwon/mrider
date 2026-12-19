@@ -1,6 +1,7 @@
 Final Demo and Presentations: What to Do on Monday 12/21
 
 Posted Monday, December 14, 2026. Full version with formatting: https://jrkwon.github.io/mrider/course/announcements/2026-12-21-final-demo/
+Updated 12/18: two Canvas submissions added (section 5).
 
 Several of you asked two things: how far does the vehicle have to get, and what format is the presentation. This announcement answers both and lists everything else you need for next Monday. It summarizes Week 15 (https://jrkwon.github.io/mrider/course/weeks/w15/), Week 14 (https://jrkwon.github.io/mrider/course/weeks/w14/), Grading & Rubrics (https://jrkwon.github.io/mrider/course/grading/), the Final report page (https://jrkwon.github.io/mrider/course/final-report/), the Syllabus and Teams & Tracks. If this announcement and one of those pages ever disagree, the source page wins. Tell me about the disagreement.
 
@@ -140,6 +141,8 @@ Teardown:
 
 - Final report, one per team. Due Monday 12/21, before class (13:00 KST). This is the deadline. 12/22 is only the date by which I finish all course grading, not a later deadline. Committed to your fork at docs/course/reports/vehicle<n>.md, using the skeleton (https://jrkwon.github.io/mrider/course/final-report/#skeleton). Sections: 1. Approach (~1 page), 2. Implementation (~1-2 pages, naming who built what), 3. Results (~2 pages, one row per gate, plus the merge ladder as it happened), 4. Failure analysis (~2 pages, the heart of it), 5. Reproduction (~1 page), plus an AI assistance section ("none" is a complete answer if it is true).
 - Fork state (the Team deliverable). Graded as it stands at the start of class on 12/21. Your team's one fork: firmware/, ros2_ws/src/mitt_hardware/, ros2_ws/src/mitt_bench/, the report, and the gate entries in docs/build/. It must be merged with upstream/main and build from a clean clone, with no squash merges and every member's commits under their own name (https://jrkwon.github.io/mrider/course/teams/#1-one-fork-per-team-all-your-code-goes-there). A parameter set with ros2 param set is not in your repository: restart the stack from a clean terminal and confirm it still behaves.
+- Fork URL and commit hash, one per team. Due Monday 12/21, 13:00 KST, on Canvas, "Team deliverable": a text entry with the hash your report describes.
+- Slides (PDF), one per team. Due Monday 12/21, 13:00 KST, on Canvas, "Final demo & presentation": file upload.
 - Presentation and demo: 12/21, in the fixed order of section 1. Presentations in Room 311, then demos in the lobby.
 - Peer evaluation 2: held in class on 12/14 (Week 14). It is the only one that adjusts a grade. A student who missed it receives the lowest adjustment factor, 0.85, the floor of the +/-15% adjustment (https://jrkwon.github.io/mrider/course/teams/#effect-on-grade).
 
@@ -177,6 +180,7 @@ Bring evidence, not descriptions. For every claim you make on Monday, you should
 - Slides done, on the laptop you will present from; each person knows their part and the time limit
 - Each person can explain one arrow in the architecture diagram that is not theirs
 - Roles decided: operator, spotter, engineer
+- Both Canvas submissions made before 13:00 Monday: fork URL and hash, and the slides PDF
 - Batteries charged: vehicle pack, logic battery, laptop, RC transmitter
 - Vehicle pack charged in place, through the external charge port, with the vehicle safed (https://jrkwon.github.io/mrider/design/vehicle/#312-charging-the-traction-pack-and-keeping-it-chargeable). If your team spliced into the pack's leads, follow the remediation steps (https://jrkwon.github.io/mrider/build/03-electrical/#if-your-team-already-spliced-into-the-packs-leads) and tell me before Monday. If the pack will not charge with the vehicle safed, do not release the E-stop or bridge the XT60 to make it charge. Stop and tell me before Monday
 - The demo-day procedure rehearsed once, as it will run

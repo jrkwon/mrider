@@ -181,6 +181,9 @@ that is its real purpose. Present to your classmates, not to me.
 
 **Due Week 15.** The subsystem your track owns, in the repository, with its evidence.
 
+One submission per team on Canvas by 12/21, 13:00 (KST): a text entry with your fork URL and the
+commit hash your report describes. What is graded is the fork as it stands at that time.
+
 ### Rubric (100 points)
 
 | | Points | |
@@ -212,6 +215,9 @@ replication claim**.
 ## Final demo & presentation (20%)
 
 **Week 15, 12/21.** 15 minutes of presentation, 5 of questions, plus the live vehicle demo.
+
+Each team submits its slides (PDF) on Canvas by 12/21, 13:00 (KST), and still presents from its own
+laptop.
 
 ### Rubric (100 points)
 
