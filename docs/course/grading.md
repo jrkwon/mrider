@@ -195,7 +195,9 @@ commit hash your report describes. What is graded is the fork as it stands at th
 | **Failure analysis** | 10 | What did not work, why, and what you would do differently |
 
 **Adjusted by peer evaluation, up to ±15%** on your individual share. This is the only component
-peer evaluation touches; [how the adjustment is computed](teams.md#peer-evaluation).
+with that adjustment; [how it is computed](teams.md#peer-evaluation). The three team components are
+graded per team, but an individual may be given a different score where the
+[evidence warrants it](teams.md#effect-on-grade).
 
 ### On acceptance evidence
 

@@ -2,7 +2,8 @@
 
 *Posted Monday, December 14, 2026. A plain-text copy for Canvas is
 [`2026-12-21-final-demo.canvas.txt`](2026-12-21-final-demo.canvas.txt).
-Updated 12/18: two [Canvas submissions](2026-12-18-canvas-submissions.md) added (§5).*
+Updated 12/18: two [Canvas submissions](2026-12-18-canvas-submissions.md) added (§5).
+Updated 12/19: individual scores (§2).*
 
 Several of you asked two things: **how far does the vehicle have to get**, and **what format is
 the presentation**. This page answers both and lists everything else you need for next Monday. It
@@ -72,8 +73,12 @@ Two rubrics are applied on 12/21, and they ask different questions
 failure analysis 20 · reproducibility 15 · safety discipline 10 · presentation 10.
 
 **Team deliverable, 100 points:** functionality 30 · acceptance evidence 25 · code and
-documentation quality 20 · integration 15 · failure analysis 10. Peer evaluation adjusts only
-this component, by up to ±15% of your individual share.
+documentation quality 20 · integration 15 · failure analysis 10. The peer-evaluation adjustment
+applies to this component only, by up to ±15% of your individual share.
+
+**Both are graded per team**, but I may give an individual a different score where the evidence
+warrants it, for example answers under individual questioning
+([Teams](../teams.md#effect-on-grade)).
 
 **Overclaiming costs points** under Presentation. *"It navigates autonomously"* after one
 successful goal in one room is not a finding. *"One goal reached in four attempts; the three
