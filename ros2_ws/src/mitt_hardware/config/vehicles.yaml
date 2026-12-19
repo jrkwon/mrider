@@ -1,0 +1,38 @@
+# Real-vehicle calibration only. Never copy the synthetic test values here.
+# Geometry is supplied from the existing vehicle<N>.yaml overlay by xacro.
+# steering_reference: center | left | right; confirm command AND status basis
+# with firmware. meters_per_tick: signed-forward rollout distance / tick delta.
+# Positive forward ticks are required. E-team firmware specifies correcting
+# reversed encoder A/B wiring, not hiding the sign in host/firmware software.
+# Mark verified only after measurement, firmware agreement and bench checks.
+# Firmware approval is separate from calibration. Before marking it true,
+# verify the ACTUALLY FLASHED image and flags permit ground driving (no bench
+# RC/E-stop bypass, single-channel direction synthesis or provisional overrides).
+# Record that binary's SHA-256 as a QUOTED 64-hex string, not a Git commit.
+# These are operator attestations: DbwStatus cannot identify the flashed build.
+1:
+  firmware_drive_verified: false
+  firmware_build_sha256: unconfirmed
+  calibration_verified: false
+  steering_reference: unconfirmed
+  meters_per_tick: 0.0
+2:
+  firmware_drive_verified: false
+  firmware_build_sha256: unconfirmed
+  calibration_verified: false
+  steering_reference: unconfirmed
+  meters_per_tick: 0.0
+3:
+  firmware_drive_verified: false
+  firmware_build_sha256: unconfirmed
+  calibration_verified: false
+  steering_reference: unconfirmed
+  meters_per_tick: 0.0
+
+# Conservative operating limits, not measured braking or performance claims.
+defaults:
+  max_speed: 0.5
+  allow_reverse: false
+  status_timeout: 0.2
+  future_tolerance: 0.05
+  activation_timeout: 3.0

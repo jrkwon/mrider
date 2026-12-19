@@ -27,6 +27,14 @@ autonomy needs it whether or not a joystick is connected. See that file.
 The deadman button is deliberate and matches the real vehicle's philosophy:
 nothing moves unless a human is actively holding it. On hardware the
 equivalent guarantee is electrical, not software (docs/design/safety.md 1.2).
+
+The pad is a Logitech F710 with its back slider in X mode (Xbox layout). The
+button/axis map and the scales are launch arguments, so a pad that reports a
+different map is fixed on the command line, not in this file:
+
+    ros2 launch mitt_control teleop.launch.py use_sim_time:=false axis_angular:=2
+
+require_enable_button is deliberately NOT an argument: the deadman is always on.
 """
 
 from launch import LaunchDescription
@@ -42,9 +50,44 @@ def generate_launch_description():
     use_sim_time = ParameterValue(
         LaunchConfiguration("use_sim_time"), value_type=bool)
 
+    def as_int(name):
+        return ParameterValue(LaunchConfiguration(name), value_type=int)
+
+    def as_float(name):
+        return ParameterValue(LaunchConfiguration(name), value_type=float)
+
     return LaunchDescription([
         DeclareLaunchArgument("joy_dev", default_value="0"),
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+
+        # Mapping for an Xbox-layout pad (F710 in X mode). Check yours with
+        # `ros2 topic echo /joy` and override here; record the map per unit.
+        DeclareLaunchArgument(
+            "enable_button", default_value="4",
+            description="Deadman button index (LB). Nothing moves unless held."),
+        DeclareLaunchArgument(
+            "enable_turbo_button", default_value="5",
+            description="Turbo button index (RB)."),
+        DeclareLaunchArgument(
+            "axis_linear", default_value="1",
+            description="Speed axis index (left stick, fore-aft)."),
+        DeclareLaunchArgument(
+            "axis_angular", default_value="3",
+            description="Steering axis index (right stick, left-right)."),
+        # Speed cap: 0.5 m/s at full stick is well under the 1.4 m/s
+        # walking-speed cap. Raising scale_linear (or scale_linear_turbo) above
+        # walking speed invalidates the safety case, which holds only at
+        # <= walking speed (docs/design/safety.md).
+        DeclareLaunchArgument(
+            "scale_linear", default_value="0.5",
+            description="m/s at full stick. Keep at or below walking speed."),
+        DeclareLaunchArgument(
+            "scale_linear_turbo", default_value="1.0",
+            description="m/s at full stick with turbo held. Keep at or below "
+                        "walking speed."),
+        DeclareLaunchArgument(
+            "scale_angular", default_value="0.8",
+            description="rad/s at full stick."),
 
         Node(
             package="joy",
@@ -65,16 +108,18 @@ def generate_launch_description():
             name="teleop_twist_joy_node",
             parameters=[{
                 "use_sim_time": use_sim_time,
-                # Deadman on button 4 (LB on an Xbox-style pad). Nothing moves
-                # without it held.
+                # Deadman on button 4 (LB on an Xbox-style pad) by default.
+                # Nothing moves without it held. Always required: deliberately
+                # not a launch argument.
                 "require_enable_button": True,
-                "enable_button": 4,
-                "enable_turbo_button": 5,
-                "axis_linear.x": 1,
-                "scale_linear.x": 0.5,        # well under the 1.4 m/s cap
-                "scale_linear_turbo.x": 1.0,
-                "axis_angular.yaw": 3,
-                "scale_angular.yaw": 0.8,
+                "enable_button": as_int("enable_button"),
+                "enable_turbo_button": as_int("enable_turbo_button"),
+                "axis_linear.x": as_int("axis_linear"),
+                # 0.5 m/s default: well under the 1.4 m/s cap (see above)
+                "scale_linear.x": as_float("scale_linear"),
+                "scale_linear_turbo.x": as_float("scale_linear_turbo"),
+                "axis_angular.yaw": as_int("axis_angular"),
+                "scale_angular.yaw": as_float("scale_angular"),
             }],
             remappings=[("/cmd_vel", "/cmd_vel_joy")],
             output="screen",

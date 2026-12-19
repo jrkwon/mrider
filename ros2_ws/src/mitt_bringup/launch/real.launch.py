@@ -163,9 +163,8 @@ def _bringup(context, *_args, **_kwargs):
 
     # -- 2. Is the software this launch needs actually installed? -------------
     needed = [("mitt_hardware",
-               "the ros2_control plugin for the real vehicle. It is Track W's "
-               "deliverable (docs/course/teams.md) and did not exist on "
-               "2026-11-16")]
+               "build the ros2_control plugin with 'colcon build --packages-up-to "
+               "mitt_bringup' in ros2_ws, then source install/setup.bash")]
     if on("agent"):
         needed.append(("micro_ros_agent",
                        "built from source, docs/build/05-software.md 5.4. Or "

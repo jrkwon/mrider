@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mitt_hardware</name>
+  <version>0.1.0</version>
+  <description>ROS 2 control SystemInterface for the official MITT micro-ROS DBW contract.</description>
+  <maintainer email="tim020@naver.com">junkybox</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>mitt_msgs</depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>rclpy</test_depend>
+  <test_depend>geometry_msgs</test_depend>
+  <test_depend>sensor_msgs</test_depend>
+  <test_depend>rcl_interfaces</test_depend>
+  <test_depend>joy</test_depend>
+  <test_depend>teleop_twist_joy</test_depend>
+  <test_depend>twist_mux</test_depend>
+  <test_depend>controller_manager_msgs</test_depend>
+  <test_depend>ament_index_python</test_depend>
+  <test_depend>xacro</test_depend>
+  <test_depend>python3-yaml</test_depend>
+  <test_depend>controller_manager</test_depend>
+  <test_depend>joint_state_broadcaster</test_depend>
+  <test_depend>ackermann_steering_controller</test_depend>
+  <test_depend>mitt_description</test_depend>
+  <test_depend>mitt_control</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

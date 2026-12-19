@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<library path="mitt_system">
+  <class name="mitt_hardware/MittSystem" type="mitt_hardware::MittSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Measured MITT DBW feedback and fail-closed joint command bridge.</description>
+  </class>
+</library>

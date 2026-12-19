@@ -196,6 +196,44 @@ def test_nav2_plans_above_the_measured_turning_radius(vehicle):
     assert radii[0] == pytest.approx(measured * VC.PLANNER_MARGIN, abs=0.01)
 
 
+def test_real_vehicle_one_uses_its_own_forward_only_nav2_file(tmp_path, monkeypatch):
+    """Both launches must keep their settings even when the twin starts last."""
+    monkeypatch.setattr(VC.tempfile, 'tempdir', str(tmp_path))
+    stock = os.path.join(
+        get_package_share_directory('mitt_navigation'), 'config', 'nav2_params.yaml')
+    real_path = VC.nav2_for('1', DESC, stock, real=True)
+    twin_path = VC.nav2_for(1, DESC, stock)
+    assert real_path != twin_path
+    with open(twin_path) as fh:
+        expected = yaml.safe_load(fh)
+    planner = expected['planner_server']['ros__parameters']['GridBased']
+    follower = expected['controller_server']['ros__parameters']['FollowPath']
+    smoother = expected['velocity_smoother']['ros__parameters']
+    assert planner['motion_model_for_search'] == 'REEDS_SHEPP'
+    assert follower['allow_reversing'] and smoother['min_velocity'][0] < 0.0
+    planner['motion_model_for_search'] = 'DUBIN'
+    follower['allow_reversing'] = False
+    follower['desired_linear_vel'] = 0.30
+    smoother['max_velocity'][0] = 0.30
+    smoother['min_velocity'][0] = 0.0
+    with open(real_path) as fh:
+        assert yaml.safe_load(fh) == expected
+
+
+@pytest.mark.parametrize('vehicle', [2, 3])
+def test_other_real_vehicles_keep_their_nav2_settings(vehicle, tmp_path, monkeypatch):
+    """Complete the test vehicle's overlay so the real launch passes its radius gate."""
+    monkeypatch.setattr(VC.tempfile, 'tempdir', str(tmp_path))
+    overlay = {VC.TURNING_RADIUS: 2.4, **VC.load_overlay(DESC, vehicle)}
+    monkeypatch.setattr(VC, 'load_overlay', lambda desc, number: overlay)
+    stock = os.path.join(
+        get_package_share_directory('mitt_navigation'), 'config', 'nav2_params.yaml')
+    with open(VC.nav2_for(vehicle, DESC, stock)) as fh:
+        twin = yaml.safe_load(fh)
+    with open(VC.nav2_for(vehicle, DESC, stock, real=True)) as fh:
+        assert yaml.safe_load(fh) == twin
+
+
 @pytest.mark.parametrize('vehicle', VC.VEHICLES)
 def test_nav2_inflation_reaches_the_footprint(vehicle):
     """

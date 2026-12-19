@@ -66,6 +66,7 @@ payload_mass: 6.0        # kg  estimate (weigh it as built)
 # 24 V two-seater; on a 47 cm tall, 56 cm wide chassis it is a tip-over risk.
 # Consequence: camera framing changes for phase-2 behavior cloning.
 mast_height: 0.65        # m   estimate (set by the measured tip-over margin)
+real_lidar_yaw_deg: 0.0  # yaw of the physical driver's scan frame relative to the mast
 camera_pitch_deg: -12.0  #     downward tilt to frame the floor 2-8 m ahead
 
 # --- Steering ---------------------------------------------------------------

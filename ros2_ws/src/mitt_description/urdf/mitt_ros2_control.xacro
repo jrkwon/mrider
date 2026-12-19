@@ -31,6 +31,27 @@
         <xacro:unless value="${sim}">
           <!-- Track B. Bridges to /mitt/dbw/command and /mitt/dbw/status. -->
           <plugin>mitt_hardware/MittSystem</plugin>
+          <!-- Use the SAME vehicle geometry as URDF/controller, without new
+               shared launch arguments. Calibration is deliberately unset
+               until the team's firmware and rollout measurements agree. -->
+          <xacro:property name="dbw_config"
+            value="${xacro.load_yaml('$(find mitt_hardware)/config/vehicles.yaml')}"/>
+          <xacro:property name="dbw_vehicle"
+            value="${dbw_config.get(int('$(arg vehicle)'), dict())}"/>
+          <param name="wheelbase">${dims['wheelbase']}</param>
+          <param name="track_width">${dims['track_width']}</param>
+          <param name="wheel_radius">${dims['wheel_radius']}</param>
+          <param name="min_turning_radius">${dims['min_turning_radius']}</param>
+          <param name="firmware_drive_verified">${dbw_vehicle.get('firmware_drive_verified', False)}</param>
+          <param name="firmware_build_sha256">${dbw_vehicle.get('firmware_build_sha256', 'unconfirmed')}</param>
+          <param name="calibration_verified">${dbw_vehicle.get('calibration_verified', False)}</param>
+          <param name="steering_reference">${dbw_vehicle.get('steering_reference', 'unconfirmed')}</param>
+          <param name="meters_per_tick">${dbw_vehicle.get('meters_per_tick', 0.0)}</param>
+          <param name="max_speed">${dbw_config['defaults']['max_speed']}</param>
+          <param name="allow_reverse">${dbw_config['defaults']['allow_reverse']}</param>
+          <param name="status_timeout">${dbw_config['defaults']['status_timeout']}</param>
+          <param name="future_tolerance">${dbw_config['defaults']['future_tolerance']}</param>
+          <param name="activation_timeout">${dbw_config['defaults']['activation_timeout']}</param>
         </xacro:unless>
       </hardware>
 

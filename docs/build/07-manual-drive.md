@@ -179,8 +179,10 @@ clear space step 8 needs.
 Now the laptop commands, and the RC transmitter becomes the override rather than the primary.
 
 ```bash
-ros2 run joy joy_node
-ros2 run mitt_control teleop_joy   # -> ros2_control -> mitt_hardware -> /mitt/dbw/command
+# With real.launch.py running, start the joystick driver and teleop together.
+# Initial vehicle 1 settings: disable turbo and verify the F710 axes on stands.
+ros2 launch mitt_control teleop.launch.py use_sim_time:=false \
+  enable_turbo_button:=-1 scale_linear:=0.30 scale_linear_turbo:=0.30 scale_angular:=0.10
 ```
 
 **Joystick mapping** — record what you actually bind:

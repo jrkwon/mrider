@@ -7,12 +7,14 @@ Spec: [`dbw.md` §10](../../docs/design/dbw.md#10-teensy-firmware-interface) ·
 [`safety.md`](../../docs/design/safety.md) · bring-up: [`04-firmware.md`](../../docs/build/04-firmware.md).
 
 > [!WARNING]
-> **Built, never run on hardware** (2026-11-24).
+> **Vehicle 1 has separate drive and bench profiles.**
 >
-> The vehicle environments compile and link. **Nothing here has
-> driven a motor, talked to an agent, or read a sensor.** Every gain and calibration default is
-> a placeholder. Bring it up in the order of [`04-firmware.md`](../../docs/build/04-firmware.md),
-> wheels off, on a current-limited supply.
+> The December 10 bench configuration can arm from incoming laptop commands and
+> infers wheel direction from the last drive effort. Use it only with the wheels
+> off the ground. For the drive profile, verify the i-BUS receiver, E-stop sense
+> and traction cutoff, AS5600 magnetic field and both Hall encoder channels.
+> Start with the wheels off on a current-limited supply. Follow the staged tests
+> and record the measured calibration before any floor run. [Firmware bring-up](../../docs/build/04-firmware.md)
 >
 > **What is left, step by step, in Korean: [`TODO.md`](TODO.md).**
 
@@ -27,7 +29,8 @@ fails with `Can't open .../penv/bin/activate`.
 ```bash
 # In a terminal WITHOUT ROS sourced — the micro-ROS build runs its own colcon.
 cd firmware/mitt_dbw
-pio run -e vehicle2 -t upload      # the number on the vehicle
+pio run -e vehicle1                # build the drive image for vehicle 1
+sha256sum .pio/build/vehicle1/firmware.hex
 ```
 
 - **The first build of each environment takes several minutes.** It compiles micro-ROS Humble
@@ -39,8 +42,15 @@ pio run -e vehicle2 -t upload      # the number on the vehicle
 
 | Environment | What it is |
 |---|---|
-| `vehicle1` · `vehicle2` · `vehicle3` | The vehicle firmware. Differs only in the ROS domain: 10 + N |
+| `vehicle1`, `vehicle2`, `vehicle3` | Drive firmware for the numbered vehicle, using domain 10 + N, real RC and E-stop inputs, quadrature feedback and stored calibration. |
+| `vehicle1_bench` | Explicit wheels-off profile in domain 11. Reproduces the six December 10 build flags, including synthetic arming, B-only encoder counting and provisional steering scale. Build with `pio run -e vehicle1_bench`. |
 | `hang_test` | Adds the `/mitt_dbw/test_hang` service for the Stage 1 hang test. `MITT_VEHICLE=2 pio run -e hang_test -t upload`. **Flash the vehicle environment back afterwards** |
+
+For vehicle 1 bring-up, flash the drive build with `pio run -e vehicle1 -t upload`
+on the isolated bench. Record the effective build flags, source commit and SHA-256
+of the HEX file actually uploaded. Both vehicle 1 profiles use domain 11 and
+`DbwStatus` contains no firmware identifier. After checking the flashed image
+and calibration on the vehicle, record them in the [host configuration](../../ros2_ws/src/mitt_hardware/config/vehicles.yaml).
 
 ## Talk to it
 
@@ -79,7 +89,7 @@ It says *why*: `arm refused: sticks not centred`, `ESTOP: RC link lost`, and so 
 > frames on signal loss, or keeps sending the last values, depends on its failsafe setting. A
 > firmware timeout covers the first case. Only the failsafe value covers the second.
 
-### Arming
+### Arming in the drive profiles
 
 The vehicle boots in `ESTOP`, with the relay MUX released (STOCK). **The only way out is to
 move CH6 out of KILL**, and only if all of these hold *at that moment*:
@@ -131,13 +141,18 @@ Parameters are ROS parameters on `/mitt_dbw`. Set them with `ros2 param set`, th
 EEPROM. **Write a double as `3.0`, not `3`.** An integer is rejected as a type mismatch.
 
 ```bash
-# Wheels straight, E-stop released, vehicle in ESTOP:
+# Drive profile, traction isolated, wheels straight, ESTOP mode, relay released.
 ros2 service call /mitt_dbw/zero_steering std_srvs/srv/Trigger
-ros2 param set /mitt_dbw steer_rad_per_count 0.00087     # calibration.md 1.2, signed
-ros2 param set /mitt_dbw drive_m_per_tick 0.0161          # calibration.md 2.1, roll-out
+ros2 param set /mitt_dbw steer_rad_per_count "${STEER_RAD_PER_COUNT:?set the signed measured rad/count}"
+ros2 param set /mitt_dbw drive_m_per_tick "${DRIVE_M_PER_TICK:?set the measured forward m/tick}"
 ros2 service call /mitt_dbw/save_params std_srvs/srv/Trigger
-ros2 param dump /mitt_dbw > config/calibration/vehicle2_dbw.yaml   # keep a record
+ros2 param dump /mitt_dbw
 ```
+
+Use the [steering and rollout measurements](../../docs/design/calibration.md)
+for these two values. Check both service responses for `success: true` and
+read the parameters back after reboot. Use the same metres per tick in the
+host's `meters_per_tick` field and retain the parameter dump with the vehicle record.
 
 **Calibration parameters** change what an angle or a tick means. They are accepted only in
 `ESTOP` with the relay released: `steer_zero_counts`, `steer_rad_per_count`, `steer_limit_rad`,

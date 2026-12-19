@@ -37,7 +37,8 @@ the two consumers that cannot read that file.
    radius that must reach its farthest corner (twice) and the planner's
    minimum turning radius. nav2_for() writes a copy with the outline of that
    vehicle's body and wheels, the inflation radius that outline needs, and a
-   planner radius above its measured one.
+   planner radius above its measured one. On the real vehicle 1, it also
+   selects forward-only planning and limits Nav2 to 0.30 m/s.
 
 3. Nav2 and the robot it drives are started by two commands, each with its
    own vehicle:=. body_mismatch() compares the body in the running
@@ -316,13 +317,25 @@ def nav2_for(vehicle, desc_share, nav_yaml, real=False):
             f'first (docs/design/calibration.md 1.5): Nav2 would otherwise plan '
             f'at a radius derived from an estimate.')
     values = nav2_values(_estimates(desc_share), over)
-    if not values:
-        return nav_yaml
     # The footprint and the inflation radius are stated once per costmap:
     # local and global.
     times = {'footprint': 2, INFLATION_RADIUS: 2, PLANNER_RADIUS: 1}
-    return _generated(
-        vehicle, nav_yaml, {k: (v, times[k]) for k, v in values.items()}, 'nav2')
+    changes = {key: (value, times[key]) for key, value in values.items()}
+    real_vehicle_one = real and parse_vehicle(vehicle) == 1
+    if real_vehicle_one:
+        # The real DBW rejects reverse. Agree on forward motion at the
+        # planner, path controller and smoother before commands reach it.
+        forward_limit = 0.30
+        changes.update({
+            'motion_model_for_search': ('DUBIN', 1),
+            'allow_reversing': (False, 1),
+            'desired_linear_vel': (forward_limit, 1),
+            'max_velocity': ([forward_limit, 0.0, 1.0], 1),
+            'min_velocity': ([0.0, 0.0, -1.0], 1),
+        })
+    if not changes:
+        return nav_yaml
+    return _generated(vehicle, nav_yaml, changes, 'nav2_real' if real_vehicle_one else 'nav2')
 
 
 def urdf_body(urdf_xml):
