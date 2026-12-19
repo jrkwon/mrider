@@ -343,8 +343,12 @@ leaves no commit.
 
 *Decided 2026-11-20.*
 
-- **Only the Team deliverable (25%) is adjusted**, by up to **±15%** of your share of it. The
-  mid-semester presentation and the final demo are graded per team and stay as they are.
+- **The mid-semester presentation, the Team deliverable and the final demo & presentation are graded
+  per team.** I may give an individual a different score where the evidence warrants it: for
+  example, answers under individual questioning, or contribution shown by the commit record,
+  standups and peer evaluation. *(Decided 2026-12-19.)*
+- **The peer-evaluation adjustment applies to the Team deliverable (25%) only**, by up to **±15%**
+  of your share of it.
 - **Only the Week 14 evaluation adjusts a grade.** The Week 12 one is a check: it tells me, and
   through me your team, where something is going wrong while there are weeks left to fix it.
 - **Missing the Week 14 evaluation.** A student who does not complete it receives the lowest

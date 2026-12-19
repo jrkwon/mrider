@@ -37,7 +37,7 @@ Publish the two new assignments **before** posting the
 | Assignment group | Team deliverable (25%) |
 | Submission type | Online: **Text Entry** |
 | Group assignment | **Yes**, group set `Teams` |
-| Assign grades to each student individually | **On** (peer-evaluation adjustment) |
+| Assign grades to each student individually | **On** (peer-evaluation adjustment; individual scores) |
 | Due | Mon 12/21/2026, 13:00 |
 
 **Description**
@@ -60,14 +60,14 @@ Rubric (100 points)
 - Integration (15): it merged. It works with the other tracks' work, not only alone
 - Failure analysis (10): what did not work, why, and what you would do differently
 
-Adjusted by peer evaluation, up to ±15% on your individual share. This is the only component peer evaluation touches.
+Adjusted by peer evaluation, up to ±15% on your individual share. This is the only component with that adjustment.
 
 Full rubric: https://jrkwon.github.io/mrider/course/grading/#team-deliverable-25
 ```
 
 **Entering grades.** Each student's score is the team score times that student's
-[peer multiplier](grading-workflow.md#team-rubrics-and-the-course-total), capped at 100. Canvas does
-not compute it. Do not put anything about peer evaluation in a comment sent to the whole group.
+[peer multiplier](grading-workflow.md#team-rubrics-and-the-course-total), capped at 100, unless an
+[individual score](teams.md#effect-on-grade) applies. Canvas does not compute it. Do not put anything about peer evaluation in a comment sent to the whole group.
 
 ---
 
@@ -80,7 +80,7 @@ not compute it. Do not put anything about peer evaluation in a comment sent to t
 | Assignment group | Final demo & presentation (20%) |
 | Submission type | Online: **File Uploads**, restricted to `pdf` |
 | Group assignment | **Yes**, group set `Teams` |
-| Assign grades to each student individually | **On** (technical depth is asked per person) |
+| Assign grades to each student individually | **On** (graded per team; individual scores possible) |
 | Due | Mon 12/21/2026, 13:00 |
 
 **Description**
@@ -104,11 +104,14 @@ Full rubric: https://jrkwon.github.io/mrider/course/grading/#final-demo-presenta
 ```
 
 > [!NOTE]
-> **Per-student scores and the published rule**
+> **Individual scores**
 >
-> [Teams & Tracks](teams.md#effect-on-grade) says the final demo is graded per team, and
-> `course_grade.py` keeps one final-demo row per team. The setting above only makes per-student
-> entry possible. Scoring members of one team differently would change the published rule.
+> The three team components are graded per team, and the instructor may give an individual a
+> different score where the evidence warrants it
+> ([Teams & Tracks](teams.md#effect-on-grade)). That is why individual grading is on for all three.
+> Without such evidence, every member gets the team's score. `course_grade.py` keeps
+> [one row per team](grading-workflow.md#team-rubrics-and-the-course-total), so it does not see a
+> different score entered here.
 
 ---
 
@@ -121,7 +124,7 @@ Full rubric: https://jrkwon.github.io/mrider/course/grading/#final-demo-presenta
 | Assignment group | Mid-semester presentation (15%) |
 | Submission type | **No Submission** |
 | Group assignment | **Yes**, group set `Teams` |
-| Assign grades to each student individually | Off (graded per team) |
+| Assign grades to each student individually | **On** (graded per team; individual scores possible) |
 | Due | Mon 11/30/2026, 13:00 |
 
 **Description**

@@ -2,6 +2,7 @@ Final Demo and Presentations: What to Do on Monday 12/21
 
 Posted Monday, December 14, 2026. Full version with formatting: https://jrkwon.github.io/mrider/course/announcements/2026-12-21-final-demo/
 Updated 12/18: two Canvas submissions added (section 5).
+Updated 12/19: individual scores (section 2).
 
 Several of you asked two things: how far does the vehicle have to get, and what format is the presentation. This announcement answers both and lists everything else you need for next Monday. It summarizes Week 15 (https://jrkwon.github.io/mrider/course/weeks/w15/), Week 14 (https://jrkwon.github.io/mrider/course/weeks/w14/), Grading & Rubrics (https://jrkwon.github.io/mrider/course/grading/), the Final report page (https://jrkwon.github.io/mrider/course/final-report/), the Syllabus and Teams & Tracks. If this announcement and one of those pages ever disagree, the source page wins. Tell me about the disagreement.
 
@@ -41,7 +42,9 @@ Total: 180 min
 Two rubrics are applied on 12/21 (https://jrkwon.github.io/mrider/course/grading/).
 
 - Final demo & presentation (20%): what does the integrated vehicle do, and do you understand it? Read from the room on 12/21. 100 points: autonomous performance 25, technical depth 20, failure analysis 20, reproducibility 15, safety discipline 10, presentation 10.
-- Team deliverable (25%): is each track's subsystem in the repository, with its evidence? Read from your fork, as it stands at the start of class. 100 points: functionality 30, acceptance evidence 25, code and documentation quality 20, integration 15, failure analysis 10. Peer evaluation adjusts only this component, by up to plus or minus 15% of your individual share.
+- Team deliverable (25%): is each track's subsystem in the repository, with its evidence? Read from your fork, as it stands at the start of class. 100 points: functionality 30, acceptance evidence 25, code and documentation quality 20, integration 15, failure analysis 10. The peer-evaluation adjustment applies to this component only, by up to plus or minus 15% of your individual share.
+
+Both are graded per team, but I may give an individual a different score where the evidence warrants it, for example answers under individual questioning (https://jrkwon.github.io/mrider/course/teams/#effect-on-grade).
 
 Overclaiming costs points under Presentation. "It navigates autonomously" after one successful goal in one room is not a finding. "One goal reached in four attempts; the three failures were ..." is.
 

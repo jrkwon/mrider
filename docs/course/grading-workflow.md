@@ -285,6 +285,10 @@ demo looking like a zero.
 the Team deliverable and nothing else, and the result is limited to the full 25%: a multiplier
 above 1.00 can recover points a team lost, not exceed the component.
 
+**An individual score that differs from the team's** ([rule](teams.md#effect-on-grade)) has no column
+here: the script reads the three team components from the team rows only. Enter it in Canvas, put
+the evidence in the `note` column, and expect the script's total for that student to differ.
+
 ---
 
 ## Things the LMS does to your downloads
