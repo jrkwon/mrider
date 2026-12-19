@@ -6,7 +6,7 @@
 |---|---|
 | Target | 깨끗하게 통과하고, 테스트가 linter가 아닌 것을 검증한다 |
 | Measured | build: 10개 패키지 모두 성공. `colcon test`: **315개 중 실패 63, skip 4**. 실패 63건은 전부 linter(flake8, pep257)이고 **기능 테스트의 실패는 0** |
-| Trials | 로컬 1회(2026-12-19). 이 상태에 대한 GitHub Actions 결과는 push 뒤에 확인한다 |
+| Trials | 로컬 1회(2026-12-19), GitHub Actions 1회(main `52c48d2`, 성공: <https://github.com/dongguekim-rgb/mrider/actions/runs/50464864012>) |
 | 판정 | **부분 통과.** build와 기능 테스트는 통과. `colcon test` 전체는 linter 때문에 깨끗하지 않다 |
 
 ## 절차와 조건
