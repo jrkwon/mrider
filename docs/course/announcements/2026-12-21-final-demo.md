@@ -1,7 +1,8 @@
 # Final Demo and Presentations: What to Do on Monday 12/21
 
 *Posted Monday, December 14, 2026. A plain-text copy for Canvas is
-[`2026-12-21-final-demo.canvas.txt`](2026-12-21-final-demo.canvas.txt).*
+[`2026-12-21-final-demo.canvas.txt`](2026-12-21-final-demo.canvas.txt).
+Updated 12/18: two [Canvas submissions](2026-12-18-canvas-submissions.md) added (§5).*
 
 Several of you asked two things: **how far does the vehicle have to get**, and **what format is
 the presentation**. This page answers both and lists everything else you need for next Monday. It
@@ -271,6 +272,8 @@ for. A team that lets a run continue to see whether it recovers has not.
 |---|---|---|
 | **Final report**, one per team | **Monday 12/21, before class (13:00 KST).** This is the deadline. 12/22 is only the date by which I finish all course grading, not a later deadline | Committed to your fork at `docs/course/reports/vehicle<n>.md`, using the [skeleton](../final-report.md#skeleton) |
 | **Fork state** (the Team deliverable) | **The start of class on 12/21.** That is the state that is graded | Your team's one fork: `firmware/`, `ros2_ws/src/mitt_hardware/`, `ros2_ws/src/mitt_bench/`, the report, and the gate entries in `docs/build/` |
+| **Fork URL and commit hash**, one per team | **Monday 12/21, 13:00 KST** | [Canvas](2026-12-18-canvas-submissions.md), *Team deliverable*: text entry with the hash your report describes |
+| **Slides (PDF)**, one per team | **Monday 12/21, 13:00 KST** | [Canvas](2026-12-18-canvas-submissions.md), *Final demo & presentation*: file upload |
 | **Presentation and demo** | 12/21, in the fixed order of §1 | Presentations in Room 311, then demos in the lobby |
 | **Peer evaluation 2** | **Held in class on 12/14 (Week 14).** It is the only one that adjusts a grade | Confidential. **A student who missed it receives the lowest adjustment factor, 0.85** (the floor of the ±15% adjustment) ([Teams](../teams.md#effect-on-grade)) |
 
@@ -329,6 +332,7 @@ a file.
       limit
 - [ ] Each person can explain one arrow in the architecture diagram that is not theirs
 - [ ] Roles decided: operator, spotter, engineer
+- [ ] Both Canvas submissions made before 13:00 Monday: fork URL and hash, and the slides PDF
 - [ ] Batteries charged: **vehicle pack, logic battery, laptop, RC transmitter**
 - [ ] Vehicle pack charged **in place, through the external charge port, with the vehicle safed**
       ([how](../../design/vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
