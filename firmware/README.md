@@ -18,7 +18,9 @@
 > - **Placeholder constants.** The build prints "vehicle 2 constants are PLACEHOLDERS". The warning
 >   and the team's documents do not agree on every constant.
 > - **The 0.25 m/s speed cap is not in this firmware**, which allows 1.0 m/s forward. A laptop script
->   sets the cap at run time, and it failed once.
+>   sets the cap at run time, and the car has run without it more than once.
+> - **A software `ESTOP` leaves the relays in DBW.** To disconnect the motors, press the E-stop or put
+>   SwC in KILL.
 >
 > Details and sources: [Vehicle 2: status and limits](../docs/build/vehicle2.md).
 

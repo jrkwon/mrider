@@ -243,9 +243,10 @@ the vehicle's domain ([software.md §3.4](../design/software.md#34-ros-domain-on
 `agent:=false` to run the agent in its own terminal and watch its log.
 
 It also refuses `ROS_LOCALHOST_ONLY=1`, which `setup_env.sh` sets: on the vehicle, run
-`export ROS_LOCALHOST_ONLY=0` after it, in every terminal.
+`export ROS_LOCALHOST_ONLY=0` after it, in every terminal. That opens the car's topics to the local
+network, and only the ROS domain then separates it from other computers.
 
-*Written 2026-11-16. Run on vehicle 2 since 2026-12-20, and on no other vehicle
+*Written 2026-11-16. Run on vehicle 2 since 2026-12-20, and not recorded on any other vehicle
 ([status and limits](vehicle2.md)). It starts no IMU
 driver because there is none to start: the IMU is on the Teensy and `/imu/data` arrives through the
 agent.*

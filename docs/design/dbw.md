@@ -359,11 +359,13 @@ Panel 2 is the part that is easy to get wrong in the shop. The magnet is **bonde
 > first. On 2026-12-10 it read AGC 128 with the magnet reported as too weak, and on 2026-12-19 the
 > zero service refused it. The team did not find out whether the magnet, the gap or the sensor was
 > at fault. They changed to a single-turn potentiometer on the front right kingpin, read on Teensy
-> pin 18 (A4). This is the fallback part, chosen for a different reason than the one named above:
-> the shaft had little travel, but the magnet signal was not usable.
+> pin 18 (A4). This is the fallback part. The condition in the Decision, no shaft with ≤ 340° of
+> travel, did not apply. The magnet signal was not usable, which is the mounting risk named under
+> Consequences.
 >
-> The vehicle was demonstrated with it on 2026-12-21, for 789 s in AUTO over eight segments. The last
-> segment ended in an `ESTOP` from a steering-angle fault whose cause is not known. The mount is
+> The vehicle was demonstrated with it. On demonstration day, 2026-12-21, it logged 789 s in AUTO over
+> eight segments. Three ended in an `ESTOP`: two from laptop clock steps, and the last from a
+> steering-angle fault whose cause is not known. The mount is
 > temporary, and the scale was not checked with an angle gauge.
 >
 > Team pages (Korean): [development record](../01_development/01_firmware/07_steer_pot_development.md) ·
