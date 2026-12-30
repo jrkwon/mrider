@@ -16,8 +16,15 @@ MRider is a **research and education platform**: rigorous enough for autonomous-
 
 > **Status:** design complete and consensus-reviewed. The **digital twin runs end to end** —
 > Gazebo Harmonic, `slam_toolbox` mapping, Nav2 reaching goals ([run the twin](docs/run-the-twin.md)).
-> Hardware sourcing is underway ([order log](docs/order-log.md)). Taught as
+> **One vehicle has driven with this design:** vehicle 2, demonstrated on 2026-12-21. Taught as
 > [자율주행미들웨어응용](docs/course/syllabus.md), Fall 2026.
+
+> [!CAUTION]
+> **The vehicle firmware and real-car launch setup are for vehicle 2 only.** The failsafe matrix and
+> the staged bring-up were not completed, some constants are still marked as placeholders, vehicle 2
+> has lost its stock ECU (there is no stock mode to fall back to), and the 0.25 m/s speed cap is set
+> by a script at run time. Read [Vehicle 2: status and limits](docs/build/vehicle2.md) before
+> powering anything.
 
 ## System at a Glance
 

@@ -15,8 +15,9 @@ order. Every step links to the section that has the detail.
 >   are on hand. The procedures in steps 2 to 8 are a draft that has not been run end to end.
 > - **You can follow this page to the end of phase 8** from what is on `main`: a vehicle with
 >   every sensor, board and harness fitted, that still drives on its stock controller.
-> - **Phases 9 and 10 need code that is not on `main`:** the vehicle firmware and the
->   `mitt_hardware` package. See [What is missing](#what-is-missing).
+> - **Phases 9 and 10 have code for vehicle 2 only** *(merged 2026-12-30)*: the firmware and
+>   `mitt_hardware`. Its failsafe matrix was not completed. Read
+>   [Vehicle 2: status and limits](vehicle2.md) first.
 > - **Several printed parts have no model yet.** See [Parts you make](#parts-you-make).
 
 ---
@@ -401,7 +402,9 @@ estimates the twin runs on. The number selects your overlay file and your ROS do
 firmware must be built for the same number
 ([software.md §3.4](../design/software.md#34-ros-domain-one-per-vehicle)).
 
-`real.launch.py` refuses to start without `mitt_hardware`, which is **not on `main`**.
+`mitt_hardware` is on `main` since 2026-12-30. `real.launch.py` refuses to start until
+`config/calibration/odom.yaml` names your vehicle (the one on `main` is vehicle 2's), and with
+`ROS_LOCALHOST_ONLY=1`: run `export ROS_LOCALHOST_ONLY=0` after `setup_env.sh`.
 
 ---
 
@@ -462,18 +465,18 @@ These launches and their parameters have been run in the twin only.
 
 ## What is missing
 
-Stated as of 2026-11-29, against `main`.
+Stated as of 2026-11-29, against `main`. The first two rows were updated on 2026-12-30.
 
 | Missing | Blocks | Where it will come from |
 |---|---|---|
-| **Vehicle firmware**: steering position loop, drive output, i-BUS decode, safety state machine, watchdog, micro-ROS node, IMU publisher | Phase 9 onward | The course teams are writing it in their own forks. One implementation is to be merged to `main` after 2026-12-21. The specification is [step 4](04-firmware.md) and [dbw.md §10](../design/dbw.md) |
-| **`mitt_hardware`**: the `ros2_control` hardware interface that turns `DbwStatus` into joint states and joint commands into `DbwCommand` | Phase 10 onward | Same |
+| **Vehicle firmware for your vehicle**: steering position loop, drive output, i-BUS decode, safety state machine, watchdog, micro-ROS node, IMU publisher | Phase 9 onward | `firmware/mitt_dbw` builds for [vehicle 2 only](vehicle2.md). Measure your constants and add your vehicle to `vehicle_config.h`. The specification is [step 4](04-firmware.md) and [dbw.md §10](../design/dbw.md) |
+| **`mitt_hardware`**: the `ros2_control` hardware interface that turns `DbwStatus` into joint states and joint commands into `DbwCommand` | Phase 10 onward | On `main`, run on vehicle 2 only |
 | **Printed part models** listed above as *None* | Phase 7 | Not started |
 | **udev rules file, calibration files** | Phases 10 and 11 | You write them; templates are in [step 5 §5.6](05-software.md#56-stable-device-names) and [calibration.md](../design/calibration.md) |
 | **Behavior cloning code** | The last part of step 8 | Phase 2 of the project, in a different repository |
 
-**The message interface is fixed and on `main`**, so firmware and `mitt_hardware` can be written
-against it today: [`mitt_msgs/msg/DbwCommand.msg`](https://github.com/jrkwon/mrider/blob/main/ros2_ws/src/mitt_msgs/msg/DbwCommand.msg)
+**The message interface is fixed and on `main`**, so your own firmware can be written
+against it: [`mitt_msgs/msg/DbwCommand.msg`](https://github.com/jrkwon/mrider/blob/main/ros2_ws/src/mitt_msgs/msg/DbwCommand.msg)
 and [`DbwStatus.msg`](https://github.com/jrkwon/mrider/blob/main/ros2_ws/src/mitt_msgs/msg/DbwStatus.msg).
 
 ---

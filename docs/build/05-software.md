@@ -242,8 +242,11 @@ the vehicle's domain ([software.md §3.4](../design/software.md#34-ros-domain-on
 `mitt_hardware` is installed, and `/dev/mitt_dbw`, `/dev/mitt_lidar` and the camera exist. Pass
 `agent:=false` to run the agent in its own terminal and watch its log.
 
-*Written 2026-11-16 and not yet run on a vehicle: `mitt_hardware` did not exist then, so what has
-been exercised is the launch file's refusals and its node list, not a bring-up. It starts no IMU
+It also refuses `ROS_LOCALHOST_ONLY=1`, which `setup_env.sh` sets: on the vehicle, run
+`export ROS_LOCALHOST_ONLY=0` after it, in every terminal.
+
+*Written 2026-11-16. Run on vehicle 2 since 2026-12-20, and on no other vehicle
+([status and limits](vehicle2.md)). It starts no IMU
 driver because there is none to start: the IMU is on the Teensy and `/imu/data` arrives through the
 agent.*
 

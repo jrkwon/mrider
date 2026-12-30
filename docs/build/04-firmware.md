@@ -9,6 +9,12 @@ the motor disconnected until the software is trustworthy.
   isolated logic rail built and verified.
 - **Specification:** [design/dbw.md](../design/dbw.md) · [design/safety.md](../design/safety.md)
 
+> [!IMPORTANT]
+> **`firmware/mitt_dbw` is vehicle 2's firmware**
+>
+> It was merged on 2026-12-30 and builds for vehicle 2 only. The stages on this page were not passed
+> in order. Read [Vehicle 2: status and limits](vehicle2.md) before you flash it.
+
 > [!CAUTION]
 > **Cut `VUSB`–`VIN` on every Teensy before it ever sees external power with USB attached**
 >
