@@ -20,6 +20,10 @@
   <!-- 0 = the estimates. 1|2|3|88 = that vehicle's measured values over them. -->
   <xacro:arg name="vehicle" default="0"/>
 
+  <!-- sim:=false only: REPO/config/calibration, whose odom.yaml gives
+       mitt_hardware its meters_per_tick (real.launch.py passes it). -->
+  <xacro:arg name="calibration_dir" default=""/>
+
   <!-- The controller parameters the Gazebo plugin loads. The launch files pass
        a copy whose geometry follows vehicle:=N; the default is the file as
        committed, which matches vehicle:=0. -->

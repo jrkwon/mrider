@@ -113,6 +113,7 @@ nav:
       - 6. Bench Test & Calibration: build/06-bench-test.md
       - 7. Manual Drive: build/07-manual-drive.md
       - 8. Autonomous Bring-up: build/08-autonomous.md
+      - "Validation report (vehicle 2)": build/validation-report.md
   - Course (Fall 2026):
       - Overview: course/index.md
       - Syllabus: course/syllabus.md

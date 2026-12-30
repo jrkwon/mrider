@@ -17,6 +17,13 @@ SLAM (slam_toolbox) for the MITT twin, and the EKF it needs underneath.
 
     ros2 launch mitt_navigation slam.launch.py
     ros2 launch mitt_navigation slam.launch.py ekf:=false   # EKF already up
+    ros2 launch mitt_navigation slam.launch.py slam_params:=/abs/extra.yaml
+
+`slam_params` is an optional second parameter file, loaded after
+config/slam_toolbox.yaml so its keys win. Vehicle 2 uses it for
+ros2_ws/tools/real_car/slam_near_range.yaml (min_laser_range 0.6: the LiDAR
+sees the car itself), in the twin as on the car. use_sim_time is still set
+last by this file, whatever the extra file says.
 
 TF ownership, which is the thing that goes wrong most often:
     map  -> odom          slam_toolbox            (this file)
@@ -43,12 +50,27 @@ a robot that visibly jitters and is miserable to diagnose - the same failure
 """
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+
+
+def _slam_node(context, nav_pkg, use_sim_time):
+    params = [PathJoinSubstitution([nav_pkg, "config", "slam_toolbox.yaml"])]
+    extra = LaunchConfiguration("slam_params").perform(context).strip()
+    if extra:
+        params.append(extra)
+    params.append({"use_sim_time": use_sim_time})
+    return [Node(
+        package="slam_toolbox",
+        executable="async_slam_toolbox_node",
+        name="slam_toolbox",
+        output="screen",
+        parameters=params,
+    )]
 
 
 def generate_launch_description():
@@ -62,27 +84,28 @@ def generate_launch_description():
                 "launch", "ekf.launch.py",
             ])
         ]),
-        launch_arguments={"use_sim_time": use_sim_time}.items(),
+        launch_arguments={"use_sim_time": use_sim_time,
+                          "ekf_params": LaunchConfiguration("ekf_params")}.items(),
         condition=IfCondition(LaunchConfiguration("ekf")),
     )
 
     return LaunchDescription([
         DeclareLaunchArgument("use_sim_time", default_value="true"),
         DeclareLaunchArgument(
+            "ekf_params", default_value="",
+            description="Optional extra EKF parameter file, passed to ekf.launch.py."),
+        DeclareLaunchArgument(
             "ekf", default_value="true",
             description="Start the EKF. Set false only if one is already "
                         "running - two publishers for odom->base_link jitter."),
 
+        DeclareLaunchArgument(
+            "slam_params", default_value="",
+            description="Optional extra slam_toolbox parameter file (absolute "
+                        "path), loaded after config/slam_toolbox.yaml."),
+
         ekf,
 
-        Node(
-            package="slam_toolbox",
-            executable="async_slam_toolbox_node",
-            name="slam_toolbox",
-            output="screen",
-            parameters=[
-                PathJoinSubstitution([nav_pkg, "config", "slam_toolbox.yaml"]),
-                {"use_sim_time": use_sim_time},
-            ],
-        ),
+        OpaqueFunction(function=_slam_node,
+                       kwargs={"nav_pkg": nav_pkg, "use_sim_time": use_sim_time}),
     ])

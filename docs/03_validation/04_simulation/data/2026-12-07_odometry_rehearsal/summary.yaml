@@ -1,0 +1,54 @@
+date: '2026-12-07T15:42:46'
+commit: 20357e7
+vehicle: '2'
+course: test_track.yaml
+straight_m: 20.0
+figure8_m: 28.399
+figure8_note: a 20 m figure-8 needs ~1.6 m radius; vehicle 2 plans at 2.26 m, so the
+  smallest it can drive is 28.399 m
+gate:
+  wheel_odometry:
+    straight_drift_pct: 0.128
+    straight_pass: true
+    figure8_heading_error_deg: 0.004
+    figure8_pass: true
+  ekf_odometry:
+    straight_drift_pct: 0.022
+    straight_pass: true
+    figure8_heading_error_deg: 0.002
+    figure8_pass: true
+runs:
+  straight:
+    completed: true
+    driven_m: 20.0
+    sim_time_s: 40.03
+    max_cross_track_m: 0.024
+    wheel_odometry:
+      distance_m: 19.979
+      position_error_m: 0.0256
+      drift_pct: 0.128
+      heading_error_deg: 0.0
+      max_heading_error_deg: 0.0
+    ekf_odometry:
+      distance_m: 19.979
+      position_error_m: 0.0044
+      drift_pct: 0.022
+      heading_error_deg: 0.0
+      max_heading_error_deg: 0.0
+  figure8:
+    completed: true
+    driven_m: 28.399
+    sim_time_s: 57.11
+    max_cross_track_m: 0.124
+    wheel_odometry:
+      distance_m: 28.278
+      position_error_m: 0.6092
+      drift_pct: 2.154
+      heading_error_deg: 0.004
+      max_heading_error_deg: 7.118
+    ekf_odometry:
+      distance_m: 28.278
+      position_error_m: 0.0064
+      drift_pct: 0.023
+      heading_error_deg: 0.002
+      max_heading_error_deg: 0.337

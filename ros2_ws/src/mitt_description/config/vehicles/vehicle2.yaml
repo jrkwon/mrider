@@ -22,3 +22,31 @@
 #
 #   wheelbase: 0.641          # m  axle centre to axle centre, tape, 2026-11-20
 #   min_turning_radius: 1.58  # m  calibration.md 1.5, the LARGER of both locks
+
+wheelbase: 0.535           # m  rear axle centre -> front axle centre, tape, 2026-10-30
+track_width: 0.44          # m  front wheel centre to centre, tape, 2026-11-28
+wheel_radius: 0.102        # m  loaded rolling circumference 0.643 m / 2pi, mark tyre and roll one revolution, 2026-10-30
+min_turning_radius: 2.15   # m  rear axle centre at full lock, left 2.150 / right 2.085, the LARGER (calibration.md 1.5), 2026-10-30
+
+# Front RIGHT road wheel at each full lock, measured 2026-11-28: 15.52 deg at full left lock
+# (outer wheel) and 20.46 deg at full right lock (inner wheel). Lines drawn along the wheel,
+# straight ahead and at lock, angle by trigonometry. One limit serves both steer joints, so the
+# outer lock is used. The car turns ~25 % wider than these angles imply (tyre slip).
+steer_limit_deg: 15.52     # deg  front right wheel, full left lock (outer), 2026-11-28
+
+# The LiDAR's 0-degree ray points to the REAR on vehicle 2. With 0 here, a hand held in
+# front of the LiDAR showed at 180 deg in /scan, the laptop behind it at 0 deg and a chair
+# on the right on the scan's left side (2026-12-20, real_stack on the car).
+lidar_yaw_deg: 180.0      # deg  laser_link yaw, hand and chair test, 2026-12-20
+
+# The LiDAR sits near the front axle, not on a mast at 45 % of the wheelbase.
+# x: tape gave about 0.62; calibration.md 4.3 with a box face 1.13 m (tape) ahead of the rear
+# axle centre read 1.179 m at x 0.62, so x = 0.62 - 0.049. y and z by tape.
+lidar_x: 0.57             # m  rear axle centre -> LiDAR centre, box face check, 2026-12-20
+lidar_y: 0.0              # m  LiDAR centre 25 cm from both sides of the car, tape, 2026-12-20
+lidar_z: 0.415            # m  floor -> LiDAR scan plane, tape, 2026-12-20 (0.40 rough before)
+
+# Built vehicle, everything fitted, tape, 2026-12-20. The body is centred between the axles.
+chassis_length: 0.90       # m  overall length, front-most to rear-most point
+chassis_width: 0.51        # m  overall width, widest point
+wheel_width: 0.065         # m  tyre width, ruler, 2026-12-20

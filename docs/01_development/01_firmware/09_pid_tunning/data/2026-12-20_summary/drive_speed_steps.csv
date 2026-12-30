@@ -1,0 +1,5 @@
+condition,local_time,v_target_mps,duration_s,v_mean_late_half,v_std_late_half,v_err_late_half,u_d_mean_late_half,u_d_max,params
+02_wheels_up,06:35:43.062,0.200,3.98,0.231,0.114,0.031,0.131,0.213,dkp 0.2 dki 0.2 dkff 0.5 dff 0.06 dacc 0.5 dcap 0.30
+02_wheels_up,06:35:48.477,0.400,3.98,0.407,0.195,0.007,0.223,0.300,dkp 0.2 dki 0.2 dkff 0.5 dff 0.06 dacc 0.5 dcap 0.30
+02_wheels_up,06:35:53.993,0.600,3.98,0.589,0.234,-0.011,0.300,0.300,dkp 0.2 dki 0.2 dkff 0.5 dff 0.06 dacc 0.5 dcap 0.30
+02_wheels_up,06:35:59.513,-0.300,3.98,-0.361,0.135,-0.061,-0.160,0.272,dkp 0.2 dki 0.2 dkff 0.5 dff 0.06 dacc 0.5 dcap 0.30

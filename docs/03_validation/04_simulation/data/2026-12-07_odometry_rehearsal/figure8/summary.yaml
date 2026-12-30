@@ -1,0 +1,39 @@
+date: '2026-12-07T15:44:13'
+commit: 20357e7
+course: test_track.yaml
+path: figure8
+vehicle: 2
+planner_radius_m: 2.26
+path_length_m: 28.399
+laps_asked: 1.0
+completed: true
+driven_m: 28.399
+sim_time_s: 57.11
+speed_cmd_m_s: 0.5
+max_cross_track_m: 0.124
+min_wall_gap_m: 0.507
+tightest_pose:
+- 2.078
+- -2.996
+- 3.063
+footprint:
+- - 0.76
+  - 0.28
+- - 0.76
+  - -0.28
+- - -0.23
+  - -0.28
+- - -0.23
+  - 0.28
+wheel_odometry:
+  distance_m: 28.278
+  position_error_m: 0.6092
+  drift_pct: 2.154
+  heading_error_deg: 0.004
+  max_heading_error_deg: 7.118
+ekf_odometry:
+  distance_m: 28.278
+  position_error_m: 0.0064
+  drift_pct: 0.023
+  heading_error_deg: 0.002
+  max_heading_error_deg: 0.337

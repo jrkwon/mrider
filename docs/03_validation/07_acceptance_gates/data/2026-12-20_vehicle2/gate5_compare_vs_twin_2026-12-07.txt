@@ -1,0 +1,21 @@
+gate5_real_inventory_3.yaml: 2 controllers, 1 hardware, 11 nodes, 23 topics
+teleop stack is up: controllers and hardware active, topics present
+hardware plugin              MittSystem: gz_ros2_control/GazeboSimSystem -> mitt_hardware/MittSystem
+clock                        /ackermann_steering_controller use_sim_time: True -> False
+clock                        /controller_manager use_sim_time: True -> False
+clock                        /twist_mux use_sim_time: True -> False
+ROS domain                   domain 0 (localhost 1) -> 12 (localhost 0)
+hardware plugin              node /gz_ros2_control: twin only
+sensor data                  node /ros_gz_bridge: twin only
+UNEXPECTED                   node /mitt_dbw: vehicle only
+hardware plugin              node /mitt_hardware: vehicle only
+sensor data                  node /rplidar: vehicle only
+UNEXPECTED                   node /zero_sign_filter: vehicle only
+sensor data                  topic /camera/camera_info: twin only
+sensor data                  topic /camera/image_raw: twin only
+clock                        topic /clock: twin only
+UNEXPECTED                   topic /cmd_vel_mux: vehicle only
+sensor data                  topic /mitt/dbw/command: vehicle only
+sensor data                  topic /mitt/dbw/status: vehicle only
+17 differences, 3 unexpected
+[ros2run]: Process exited with failure 1

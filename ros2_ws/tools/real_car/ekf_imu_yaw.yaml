@@ -1,0 +1,15 @@
+# Loaded AFTER mitt_localization/config/ekf_indoor.yaml by mitt_real.sh (role ekf).
+#
+# Yaw from the IMU only: the wheel yaw rate (odom0 vyaw) is switched off, vx and vy stay.
+# Why (vehicle 2, 2026-12-20): the controller's yaw rate comes from the steering pot, whose zero
+# is ~2 deg off until it is recalibrated. Over one 35 m loop the wheel odometry alone turned
+# -86.5 deg while the IMU read -0.1 deg, and the map smeared where the two disagreed.
+# Drop this file (MITT_EKF_IMU_YAW=0) once the pot is recalibrated.
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: false
+    odom0_config: [false, false, false,   # x, y, z
+                   false, false, false,   # roll, pitch, yaw
+                   true,  true,  false,   # vx, vy, vz
+                   false, false, false,   # vroll, vpitch, vyaw  <- vyaw off
+                   false, false, false]   # ax, ay, az

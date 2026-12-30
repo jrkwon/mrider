@@ -1,0 +1,4 @@
+# firmware/mitt_dbw C++ style (06 §2): Google style, 100 columns.
+#   find include src test/host \( -name '*.h' -o -name '*.cpp' \) | xargs clang-format -i
+BasedOnStyle: Google
+ColumnLimit: 100

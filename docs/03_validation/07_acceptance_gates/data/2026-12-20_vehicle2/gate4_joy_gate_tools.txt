@@ -1,0 +1,5 @@
+drive: 7 stick steps, 7 with wheel motion within 1.0 s, 0 without
+   latency median 2 ms, p95 4 ms, min 0, max 4 ms
+steer: 7 stick steps, 7 with wheel motion within 1.0 s, 0 without
+   latency median 253 ms, p95 320 ms, min 243, max 340 ms
+GATE 4 (F710 -> wheel motion, p95 <= 100 ms, drive axis): PASS  (n 7)

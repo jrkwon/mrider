@@ -1,0 +1,50 @@
+# Loop course for the twin - an ARBITRARY layout until the real test hallway is chosen.
+#
+# A corridor ring around a block: the shape that lets a car that cannot turn on the spot close
+# a hallway loop (software.md section 8: a >= 30 m loop for slam_toolbox). When the real hallway
+# is measured, replace these numbers with it and regenerate the world and the map:
+#
+#   ros2 run mitt_bench make_course ros2_ws/src/mitt_sim/config/courses/loop_course.yaml \
+#       --sdf ros2_ws/src/mitt_sim/worlds/loop_course.sdf \
+#       --map ros2_ws/src/mitt_sim/config/courses/loop_course_map
+#
+# It also checks the course for a vehicle (default 2): the centreline loop with corners at that
+# vehicle's Nav2 planner radius, and the gap between its footprint and the walls along it.
+# mitt_bench's tests run the same check, and fail while the world or map is out of date.
+#
+# All lengths in metres, world frame. "at" is a position along the wall's own axis
+# (x for bottom/top walls, y for left/right walls).
+
+name: loop_course              # Gazebo world name: ground truth on /world/loop_course/dynamic_pose/info
+
+outer:                         # the INNER faces of the outer walls
+  x_min: -8.0
+  x_max: 8.0
+  y_min: -1.25
+  y_max: 7.75
+corridor_width: 2.5            # all four sides; the block in the middle is what is left
+wall_height: 2.0               # vehicle 2's LiDAR scans at 0.59 m, its camera sits at 0.51 m
+wall_thickness: 0.15
+
+start: {x: 0.0, y: 0.0, yaw: 0.0}   # sim.launch.py's default spawn: bottom corridor centreline, heading +x
+
+# Door recesses and bays cut into a wall. Laid out unevenly on purpose: four identical corridors
+# would look the same to scan matching, and a loop is closed by recognising where you are.
+alcoves:
+  - {wall: outer_bottom, at: -4.5, width: 1.0, depth: 0.4}
+  - {wall: outer_bottom, at: 3.0, width: 1.8, depth: 0.8}
+  - {wall: outer_right, at: 4.5, width: 1.0, depth: 0.4}
+  - {wall: outer_top, at: 5.0, width: 1.0, depth: 0.4}
+  - {wall: outer_top, at: 1.0, width: 1.0, depth: 0.4}
+  - {wall: outer_top, at: -5.0, width: 2.5, depth: 1.2}
+  - {wall: inner_bottom, at: -1.5, width: 1.0, depth: 0.3}
+  - {wall: inner_top, at: 3.5, width: 1.2, depth: 0.3}
+  - {wall: inner_right, at: 3.0, width: 1.0, depth: 0.3}
+
+# Square pillars standing against a wall, on the straights only: a corner is where the
+# clearance is smallest already.
+pillars:
+  - {wall: outer_bottom, at: -1.5, size: 0.3}
+  - {wall: outer_right, at: 3.5, size: 0.3}
+  - {wall: inner_top, at: -2.0, size: 0.3}
+  - {wall: outer_left, at: 4.0, size: 0.3}

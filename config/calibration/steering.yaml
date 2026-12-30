@@ -1,0 +1,40 @@
+# Steering zero and scale, vehicle 2 (docs/design/calibration.md §1, §7).
+#
+# RECORD ONLY. The firmware applies theta = k (raw - c0) before publishing
+# DbwStatus.steering_angle (calibration.md §1.2); c_L, c_R and k are compiled into
+# firmware/mitt_dbw/include/config/vehicle_config.h, c0 is saved on the Teensy by the zero
+# service. Nothing on the laptop reads this file: mitt_hardware passes the commanded angle
+# through and the firmware enforces the target limits (FAULT_AT_LIMIT).
+#
+# Values of the 2026-12-20 13:56 re-measurement after the pot mount was re-fixed (left and right
+# lock, then the zero service). The same c_L, c_R and k are in vehicle_config.h on
+# firmware/steer-drive 1af2909. When they change, update
+# vehicle_config.h and this file together and write the new firmware commit below.
+
+vehicle: 2
+date: "2026-12-20"
+operator: "team 2"
+vehicle_serial: "vehicle 2"
+firmware_commit: "1af2909"   # firmware/steer-drive, uploaded 2026-12-20 13:58
+software_commit: null
+
+sensor: "pot, front-right kingpin, pin 18 (A4)"   # [POLICY] 2026-12-19, replaces the AS5600
+angle_reported: "front right road wheel, rad, + left"
+
+c0: 3503                    # zero service, 2026-12-20 14:08, right front wheel checked parallel to the body
+                            # (a first zero at 3421 with a ruler across both front wheels was 6 deg off)
+c_left: 3709                # raw at full left lock, 1 s median held pushed, 2026-12-20 13:56
+c_right: 3223               # raw at full right lock, 1 s median held pushed, 2026-12-20 13:56
+k_deg_per_count: 0.07403    # (theta_left - theta_right) / (c_left - c_right) = 35.98 / 486
+
+# PLACEHOLDER end angles of the front right wheel (lines along the wheel and trigonometry,
+# 2026-11-28, vehicle2.yaml), not an angle gauge. TODO [MEASURE] calibration.md §1.2.
+theta_left_deg: 15.52
+theta_right_deg: -20.46
+
+# With c0 = 3503: k (c - c0) at each lock, and the firmware target limits 1.5 deg inside them.
+# (The end angles fit c0 = 3499.)
+end_deg_at_c0: [15.251, -20.729]
+target_limit_deg: [13.75, -19.23]
+
+residual_max_deg: null      # calibration.md §1.4 verification, not done

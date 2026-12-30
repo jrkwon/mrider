@@ -1,0 +1,46 @@
+date: '2026-12-20'
+commit: 1c411d1
+vehicle: '2'
+course: basement_demo_run1.yaml
+map: basement_demo_map.yaml
+planner_radius_m: 2.26
+goal_checker:
+  xy_goal_tolerance: 0.6
+  yaw_goal_tolerance: 0.6
+  speed_cap_m_s: 0.25
+ekf_params: ekf_gyro_yaw.yaml
+localization_restarts: 0
+goals_sent: 1
+goals_succeeded: 0
+passed: false
+reasons:
+- 'run 1 goal: ABORTED'
+legs:
+- goal: run 1 goal
+  target:
+  - 1.721
+  - 0.121
+  - -176.9
+  status: ABORTED
+  recoveries: 17
+  time_s: 91.7
+  driven_m: 13.01
+  reversed_m: 4.57
+  stop:
+  - 13.053
+  - -0.762
+  - -84.7
+  goal_error_m: 11.366
+  closest_m: 11.308
+  goal_yaw_error_deg: 92.2
+  min_wall_gap_m: 0.001
+  tightest_pose:
+  - 13.039
+  - -0.754
+  - -1.454
+  at_result:
+    goal_error_m: 11.366
+    goal_yaw_error_deg: 92.2
+  localization_error_m:
+    end: 0.218
+    max: 0.219

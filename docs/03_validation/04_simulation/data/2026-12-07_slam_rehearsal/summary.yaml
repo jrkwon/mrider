@@ -1,0 +1,24 @@
+date: '2026-12-07T15:23:46'
+commit: 75b0b23
+vehicle: '2'
+course: loop_course.yaml
+loop_length_m: 36.12
+driven_m: 43.36
+drive_completed: true
+map_loads_in_map_server: true
+slam_wall_cells: 3141
+wall_to_surface_m:
+  median: 0.015
+  p95: 0.065
+  max: 0.065
+within_10cm_pct: 100.0
+slam_pose_error:
+  samples: 1917
+  position_m:
+    median: 0.014
+    max: 0.036
+    end: 0.02
+  heading_deg:
+    median: 0.01
+    max: 0.39
+    end: 0.0

@@ -130,14 +130,14 @@ commanding anything yet.
 
 | Observation | Units | Reference | Yours | Why that reference |
 |---|---|---|---|---|
-| Drive direction in DBW matches STOCK forward | — | **must match** | | A mismatch is the crossed drive tap in step 4; fix the wire |
-| Which net the driver's `+` feeds for forward | — | — *(per vehicle)* | | Record it so a re-wire can be rebuilt the same way |
-| Steering hunting at rest | — | **none** *(target)* | | Sustained hunting at rest fails bring-up Stage 1 |
-| Left/right travel symmetry | ° | **0** *(ideal)* | | Real asymmetry is expected and must reach the Ackermann config, not be averaged away |
-| Steering dead-band around center | ° | — *(not measured on #1)* | | Large dead-band is a slipped coupler, not a gain problem |
-| Minimum throttle that produces motion | % | — *(not measured on #1)* | | Sets the creep speed every later test walks beside |
-| Logic rail minimum under steer-and-drive load | V | ≈ at rest | | Same two-rail criterion as [03 §3.8](03-electrical.md#38-first-power-on-of-the-traction-rail) |
-| Odometry error over measured distance | % | **≤ 2** *(acceptance)* | | [06 §odometry calibration](06-bench-test.md) verification drive |
+| Drive direction in DBW matches STOCK forward | — | **must match** | *Cannot compare*: stock ECU destroyed 2026-12-13. DBW forward = car forward, ticks increase | A mismatch is the crossed drive tap in step 4; fix the wire |
+| Which net the driver's `+` feeds for forward | — | — *(per vehicle)* | *Not recorded* | Record it so a re-wire can be rebuilt the same way |
+| Steering hunting at rest | — | **none** *(target)* | **None**: swing at rest ≤ 0.22° wheels off (`6f167bb`) | Sustained hunting at rest fails bring-up Stage 1 |
+| Left/right travel symmetry | ° | **0** *(ideal)* | **4.94** (15.52° left vs 20.46° right, front right wheel); `vehicle2.yaml` takes only 15.52 | Real asymmetry is expected and must reach the Ackermann config, not be averaged away |
+| Steering dead-band around center | ° | — *(not measured on #1)* | *Not measured mechanically*; firmware deadband 0.5° | Large dead-band is a slipped coupler, not a gain problem |
+| Minimum throttle that produces motion | % | — *(not measured on #1)* | **8.8 / 7.0** (effort 0.088 forward / 0.070 reverse on the floor, `6f167bb`) | Sets the creep speed every later test walks beside |
+| Logic rail minimum under steer-and-drive load | V | ≈ at rest | *Not measured* | Same two-rail criterion as [03 §3.8](03-electrical.md#38-first-power-on-of-the-traction-rail) |
+| Odometry error over measured distance | % | **≤ 2** *(acceptance)* | **4.17 / 1.30 / 3.96** over 20 m (1 of 3 ≤ 2) | [06 §odometry calibration](06-bench-test.md) verification drive |
 
 ## 7.5 Phase 2 — E-stop under motion
 
@@ -156,9 +156,13 @@ acceptance criterion is the behavior column and the note below, not a reference 
 
 | Trial | Condition | Speed (m/s) | Coast-down distance (m) | Hand-steer force at rim (N) | Behavior |
 |---|---|---|---|---|---|
-| 1 | straight | *(measure)* | *(measure)* | *(measure)* | *(record)* |
-| 2 | mid-left-turn | *(measure)* | *(measure)* | *(measure)* | *(record)* |
-| 3 | mid-right-turn | *(measure)* | *(measure)* | *(measure)* | *(record)* |
+| 1 | straight | *not done* | *not measured* | *not measured* | *not done* |
+| 2 | mid-left-turn | *not done* | *not measured* | *not measured* | *not done* |
+| 3 | mid-right-turn | *not done* | *not measured* | *not measured* | *not done* |
+
+> **Vehicle 2 (2026-12-21): Phase 2 was not done, so there is no coast-down distance.** Autonomy on 2026-12-20 ran with a
+> 0.25 m/s speed cap instead. Without the stock ECU, a coil drop leaves the motors unconnected, so the car coasts
+> ([report §4.3](../course/reports/vehicle2.md#43-ecu)).
 
 Log these in the bring-up records per
 [safety.md §4.4](../design/safety.md#44-test-procedure-freewheel-on-power-loss) step 4. The
@@ -300,11 +304,17 @@ wheels-off after any gain change.
 - [ ] Smooth RC steering and throttle at walking pace, no hunting under load
 - [ ] E-stop-under-motion tested ≥3× (straight, both turn directions); coast-down recorded
 - [ ] Coast-down distance logged in bring-up records and used to size the step-8 test area
-- [ ] Joystick teleop working with a dead-man gate and a software speed cap
+- [x] Joystick teleop working with a dead-man gate and a software speed cap
 - [ ] All four authority levels verified under motion, in priority order
 - [ ] Command loss, RC loss, and USB loss each verified while moving
-- [ ] Final PID gains recorded; steering sweep re-verified after tuning
-- [ ] Odometry error under real motion recorded
+- [x] Final PID gains recorded; steering sweep re-verified after tuning
+- [x] Odometry error under real motion recorded
+
+> **Vehicle 2 (2026-12-21):** the stock remote cannot drive the vehicle (ECU destroyed). RC and F710 teleop drove on the floor at
+> walking pace on 2026-12-20; F710 needs LB held, speed capped at 0.25 m/s by `mitt_real.sh`. **E-stop under motion, coast-down,
+> the four authority levels and the loss tests while moving were not done**; USB loss happened once in motion (→ `ESTOP`).
+> Gains: steering kp 4, kd 0.15, friction feed-forward 0.12; drive kff 0.3, kp 0.1, ki 0.5 (`6f167bb`); steering sweep and
+> floor steps after tuning in the same commit. Joystick → wheel p95 198 ms. [Validation report](validation-report.md).
 
 ---
 

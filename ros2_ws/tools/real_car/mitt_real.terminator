@@ -1,0 +1,119 @@
+# Terminator layout for mitt_real.sh. Do not start it directly: `mitt_real.sh up` replaces
+# @MITT_REAL_SH@ with the script's absolute path and @MITT_ENV@ with "MAP=<map.yaml> " (or nothing), writes the result to
+# $XDG_RUNTIME_DIR/mitt_real_terminator.conf and runs `terminator -g <that file> -l mitt_real`.
+# Pane 8 runs role bag; MITT_BAG=0 (default of mitt_real.sh demo and mitt_demo.sh) makes it status, MITT_BAG=auto autobag.
+# To keep it, copy that rendered file's [layouts] section into ~/.config/terminator/config.
+#
+#   | 1 agent  | 4 map    | 9 overlay|
+#   | 2 stack  | 5 nav2   | 8 bag    |
+#   | 3 ekf    | 6 limits | 7 rviz   |
+#
+# Every pane waits for what it needs (see mitt_real.sh), so all nine start together. When a role
+# ends (Ctrl-C), the pane drops to a plain shell instead of closing.
+[global_config]
+  suppress_multiple_term_dialog = True
+[keybindings]
+[profiles]
+  [[default]]
+    scrollback_lines = 20000
+[layouts]
+  [[mitt_real]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+      size = 1800, 1000
+    [[[cols]]]
+      type = HPaned
+      parent = window0
+      order = 0
+      ratio = 0.333
+    [[[col0]]]
+      type = VPaned
+      parent = cols
+      order = 0
+      ratio = 0.333
+    [[[agent]]]
+      type = Terminal
+      parent = col0
+      order = 0
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ agent; exec bash'
+    [[[col0_rest]]]
+      type = VPaned
+      parent = col0
+      order = 1
+      ratio = 0.5
+    [[[stack]]]
+      type = Terminal
+      parent = col0_rest
+      order = 0
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ stack; exec bash'
+    [[[ekf]]]
+      type = Terminal
+      parent = col0_rest
+      order = 1
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ ekf; exec bash'
+    [[[cols_rest]]]
+      type = HPaned
+      parent = cols
+      order = 1
+      ratio = 0.5
+    [[[col1]]]
+      type = VPaned
+      parent = cols_rest
+      order = 0
+      ratio = 0.333
+    [[[slam]]]
+      type = Terminal
+      parent = col1
+      order = 0
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ map; exec bash'
+    [[[col1_rest]]]
+      type = VPaned
+      parent = col1
+      order = 1
+      ratio = 0.5
+    [[[nav2]]]
+      type = Terminal
+      parent = col1_rest
+      order = 0
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ nav2; exec bash'
+    [[[limits]]]
+      type = Terminal
+      parent = col1_rest
+      order = 1
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ limits; exec bash'
+    [[[col2]]]
+      type = VPaned
+      parent = cols_rest
+      order = 1
+      ratio = 0.333
+    [[[status]]]
+      type = Terminal
+      parent = col2
+      order = 0
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ overlay; exec bash'
+    [[[col2_rest]]]
+      type = VPaned
+      parent = col2
+      order = 1
+      ratio = 0.5
+    [[[bag]]]
+      type = Terminal
+      parent = col2_rest
+      order = 0
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ bag; exec bash'
+    [[[rviz]]]
+      type = Terminal
+      parent = col2_rest
+      order = 1
+      profile = default
+      command = bash -c '@MITT_ENV@@MITT_REAL_SH@ rviz; exec bash'
+[plugins]

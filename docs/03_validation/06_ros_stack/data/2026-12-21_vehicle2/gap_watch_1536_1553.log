@@ -1,0 +1,127 @@
+15:36:39.794 watch started
+15:36:39.950 mode 0 faults 2 speed 0.00 | cmd None
+15:36:50.295 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:37:09.966 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:37:11.050 COMMAND GAP arrival 1.63 s, sender stamps 0.01 s, load 2.1
+15:37:11.055 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:37:40.833 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:37:41.921 COMMAND GAP arrival 1.60 s, sender stamps 0.01 s, load 2.6
+15:37:41.926 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:37:51.070 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.00
+15:37:53.790 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.00
+15:37:57.383 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.00
+15:37:58.345 mode 2 faults 0 speed 0.00 | cmd v 0.00 st -0.00
+15:38:00.524 COMMAND GAP arrival 0.33 s, sender stamps 0.01 s, load 4.6
+15:38:00.586 mode 2 faults 4 speed 0.18 | cmd v 0.00 st -0.39
+15:38:10.718 mode 1 faults 4 speed 0.00 | cmd v 0.00 st -0.39
+15:38:10.723 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.33
+15:38:11.211 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.07
+15:38:11.116 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:38:11.538 mode 1 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:38:12.580 COMMAND GAP arrival 1.55 s, sender stamps 0.01 s, load 4.4
+15:38:12.584 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:38:24.645 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:38:27.224 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:38:28.608 mode 2 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:38:43.333 mode 2 faults 4 speed 0.18 | cmd v 0.15 st -0.39
+15:38:42.297 mode 0 faults 6 speed 0.27 | cmd v 0.15 st -0.39
+15:38:42.301 mode 0 faults 2 speed 0.27 | cmd v 0.15 st -0.39
+15:38:43.351 COMMAND GAP arrival 1.56 s, sender stamps 0.01 s, load 4.3
+15:38:43.356 mode 0 faults 0 speed 0.00 | cmd v 0.00 st 0.02
+15:39:13.222 mode 0 faults 2 speed 0.00 | cmd v 0.00 st 0.02
+15:39:14.261 COMMAND GAP arrival 1.59 s, sender stamps 0.01 s, load 3.4
+15:39:14.267 mode 0 faults 0 speed 0.00 | cmd v 0.00 st 0.02
+15:39:44.088 mode 0 faults 2 speed 0.00 | cmd v 0.00 st 0.02
+15:39:45.211 COMMAND GAP arrival 1.67 s, sender stamps 0.01 s, load 3.2
+15:39:45.217 mode 0 faults 0 speed 0.00 | cmd v 0.00 st 0.02
+15:40:29.542 mode 0 faults 2 speed 0.00 | cmd v 0.00 st 0.01
+15:40:31.261 COMMAND GAP arrival 2.25 s, sender stamps 0.01 s, load 4.0
+15:40:31.266 mode 0 faults 0 speed 0.00 | cmd v 0.00 st 0.01
+15:40:42.309 mode 1 faults 0 speed 0.00 | cmd v 0.00 st 0.02
+15:40:44.308 mode 2 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:40:53.811 mode 2 faults 4 speed -0.27 | cmd v -0.22 st -0.34
+15:40:54.061 mode 2 faults 0 speed -0.27 | cmd v -0.13 st -0.10
+15:40:54.161 mode 2 faults 4 speed -0.35 | cmd v 0.02 st -0.39
+15:40:55.120 mode 2 faults 0 speed 0.18 | cmd v 0.20 st -0.19
+15:40:56.302 mode 2 faults 4 speed 0.27 | cmd v 0.15 st -0.39
+15:40:59.231 mode 2 faults 0 speed 0.18 | cmd v 0.11 st -0.29
+15:40:59.332 mode 2 faults 4 speed 0.18 | cmd v -0.04 st -0.39
+15:40:59.931 mode 2 faults 0 speed -0.35 | cmd v -0.23 st -0.33
+15:41:01.054 mode 2 faults 4 speed 0.18 | cmd v 0.15 st -0.39
+15:41:01.382 mode 2 faults 0 speed 0.27 | cmd v -0.05 st 0.39
+15:41:00.485 mode 0 faults 2 speed -0.27 | cmd v -0.15 st 0.36
+15:41:01.511 COMMAND GAP arrival 1.53 s, sender stamps 0.01 s, load 3.1
+15:41:01.517 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:41:31.170 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:41:32.220 COMMAND GAP arrival 1.57 s, sender stamps 0.01 s, load 2.9
+15:41:32.226 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:42:02.023 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:42:03.021 COMMAND GAP arrival 1.55 s, sender stamps 0.01 s, load 2.4
+15:42:03.026 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:42:32.878 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:42:33.911 COMMAND GAP arrival 1.58 s, sender stamps 0.01 s, load 2.1
+15:42:33.915 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:43:03.783 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:43:04.831 COMMAND GAP arrival 1.59 s, sender stamps 0.01 s, load 1.6
+15:43:04.837 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:48:42.777 STATUS GAP arrival 246.84 s, sender stamps 248.23 s, load 4.6
+15:48:42.777 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.01
+15:48:43.257 COMMAND GAP arrival 151.89 s, sender stamps 151.90 s, load 4.6
+15:48:43.261 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:49:26.082 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:49:27.440 mode 2 faults 0 speed -0.09 | cmd v 0.00 st 0.01
+15:49:59.369 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:49:59.676 mode 0 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:50:04.937 mode 1 faults 0 speed 0.00 | cmd v 0.00 st -0.01
+15:50:05.945 mode 2 faults 0 speed 0.00 | cmd v 0.00 st 0.01
+15:50:41.027 mode 2 faults 4 speed 0.27 | cmd v 0.21 st -0.35
+15:50:41.517 mode 2 faults 0 speed 0.27 | cmd v 0.11 st -0.12
+15:50:41.613 mode 2 faults 4 speed 0.27 | cmd v -0.04 st -0.39
+15:50:41.666 mode 2 faults 0 speed 0.18 | cmd v 0.04 st 0.39
+15:50:42.247 mode 2 faults 4 speed 0.09 | cmd v 0.15 st -0.39
+15:50:42.665 mode 2 faults 0 speed 0.18 | cmd v -0.05 st -0.13
+15:50:42.717 mode 2 faults 4 speed 0.18 | cmd v 0.03 st -0.39
+15:50:43.615 mode 2 faults 0 speed 0.18 | cmd v 0.00 st 0.39
+15:50:43.667 mode 2 faults 4 speed 0.18 | cmd v 0.05 st -0.39
+15:50:44.666 mode 2 faults 0 speed 0.18 | cmd v 0.00 st 0.39
+15:50:44.714 mode 2 faults 4 speed 0.18 | cmd v -0.05 st -0.39
+15:50:44.767 mode 2 faults 0 speed 0.18 | cmd v 0.03 st 0.39
+15:50:44.815 mode 2 faults 4 speed 0.18 | cmd v 0.08 st -0.39
+15:50:46.764 mode 2 faults 0 speed 0.18 | cmd v -0.05 st 0.39
+15:50:49.173 mode 2 faults 4 speed -0.09 | cmd v -0.15 st -0.39
+15:50:49.178 mode 2 faults 0 speed -0.09 | cmd v -0.15 st -0.39
+15:50:49.192 mode 2 faults 4 speed -0.09 | cmd v -0.15 st -0.39
+15:50:49.466 mode 2 faults 0 speed -0.27 | cmd v 0.00 st 0.39
+15:50:49.514 mode 2 faults 4 speed -0.27 | cmd v 0.05 st -0.39
+15:50:51.914 mode 2 faults 0 speed 0.18 | cmd v -0.05 st 0.39
+15:50:53.719 mode 2 faults 4 speed -0.27 | cmd v -0.15 st 0.39
+15:50:53.915 mode 2 faults 0 speed -0.18 | cmd v 0.00 st -0.39
+15:50:54.679 mode 2 faults 4 speed 0.27 | cmd v 0.15 st -0.39
+15:50:57.069 mode 2 faults 0 speed 0.09 | cmd v -0.05 st 0.39
+15:50:57.827 mode 2 faults 4 speed -0.27 | cmd v -0.19 st 0.30
+15:50:57.967 mode 2 faults 0 speed -0.27 | cmd v 0.04 st -0.39
+15:50:58.768 mode 2 faults 4 speed 0.18 | cmd v 0.15 st -0.39
+15:51:00.064 mode 2 faults 0 speed 0.18 | cmd v 0.25 st -0.24
+15:51:00.827 mode 2 faults 4 speed 0.18 | cmd v 0.21 st -0.35
+15:51:02.114 mode 2 faults 0 speed 0.09 | cmd v 0.08 st -0.17
+15:51:02.215 mode 2 faults 4 speed 0.18 | cmd v -0.07 st -0.39
+15:51:02.363 mode 2 faults 0 speed 0.09 | cmd v -0.22 st -0.32
+15:51:03.141 mode 2 faults 4 speed -0.18 | cmd v 0.15 st -0.34
+15:51:04.163 mode 2 faults 0 speed 0.27 | cmd v 0.25 st -0.15
+15:51:34.600 mode 1 faults 0 speed 0.00 | cmd v 0.00 st 0.00
+15:52:49.566 mode 0 faults 0 speed 0.00 | cmd v 0.00 st 0.00
+15:53:11.920 mode 0 faults 2 speed 0.00 | cmd v 0.00 st -0.00
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/919439890525/scratchpad/watch.py", line 25, in <module>
+    log('watch started'); rclpy.spin(n)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 620, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt

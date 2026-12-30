@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-19T23:00:48",
+  "firmware_commit": "9f42e42-dirty(bench)",
+  "sketch": "firmware/bench pot_check",
+  "kingpin": "right",
+  "port": "/dev/ttyACM0",
+  "c0": 3461,
+  "c_L": 3714,
+  "c_R": 3189,
+  "hold_spread": {
+    "r": 2,
+    "l": 8,
+    "c": 2
+  },
+  "theta_L_deg": 15.52,
+  "theta_R_deg": -20.46,
+  "theta_source": "vehicle 2 front-right placeholder (right kingpin)",
+  "span": 525,
+  "k": 0.06853333333333333,
+  "pot_deg_full_scale": 280.71253333333334,
+  "k_left": 0.06134387351778656,
+  "k_right": 0.07522058823529412,
+  "linearity": 0.20248124587802868,
+  "theta_left_fit": 17.338933333333333,
+  "theta_right_fit": -18.641066666666667,
+  "zero_offset_deg": -0.6510666666666667,
+  "warnings": [
+    "left/right k differ 20.2 %: R2 still on, a bent pot curve, or end angles that do not belong to this kingpin"
+  ]
+}

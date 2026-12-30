@@ -1,0 +1,43 @@
+date: '2026-12-20'
+commit: b56eff5
+vehicle: '2'
+course: basement_demo.yaml
+map: basement_demo_map.yaml
+planner_radius_m: 2.26
+goal_checker:
+  xy_goal_tolerance: 0.6
+  yaw_goal_tolerance: 0.6
+localization_restarts: 0
+goals_sent: 1
+goals_succeeded: 1
+passed: true
+reasons: []
+legs:
+- goal: real demo goal
+  target:
+  - 14.27
+  - 2.19
+  - 0.0
+  status: SUCCEEDED
+  recoveries: 0
+  time_s: 19.0
+  driven_m: 9.59
+  reversed_m: 0.0
+  stop:
+  - 14.48
+  - 2.119
+  - 31.6
+  goal_error_m: 0.221
+  closest_m: 0.174
+  goal_yaw_error_deg: 31.6
+  min_wall_gap_m: 0.457
+  tightest_pose:
+  - 12.931
+  - 0.677
+  - 0.656
+  at_result:
+    goal_error_m: 0.21
+    goal_yaw_error_deg: 32.1
+  localization_error_m:
+    end: 0.066
+    max: 0.151

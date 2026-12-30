@@ -1,0 +1,88 @@
+label: vehicle2
+date: '2026-11-29T11:26:45'
+commit: 535cbfa
+drive:
+  speed: 0.5
+  yaw_rate: 2.0
+  circle_s: 30.0
+  steps: 10
+twin_geometry:
+  wheelbase: 0.535
+  track_width: 0.44
+  wheel_radius: 0.102
+  steer_limit_deg: 15.52
+  steer_rate_limit: 1.0
+measured:
+  circles:
+    left:
+      steer_left_joint_deg: 15.52
+      steer_right_joint_deg: 15.5119
+      steer_bicycle_deg: 15.516
+      radius_from_steering_m: 1.9271
+      radius_truth_m: 2.0758
+      radius_odom_m: 1.9038
+    right:
+      steer_left_joint_deg: -15.52
+      steer_right_joint_deg: -15.5095
+      steer_bicycle_deg: -15.5147
+      radius_from_steering_m: 1.9272
+      radius_truth_m: 2.0758
+      radius_odom_m: 1.9037
+  radius_source: gazebo ground truth
+  steer_rate_rad_s:
+    median: 1.0
+    samples: 12
+  latency_ms:
+    p50: 20.0
+    p95: 20.0
+    samples: 12
+vehicle:
+  real_wheelbase: 0.535
+  real_radius_left: 2.15
+  real_radius_right: 2.085
+  real_steer_deg: 15.52
+  real_steer_rate: null
+  real_latency_p95_ms: null
+comparison:
+- quantity: wheelbase [m]
+  twin: 0.535
+  vehicle: 0.535
+  vehicle_source: measured
+  diff_pct: 0.0
+  verdict: within 10%
+- quantity: radius left [m]
+  twin: 2.0758
+  vehicle: 2.15
+  vehicle_source: measured
+  diff_pct: -3.4504
+  verdict: within 10%
+- quantity: radius right [m]
+  twin: 2.0758
+  vehicle: 2.085
+  vehicle_source: measured
+  diff_pct: -0.4434
+  verdict: within 10%
+- quantity: steering left [deg]
+  twin: 15.516
+  vehicle: 15.52
+  vehicle_source: measured
+  diff_pct: -0.026
+  verdict: within 10%
+- quantity: steering right [deg]
+  twin: 15.5147
+  vehicle: 15.52
+  vehicle_source: measured
+  diff_pct: -0.0339
+  verdict: within 10%
+- quantity: steering rate [rad/s]
+  twin: 1.0
+  vehicle: null
+  vehicle_source: null
+  diff_pct: null
+  verdict: vehicle not measured
+- quantity: latency p95 [ms]
+  twin: 20.0
+  vehicle: null
+  vehicle_source: null
+  diff_pct: null
+  verdict: vehicle not measured

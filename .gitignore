@@ -30,6 +30,9 @@ ros2_ws/install/
 ros2_ws/log/
 # Upstream source cloned for the Harmonic build, not vendored
 ros2_ws/src/gz_ros2_control/
+# Slamtec rplidar_ros (ros2 branch) built from source: apt 2.1.4 crashes on LiDAR firmware 1.20
+# (docs/02_guide/05_sensors/01_lidar_camera_guide.md)
+ros2_ws/src/rplidar_ros/
 
 # Student bundle export (scripts/export_student_bundle.sh)
 /dist/
@@ -68,3 +71,4 @@ docs/images/.system-overview.gv
 
 # pytest
 .pytest_cache/
+.vscode/

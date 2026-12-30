@@ -60,7 +60,8 @@ def generate_launch_description():
                 "launch", "ekf.launch.py",
             ])
         ]),
-        launch_arguments={"use_sim_time": use_sim_time}.items(),
+        launch_arguments={"use_sim_time": use_sim_time,
+                          "ekf_params": LaunchConfiguration("ekf_params")}.items(),
         condition=IfCondition(LaunchConfiguration("ekf")),
     )
 
@@ -87,6 +88,9 @@ def generate_launch_description():
             "map",
             description="Absolute path to the map .yaml saved by "
                         "`ros2 run nav2_map_server map_saver_cli -f <name>`."),
+        DeclareLaunchArgument(
+            "ekf_params", default_value="",
+            description="Optional extra EKF parameter file, passed to ekf.launch.py."),
         DeclareLaunchArgument(
             "ekf", default_value="true",
             description="Start the EKF. Set false only if one is already "

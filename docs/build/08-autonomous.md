@@ -82,15 +82,19 @@ ros2 run nav2_map_server map_saver_cli -f config/maps/test_course
 
 | Item | Reference | Yours | Why that reference |
 |---|---|---|---|
-| Course dimensions | — *(your course)* | m × m | Decides which goals are reachable: a turn needs more than twice the turning radius of clear floor |
-| Map resolution | **0.05 m/cell** *(fixed)* | | Changing it invalidates the costmap tuning that follows |
-| `max_laser_range` used | — *(your LiDAR)* | m | Record it: a map made at a different range will not localize the same |
-| Loop-closure error at start point | — *(gate: the map closes)* | m | Doubled walls mean drift or bad extrinsics, not a tuning problem |
-| Mapping run duration | — *(your run)* | | |
-| Artifact | `config/maps/test_course.{pgm,yaml}` | | |
+| Course dimensions | — *(your course)* | Basement, not the lobby: corridor ≈ 15 × 2.75 m ending in a room ≈ 7.7 × 9.4 m (no loop) | Decides which goals are reachable: a turn needs more than twice the turning radius of clear floor |
+| Map resolution | **0.05 m/cell** *(fixed)* | 0.05 | Changing it invalidates the costmap tuning that follows |
+| `max_laser_range` used | — *(your LiDAR)* | 12 m (lobby attempt 2: 16 m); `min_laser_range` 0.6 m | Record it: a map made at a different range will not localize the same |
+| Loop-closure error at start point | — *(gate: the map closes)* | *No loop in the basement map.* Lobby: 19 m / 24.6° and 18.5 m / −76° — failed | Doubled walls mean drift or bad extrinsics, not a tuning problem |
+| Mapping run duration | — *(your run)* | *Not recorded* | |
+| Artifact | `config/maps/test_course.{pgm,yaml}` | `maps/demo_20261220.{pgm,yaml}` (`6ec2309`) | |
 
 **Gate:** the map closes, walls are single-thickness (not doubled — doubling means drift or
 bad extrinsics), and the start point returns to itself.
+
+> **Vehicle 2 (2026-12-21): not met.** The basement map has single walls but no loop. Three lobby attempts (Chung Mong-Koo
+> center, 1st floor; started from the right-hand corridor and drove along the lobby walls) did not close: distant walls past
+> `max_laser_range`, people and clutter, fast turns ([report §4.9](../course/reports/vehicle2.md)). Same-wall agreement not measured.
 
 ## 8.3 Phase B — Localization on the saved map
 
@@ -111,6 +115,9 @@ stays locked.
 - [ ] Pose does not jump when the vehicle passes featureless stretches
 - [ ] Pose recovers correctly after a deliberate re-start from a known point
 - [ ] `map` → `odom` correction stays small and does not grow monotonically
+
+> **Vehicle 2 (2026-12-20):** placed on `maps/demo_20261220` with an automatic start pose (0, 0, 0) and then RViz **2D Pose
+> Estimate**; the particle cloud settled to about 1.5 m and `/scan` lay on the walls. The three checks above were not run as tests.
 
 A monotonically growing correction means odometry is biased — go back to
 [odometry calibration](06-bench-test.md#66-drive-distance-ticksmeters).
@@ -183,16 +190,20 @@ footprint reaches about 0.8 m ahead of `base_link`.
 
 | Test | Expected | Yours | Why that expectation |
 |---|---|---|---|
-| `minimum_turning_radius` Nav2 reports | **1.05 × your measured radius**, rounded up to 1 cm | m | `ros2 param get /planner_server GridBased.minimum_turning_radius`; anything else means the overlay was not used |
-| Straight-line goal, 5 m | reaches it | | The simplest goal there is; a failure here is localization, not planning |
-| Goal requiring a single turn | reaches it | | First goal the turning radius constrains; an undrivable path means the measured radius is too small |
-| `/scan` returns behind the vehicle | **present over the whole rear half** | | An empty sector is an occlusion: the costmap there is never updated — see the caution above |
-| First reverse segment | driven, operator on the sticks | m | Reverse has been driven in the twin only; yours is the first evidence |
-| Path-tracking error, worst case | — *(your course)* | m | No reference: compare against your own earlier runs |
-| Recoveries (`wait`) triggered | **as few as possible** | | Frequent recoveries mean the costmap or the footprint is wrong, not that Nav2 is working |
+| `minimum_turning_radius` Nav2 reports | **1.05 × your measured radius**, rounded up to 1 cm | 2.26 (1.05 × 2.15, from the `vehicle2.yaml` overlay) | `ros2 param get /planner_server GridBased.minimum_turning_radius`; anything else means the overlay was not used |
+| Straight-line goal, 5 m | reaches it | *Not run as a separate test* | The simplest goal there is; a failure here is localization, not planning |
+| Goal requiring a single turn | reaches it | **Reached**: AMCL (5.65, 0.02) → (14.27, 2.19), about 9 m (2026-12-20 17:43–18:00); 2 of 3 goals in two autonomous runs | First goal the turning radius constrains; an undrivable path means the measured radius is too small |
+| `/scan` returns behind the vehicle | **present over the whole rear half** | *Not checked* | An empty sector is an occlusion: the costmap there is never updated — see the caution above |
+| First reverse segment | driven, operator on the sticks | Driven by Nav2 near the goal: 1.9 m (rehearsal), 3.8 m in each autonomous run | Reverse has been driven in the twin only; yours is the first evidence |
+| Path-tracking error, worst case | — *(your course)* | *Not measured*; stopped 0.51–0.67 m from the goals | No reference: compare against your own earlier runs |
+| Recoveries (`wait`) triggered | **as few as possible** | *Not recorded* | Frequent recoveries mean the costmap or the footprint is wrong, not that Nav2 is working |
 
 **Gate:** goals are reached without repeated recoveries, and the vehicle never
 commands a steering angle it cannot achieve.
+
+> **Vehicle 2 (2026-12-21):** goals reached on the basement map at 0.25 m/s. The third goal of run 2 ended 5.61 m short when the USB
+> link dropped for 5.56 s (`ESTOP`). Goals closer than about 3 m or to the side get no path (turning radius 2.26 m). In run 2 the
+> forward speed cap set by `ros2 param set` did not hold (0.60 m/s). [08_bag_vs_twin.md](../03_validation/04_simulation/08_bag_vs_twin.md).
 
 ## 8.5 Phase D — Data collection
 
@@ -243,13 +254,13 @@ Collection guidance:
 
 | Item | Reference | Yours | Why that reference |
 |---|---|---|---|
-| Laps recorded (CW / CCW) | **balanced both ways** *(target)* | / | One direction only teaches the policy to turn one way — see §8.7 |
-| Total samples | — *(your run)* | | |
-| Steering label distribution (straight / left / right) | **not straight-dominated** *(target)* | | A straight-dominated set is the first symptom row in §8.7 |
-| Recovery samples included | **yes** *(target)* | | Without them the policy cannot return from an error it has never seen |
-| Image resolution recorded | **160×160×3** *(fixed)* | | What `model_ce491` expects; a mismatch fails at inference, not at training |
-| Lighting conditions | — *(your run)* | | Record it: a policy trained at one lighting does not transfer silently |
-| Dataset path | `e2e_data/<date>_<course>` | | |
+| Laps recorded (CW / CCW) | **balanced both ways** *(target)* | *Not attempted (phase 2)* | One direction only teaches the policy to turn one way — see §8.7 |
+| Total samples | — *(your run)* | *Not attempted (phase 2)* | |
+| Steering label distribution (straight / left / right) | **not straight-dominated** *(target)* | *Not attempted (phase 2)* | A straight-dominated set is the first symptom row in §8.7 |
+| Recovery samples included | **yes** *(target)* | *Not attempted (phase 2)* | Without them the policy cannot return from an error it has never seen |
+| Image resolution recorded | **160×160×3** *(fixed)* | *Not attempted (phase 2)* | What `model_ce491` expects; a mismatch fails at inference, not at training |
+| Lighting conditions | — *(your run)* | *Not attempted (phase 2)* | Record it: a policy trained at one lighting does not transfer silently |
+| Dataset path | `e2e_data/<date>_<course>` | *Not attempted (phase 2)* | |
 
 ## 8.6 Phase E — Train and deploy the policy
 
@@ -271,13 +282,13 @@ python neural_net/train.py --data e2e_data/<date>_<course> \
 
 | Item | Reference | Yours | Why that reference |
 |---|---|---|---|
-| `network_type` | **`model_ce491`** *(reused verbatim)* | | PilotNet, from software.md §5.2 — substituting one is a deliberate choice to record |
-| `num_outputs` | 1 (steering) | | 2 adds throttle; say which, because the deploy node has to agree |
-| Input image size | **160×160×3** *(fixed)* | | Must equal the dataset row above |
-| Train/validation split | — *(your run)* | | |
-| Epochs | — *(your run)* | | |
-| Final validation loss | — *(your run)* | | Compare against your own earlier runs; there is no cross-course reference |
-| Weights artifact | — *(your path)* | | |
+| `network_type` | **`model_ce491`** *(reused verbatim)* | *Not attempted (phase 2)* | PilotNet, from software.md §5.2 — substituting one is a deliberate choice to record |
+| `num_outputs` | 1 (steering) | *Not attempted (phase 2)* | 2 adds throttle; say which, because the deploy node has to agree |
+| Input image size | **160×160×3** *(fixed)* | *Not attempted (phase 2)* | Must equal the dataset row above |
+| Train/validation split | — *(your run)* | *Not attempted (phase 2)* | |
+| Epochs | — *(your run)* | *Not attempted (phase 2)* | |
+| Final validation loss | — *(your run)* | *Not attempted (phase 2)* | Compare against your own earlier runs; there is no cross-course reference |
+| Weights artifact | — *(your path)* | *Not attempted (phase 2)* | |
 
 **Deploy for inference.** The policy drives `ros2_control` — **the exact same datapath as Nav2
 and teleop**. The learned policy gets no special privileges and no shortcut to the motors.
@@ -306,13 +317,15 @@ success criterion below governs the set, not any single attempt.*
 
 | Attempt | Segment | Interventions | Outcome |
 |---|---|---|---|
-| 1 | straight | *(count)* | *(record)* |
-| 2 | single corner | *(count)* | *(record)* |
-| 3 | half lap | *(count)* | *(record)* |
-| 4 | full lap | *(count)* | *(record)* |
+| 1 | straight | *not attempted* | *not attempted* |
+| 2 | single corner | *not attempted* | *not attempted* |
+| 3 | half lap | *not attempted* | *not attempted* |
+| 4 | full lap | *not attempted* | *not attempted* |
 
 **Success criterion:** one full lap, zero interventions, repeatable across at least three
 consecutive attempts. One lucky lap is not a working policy.
+
+> **Vehicle 2:** the learned policy (Phases D–E) was not attempted; it is phase 2 in [software.md §8](../design/software.md#8-semester-1-scope-and-software-acceptance-gates).
 
 ## 8.7 If it does not work
 
@@ -341,6 +354,10 @@ can answer — and for most of them, nobody has answered it yet at all.
 - [ ] **This guide updated** — replace the placeholders with your measured values, remove the
       Draft banners from pages you have now validated, and correct anything that was wrong
 - [ ] Open a pull request. The edit link at the top of every page goes straight to the source.
+
+> **Vehicle 2 (2026-12-21):** calibration files are under `config/calibration/` (`odom.yaml` still the placeholder); the map is
+> `maps/demo_20261220`; measured values are in `vehicle2.yaml`. No dataset or weights (phase 2). The Yours columns of this guide are
+> filled for vehicle 2, with a summary in the [validation report](validation-report.md).
 
 A build guide written from designs is a hypothesis. Yours is the first evidence.
 

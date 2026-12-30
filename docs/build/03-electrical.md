@@ -1780,13 +1780,13 @@ wheels off the ground regardless.
 
 | Test | Expected | Observed | Pass |
 |---|---|---|---|
-| Power-up default state | STOCK | *(record)* | ☐ |
-| Coil energize → DBW | contacts transfer | *(record)* | ☐ |
-| Coil de-energize → STOCK | contacts return | *(record)* | ☐ |
-| Logic-rail loss with coil energized | reverts to STOCK | *(record)* | ☐ |
-| E-stop with coil energized | traction cut **and** STOCK | *(record)* | ☐ |
-| E-stop latches until manual reset | latched | *(record)* | ☐ |
-| 10× repeat, no chatter | consistent | *(record)* | ☐ |
+| Power-up default state | STOCK | *Not recorded* (no note whether the relay clicked at power-up) | ☐ |
+| Coil energize → DBW | contacts transfer | `g` → gate HIGH, one click, K1–K4 felt (2026-11-28, `4ac7652`) | ☑ |
+| Coil de-energize → STOCK | contacts return | `x` → gate LOW, relays drop | ☑ |
+| Logic-rail loss with coil energized | reverts to STOCK | *Not tested* | ☐ |
+| E-stop with coil energized | traction cut **and** STOCK | gate LOW → STOCK in the same ms as the first sense LOW; traction cut not recorded | ☐ |
+| E-stop latches until manual reset | latched | `g` refused while pressed (`sense is LOW`) | ☑ |
+| 10× repeat, no chatter | consistent | 10× `g`/`x`: sense never changed while the relays switched | ☑ |
 
 > [!NOTE]
 > **Relay welding is the one failure the MUX cannot self-protect against**
@@ -1819,12 +1819,12 @@ Only after §3.6 and §3.7 pass.
 
 | Measurement | Units | Reference | Yours | Why that reference |
 |---|---|---|---|---|
-| Traction rail, at rest | V | **the pack's nominal, higher when charged** | | `Aroma 6-FM-4.5` VRLA. It is **not** at its nominal while charging — the figures are in [vehicle.md §3.1.1](../design/vehicle.md#311-the-traction-pack-from-its-own-label), stated once so a chassis change cannot leave this page behind |
-| Traction rail, under drive-motor stall | V | **above the driver's input floor** *(limit)* | | Sag is the pack's internal resistance and is expected. The floor, and the C-rate that makes this worth measuring, are in [vehicle.md §3.1.1](../design/vehicle.md#311-the-traction-pack-from-its-own-label) — go below it and the driver drops out mid-drive |
-| Logic rail, at rest | V | **12** *(nominal)* | | Its own LiFePO4 pack, not tapped from traction — §3.1 |
-| Logic rail, during traction stall | V | ≈ at rest | | This is the whole point of the two-rail split |
-| Logic-rail sag under stall | V | **negligible** *(target)* | | A sag means the isolation is inadequate; add hold-up capacitance before continuing |
-| Undervoltage monitor trip point | V | — *(your setting)* | | Record what you set, not what you measured |
+| Traction rail, at rest | V | **the pack's nominal, higher when charged** | *Not recorded* | `Aroma 6-FM-4.5` VRLA. It is **not** at its nominal while charging — the figures are in [vehicle.md §3.1.1](../design/vehicle.md#311-the-traction-pack-from-its-own-label), stated once so a chassis change cannot leave this page behind |
+| Traction rail, under drive-motor stall | V | **above the driver's input floor** *(limit)* | *Not measured (vehicle 2)* | Sag is the pack's internal resistance and is expected. The floor, and the C-rate that makes this worth measuring, are in [vehicle.md §3.1.1](../design/vehicle.md#311-the-traction-pack-from-its-own-label) — go below it and the driver drops out mid-drive |
+| Logic rail, at rest | V | **12** *(nominal)* | *Not recorded*; about 12.7 V inferred from the E-stop sense divider (2.7 V) | Its own LiFePO4 pack, not tapped from traction — §3.1 |
+| Logic rail, during traction stall | V | ≈ at rest | *Not measured (vehicle 2)* | This is the whole point of the two-rail split |
+| Logic-rail sag under stall | V | **negligible** *(target)* | *Not measured (vehicle 2)* | A sag means the isolation is inadequate; add hold-up capacitance before continuing |
+| Undervoltage monitor trip point | V | — *(your setting)* | *Not recorded* | Record what you set, not what you measured |
 
 ## 3.9 Gate to step 4
 
@@ -1842,6 +1842,11 @@ Only after §3.6 and §3.7 pass.
 - [ ] Stock parent remote still drives the vehicle through the taps
 - [ ] Logic rail does not sag under traction stall
 - [ ] **Logic rail is its own battery**, not tapped from the traction pack (§3.1)
+
+> **Vehicle 2 (2026-12-21):** relay board and E-stop sense verified on the bench (2026-11-28, MUX sheet above,
+> [relay board validation](../03_validation/03_relay_board/01_relay_board.md)). **The stock ECU was destroyed while charging on
+> 2026-12-13** (pack wired straight in instead of through the converter), so STOCK leads nowhere and the parent remote no longer
+> drives the vehicle. Stall currents, rail sag and the charge-path check were not recorded. Gate summary: [validation report](validation-report.md).
 - [ ] Motor driver DIP switches set for **independent R/C (PWM) mode**, per the
       [Order Log](../order-log.md) entry for the board fitted
 - [ ] **Hardware RC signal MUX installed and powered from the logic rail** (§3.5.1) — its

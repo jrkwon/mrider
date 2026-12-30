@@ -31,6 +31,27 @@
         <xacro:unless value="${sim}">
           <!-- Track B. Bridges to /mitt/dbw/command and /mitt/dbw/status. -->
           <plugin>mitt_hardware/MittSystem</plugin>
+          <!-- The plugin's numbers. Geometry from the same vehicle<N>.yaml overlay the
+               controller's generated parameter file uses, so both have the same L, w, r;
+               meters_per_tick from config/calibration/odom.yaml (calibration.md 2.1). -->
+          <xacro:property name="calibration_dir" value="$(arg calibration_dir)"/>
+          <xacro:if value="${calibration_dir == ''}">
+            ${xacro.fatal('sim:=false needs calibration_dir:=REPO/config/calibration (real.launch.py passes it)')}
+          </xacro:if>
+          <xacro:property name="odom_cal" value="${xacro.load_yaml(calibration_dir + '/odom.yaml')}"/>
+          <param name="vehicle">$(arg vehicle)</param>
+          <param name="wheelbase">${dims['wheelbase']}</param>
+          <param name="track_width">${dims['track_width']}</param>
+          <param name="wheel_radius">${dims['wheel_radius']}</param>
+          <param name="meters_per_tick">${odom_cal['meters_per_tick']}</param>
+          <param name="calibration_dir">${calibration_dir}</param>
+          <param name="status_topic">/mitt/dbw/status</param>
+          <param name="command_topic">/mitt/dbw/command</param>
+          <param name="status_timeout">0.25</param>
+          <param name="first_status_timeout">10.0</param>
+          <param name="steer_limit">0.3927</param>
+          <param name="max_speed_forward">1.0</param>
+          <param name="max_speed_reverse">0.5</param>
         </xacro:unless>
       </hardware>
 

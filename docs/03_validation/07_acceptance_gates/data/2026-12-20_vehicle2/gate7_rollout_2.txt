@@ -1,0 +1,3 @@
+drive_ticks 5364 -> 5811: delta 447 (min 5364, max 5811)
+meters_per_tick = 8.0 / 447 = 0.0178971   (sign of delta: +)
+Repeat 3x, average, and write it to config/calibration/odom.yaml (source: rollout, runs: [...]).

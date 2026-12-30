@@ -1,0 +1,27 @@
+date: '2026-12-20T21:55:40'
+commit: 75dffaa
+vehicle: '2'
+slam_params: slam_near_range.yaml
+ekf_params: ekf_gyro_yaw.yaml
+speed_m_s: 0.25
+course: loop_course.yaml
+loop_length_m: 36.12
+driven_m: 43.36
+drive_completed: true
+map_loads_in_map_server: true
+slam_wall_cells: 7489
+wall_to_surface_m:
+  median: 0.065
+  p95: 0.335
+  max: 0.389
+within_10cm_pct: 61.1
+slam_pose_error:
+  samples: 3666
+  position_m:
+    median: 0.323
+    max: 0.551
+    end: 0.409
+  heading_deg:
+    median: 1.74
+    max: 4.61
+    end: 0.46

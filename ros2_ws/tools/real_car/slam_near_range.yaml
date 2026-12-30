@@ -1,0 +1,7 @@
+# Loaded AFTER mitt_navigation/config/slam_toolbox.yaml by mitt_real.sh (role slam).
+# The laptop sits ~0.45 m behind the lidar on vehicle 2 and shows up in every scan: points
+# nearer than 0.6 m are left out of the map.
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: false
+    min_laser_range: 0.6

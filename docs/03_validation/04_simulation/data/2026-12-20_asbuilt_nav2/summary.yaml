@@ -1,0 +1,155 @@
+date: '2026-12-20'
+commit: febb44e
+vehicle: '2'
+course: loop_course.yaml
+map: map.yaml
+planner_radius_m: 2.26
+goal_checker:
+  xy_goal_tolerance: 0.6
+  yaw_goal_tolerance: 0.6
+localization_restarts: 0
+goals_sent: 5
+goals_succeeded: 5
+passed: true
+reasons: []
+legs:
+- goal: right corridor
+  target:
+  - 6.75
+  - 3.25
+  - 90.0
+  status: SUCCEEDED
+  recoveries: 0
+  time_s: 27.5
+  driven_m: 10.62
+  reversed_m: 0.95
+  stop:
+  - 6.981
+  - 2.792
+  - 101.2
+  goal_error_m: 0.513
+  closest_m: 0.513
+  goal_yaw_error_deg: 11.2
+  min_wall_gap_m: 0.502
+  tightest_pose:
+  - 7.043
+  - 1.835
+  - 1.281
+  at_result:
+    goal_error_m: 0.61
+    goal_yaw_error_deg: 10.9
+  localization_error_m:
+    end: 0.126
+    max: 0.143
+- goal: top corridor
+  target:
+  - 0.0
+  - 6.5
+  - 180.0
+  status: SUCCEEDED
+  recoveries: 0
+  time_s: 16.4
+  driven_m: 9.11
+  reversed_m: 0.0
+  stop:
+  - 0.43
+  - 6.584
+  - -176.5
+  goal_error_m: 0.439
+  closest_m: 0.439
+  goal_yaw_error_deg: 3.5
+  min_wall_gap_m: 0.534
+  tightest_pose:
+  - 6.125
+  - 5.74
+  - 2.223
+  at_result:
+    goal_error_m: 0.538
+    goal_yaw_error_deg: 3.5
+  localization_error_m:
+    end: 0.066
+    max: 0.174
+- goal: left corridor
+  target:
+  - -6.75
+  - 3.25
+  - -90.0
+  status: SUCCEEDED
+  recoveries: 0
+  time_s: 26.5
+  driven_m: 10.92
+  reversed_m: 0.87
+  stop:
+  - -6.949
+  - 3.744
+  - -78.4
+  goal_error_m: 0.533
+  closest_m: 0.533
+  goal_yaw_error_deg: 11.6
+  min_wall_gap_m: 0.32
+  tightest_pose:
+  - -6.951
+  - 4.818
+  - -1.823
+  at_result:
+    goal_error_m: 0.632
+    goal_yaw_error_deg: 10.9
+  localization_error_m:
+    end: 0.103
+    max: 0.217
+- goal: back to start
+  target:
+  - 0.0
+  - 0.0
+  - 0.0
+  status: SUCCEEDED
+  recoveries: 0
+  time_s: 16.2
+  driven_m: 8.99
+  reversed_m: 0.0
+  stop:
+  - -0.479
+  - -0.039
+  - 3.2
+  goal_error_m: 0.481
+  closest_m: 0.481
+  goal_yaw_error_deg: 3.2
+  min_wall_gap_m: 0.445
+  tightest_pose:
+  - -6.068
+  - 0.832
+  - -0.959
+  at_result:
+    goal_error_m: 0.593
+    goal_yaw_error_deg: 3.2
+  localization_error_m:
+    end: 0.028
+    max: 0.111
+- goal: turn round
+  target:
+  - 3.0
+  - 0.0
+  - 180.0
+  status: SUCCEEDED
+  recoveries: 0
+  time_s: 49.3
+  driven_m: 13.66
+  reversed_m: 5.38
+  stop:
+  - 2.511
+  - -0.023
+  - -148.4
+  goal_error_m: 0.489
+  closest_m: 0.321
+  goal_yaw_error_deg: 31.6
+  min_wall_gap_m: 0.243
+  tightest_pose:
+  - 3.014
+  - -1.043
+  - -1.165
+  at_result:
+    goal_error_m: 0.498
+    goal_yaw_error_deg: 31.9
+  localization_error_m:
+    end: 0.073
+    max: 0.116

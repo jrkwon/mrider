@@ -1,0 +1,27 @@
+# IMU, vehicle 2 (docs/design/calibration.md §5, §7).
+#
+# RECORD ONLY. The firmware publishes sensor_msgs/Imu on /imu/data (frame imu_link); the
+# mounting rotation lives in the URDF (imu_joint), as calibration.md §5 step 4 asks. Nothing on
+# the laptop reads this file.
+
+vehicle: 2
+date: "2026-12-20"
+operator: "team 2"
+vehicle_serial: "vehicle 2"
+firmware_commit: "2161fa7"   # firmware/imu (before the 2026-12-20 branch restructure: e717ee4, same source tree)
+software_commit: null
+
+part: BNO085
+bus: "Wire1, SDA1 17 / SCL1 16"
+frame_id: imu_link
+report: game_rotation_vector
+
+# Mounting. The board sits rolled about 7 deg (estimate). The URDF imu_joint is an estimate too.
+mount_roll_deg: 7           # approximate, not measured with a gauge
+urdf_imu_joint: {xyz: [0.18725, 0.0, 0.162], rpy: [0.0, 0.0, 0.0]}   # estimate
+
+# calibration.md §5 steps 1-3 and the verification, not done yet.
+level_offset: {roll_deg: null, pitch_deg: null}
+cal_status_byte: null
+gyro_bias_settled: null
+axis_signs_verified: false  # rotate 90 deg, check yaw sign; required before the EKF trusts it

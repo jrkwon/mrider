@@ -255,25 +255,31 @@ ros2 launch mitt_bringup sim.launch.py
 
 | Link | Target | Measured | ☐ |
 |---|---|---|---|
-| Command stream (laptop → Teensy) | ≥ 50 Hz | *(record)* | ☐ |
-| Steering position loop (Teensy) | ≥ 200 Hz | *(from step 4)* | ☐ |
-| Actuation frame (Teensy → MUX → MDDS30) | **measure & pin** | *(from step 4)* | ☐ |
-| Status feedback (Teensy → laptop) | ≥ 50 Hz | *(record)* | ☐ |
-| IMU | ≥ 100 Hz | *(record)* | ☐ |
-| RC override (RC serial) | ~50 Hz | *(record)* | ☐ |
+| Command stream (laptop → Teensy) | ≥ 50 Hz | **99 Hz** (two autonomous bags, 2026-12-20) | ☑ |
+| Steering position loop (Teensy) | ≥ 200 Hz | **208 Hz** (4.8 ms tick, `kTickUs`) | ☑ |
+| Actuation frame (Teensy → MUX → MDDS30) | **measure & pin** | **50 Hz** servo PWM, 1000–2000 µs, pinned in firmware | ☑ |
+| Status feedback (Teensy → laptop) | ≥ 50 Hz | **208.3 Hz** over 30.3 min | ☑ |
+| IMU | ≥ 100 Hz | **119.8–127.1 Hz** (`2161fa7`); 110–115 Hz in the autonomous bags | ☑ |
+| RC override (RC serial) | ~50 Hz | i-BUS **128–132 frames/s** | ☑ |
 
 ## 5.11 Gate to step 6
 
 - [ ] All apt packages installed and versions recorded
-- [ ] **Gazebo pairing settled** (§5.3) and the choice written down
+- [x] **Gazebo pairing settled** (§5.3) and the choice written down
 - [ ] `micro_ros_agent` built from source; commit recorded
 - [ ] Workspace builds clean; `colcon test` passes
 - [ ] udev gives stable `/dev/mitt_dbw` and `/dev/mitt_lidar`; Teensy on a direct port
 - [ ] `/mitt/dbw/status` ≥ 50 Hz with **zero session dropouts over 30 min**
-- [ ] `ros2_control` controllers active; TF tree complete with no warnings
-- [ ] **The same launch runs in sim and on hardware, differing only in the plugin**
-- [ ] Chassis dimensions and encoder PPR are *measured* values, not inherited ones
+- [x] `ros2_control` controllers active; TF tree complete with no warnings
+- [x] **The same launch runs in sim and on hardware, differing only in the plugin**
+- [x] Chassis dimensions and encoder PPR are *measured* values, not inherited ones
 - [ ] Full toolchain pinned in `docs/build/`
+
+> **Vehicle 2 (2026-12-21):** Gazebo Harmonic (`GZ_VERSION=harmonic`). `colcon test`: non-linter 109/109 but 59 linter failures,
+> so not clean. Only `/dev/mitt_lidar` has a udev rule; the Teensy is `/dev/ttyACM0` through WSL `usbipd`. Status 208.3 Hz but
+> 28 dropouts in 30 min. Same launch: 15 differences, all allowed. PPR 36 is computed and agrees with the roll-out
+> (0.017884 m/tick × 36 = 0.644 m vs 0.643 m rolled). Pinned: `hardware_interface` 2.54.4, `ackermann_steering_controller` 2.54.1.
+> [Validation report §1](validation-report.md#1-acceptance-gates).
 
 ---
 

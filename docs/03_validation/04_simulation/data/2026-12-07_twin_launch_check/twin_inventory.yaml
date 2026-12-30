@@ -1,0 +1,80 @@
+ros_domain_id: '0'
+ros_localhost_only: '1'
+controllers:
+  joint_state_broadcaster:
+    type: joint_state_broadcaster/JointStateBroadcaster
+    state: active
+  ackermann_steering_controller:
+    type: ackermann_steering_controller/AckermannSteeringController
+    state: active
+hardware:
+  MittSystem:
+    plugin: gz_ros2_control/GazeboSimSystem
+    state: active
+use_sim_time:
+  /controller_manager: true
+  /ackermann_steering_controller: true
+  /twist_mux: true
+nodes:
+- /ackermann_steering_controller
+- /controller_manager
+- /gz_ros2_control
+- /joint_state_broadcaster
+- /joy_node
+- /robot_state_publisher
+- /ros_gz_bridge
+- /teleop_twist_joy_node
+- /twist_mux
+topics:
+  /ackermann_steering_controller/controller_state:
+  - control_msgs/msg/SteeringControllerStatus
+  /ackermann_steering_controller/odometry:
+  - nav_msgs/msg/Odometry
+  /ackermann_steering_controller/reference_unstamped:
+  - geometry_msgs/msg/Twist
+  /ackermann_steering_controller/tf_odometry:
+  - tf2_msgs/msg/TFMessage
+  /ackermann_steering_controller/transition_event:
+  - lifecycle_msgs/msg/TransitionEvent
+  /camera/camera_info:
+  - sensor_msgs/msg/CameraInfo
+  /camera/image_raw:
+  - sensor_msgs/msg/Image
+  /clock:
+  - rosgraph_msgs/msg/Clock
+  /cmd_vel:
+  - geometry_msgs/msg/Twist
+  /cmd_vel_joy:
+  - geometry_msgs/msg/Twist
+  /diagnostics:
+  - diagnostic_msgs/msg/DiagnosticArray
+  /dynamic_joint_states:
+  - control_msgs/msg/DynamicJointState
+  /imu/data:
+  - sensor_msgs/msg/Imu
+  /joint_state_broadcaster/transition_event:
+  - lifecycle_msgs/msg/TransitionEvent
+  /joint_states:
+  - sensor_msgs/msg/JointState
+  /joy:
+  - sensor_msgs/msg/Joy
+  /joy/set_feedback:
+  - sensor_msgs/msg/JoyFeedback
+  /parameter_events:
+  - rcl_interfaces/msg/ParameterEvent
+  /robot_description:
+  - std_msgs/msg/String
+  /rosout:
+  - rcl_interfaces/msg/Log
+  /scan:
+  - sensor_msgs/msg/LaserScan
+  /tf:
+  - tf2_msgs/msg/TFMessage
+  /tf_static:
+  - tf2_msgs/msg/TFMessage
+check:
+  vehicle: '2'
+  world: loop_course.sdf
+  teleop: true
+  seconds_to_up: 20.7
+  problems: []

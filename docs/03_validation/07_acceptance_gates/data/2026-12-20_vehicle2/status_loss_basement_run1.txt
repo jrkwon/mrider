@@ -1,0 +1,14 @@
+# status_loss.py mitt_v2_auto_20261220_203656
+47480 messages over 231.5 s of the laptop clock: 205.05 Hz (sent 208.33 Hz)
+receive gaps > 0.25 s: 6, of them with the firmware stamp continuous: 6
+  t=    24.4 s   receive +0.57 s   firmware stamp +0.005 s
+  t=    57.2 s   receive +0.55 s   firmware stamp +0.005 s
+  t=   126.5 s   receive +1.01 s   firmware stamp +0.005 s
+  t=   159.5 s   receive +0.74 s   firmware stamp +0.005 s
+  t=   192.3 s   receive +0.59 s   firmware stamp +0.005 s
+  t=   225.1 s   receive +0.51 s   firmware stamp +0.005 s
+losses (both clocks jump > 14 ms): 3
+  t=   115.0 s   0.125 s of firmware time
+  t=   115.4 s   0.014 s of firmware time
+  t=   185.8 s   0.038 s of firmware time
+messages short of the sent rate over the run: 760 (clock steps and clock speed count too, not only losses)

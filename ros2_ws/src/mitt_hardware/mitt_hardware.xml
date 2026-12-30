@@ -1,0 +1,7 @@
+<library path="mitt_hardware">
+  <class name="mitt_hardware/MittSystem"
+         type="mitt_hardware::MittSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Real MITT vehicle: DbwStatus to joint states, joint commands to DbwCommand.</description>
+  </class>
+</library>

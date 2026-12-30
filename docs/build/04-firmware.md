@@ -336,11 +336,15 @@ sleep 1800 && kill %1
 
 **Stage 0 gate**
 
-- [ ] Angle sensor monotonic across full travel, no wrap, no motor interference
+- [x] Angle sensor monotonic across full travel, no wrap, no motor interference
 - [ ] `counts → radians` conversion verified against a digital angle gauge
 - [ ] Range/plausibility check rejects an unplugged sensor (fault bit sets, mode → `ESTOP`)
 - [ ] `/mitt/dbw/status` ≥ 50 Hz, zero dropouts over 30 min
-- [ ] Encoder counts change in the correct sign for forward rotation
+- [x] Encoder counts change in the correct sign for forward rotation
+
+> **Vehicle 2:** potentiometer 0..4093 without wrap (`9f42e42`), sweep with `FAULT_ENCODER` 0; encoder +108 ticks over 1.92 m forward
+> (`eafda41`); status **208.3 Hz** but **28 dropouts > 0.25 s in 30.3 min**; no angle-gauge check; unplugged-sensor test not run on the
+> potentiometer. [Validation report §2](validation-report.md#2-bring-up-stages-safetymd-6).
 
 ---
 
@@ -433,7 +437,11 @@ Also verify the interlocks:
 - [ ] Driver **R/C signal-loss timeout** verified to stop the motor — test it by stopping the
       **pulse train** (halt the Teensy), not by closing a serial port
 - [ ] Limit clamp, stall detect, staleness watchdog, freewheel all demonstrated
-- [ ] E4 decision taken explicitly — adopted or not needed, recorded either way
+- [x] E4 decision taken explicitly — adopted or not needed, recorded either way
+
+> **Vehicle 2:** measured on the vehicle with the wheels off, not on a bench motor: steady-state ≤ 0.64°, so **E4 not needed**
+> (`6f167bb`). RMS sweep, 10° step, backlash, 30 min drift and disturbance rejection were not measured; the signal-loss timeout was
+> not tested with the Teensy halted. The six rows: [validation report §2](validation-report.md#2-bring-up-stages-safetymd-6).
 
 ---
 
@@ -474,20 +482,28 @@ different control feel and you should not discover that during an incident.
 
 **Stage 2 gate**
 
-- [ ] Both driver channels driven correctly from the single controller
+- [x] Both driver channels driven correctly from the single controller
 - [ ] Layer A: angle-commanding override, ≤ 200 ms, mode visible in `DbwStatus`
 - [ ] **Layer B: demonstrated with the Teensy halted**
 - [ ] Behavior of Layer B recorded in the validation report, including the effort-vs-angle note
+
+> **Vehicle 2:** Layer A used for RC driving on the floor (2026-12-20); the switch time was not measured. **Layer B was not
+> demonstrated with the Teensy halted**; a 2026-12-19 sweep ran with it alive, and going back to Layer A the car rolled backwards
+> 4 times. [Validation report §2](validation-report.md#2-bring-up-stages-safetymd-6).
 
 ---
 
 ## 4.6 Gate to step 5
 
 - [ ] Stage 0, 1, and 2 gates all passed and recorded
-- [ ] Toolchain versions pinned and written down (§4.2)
+- [x] Toolchain versions pinned and written down (§4.2)
 - [ ] Measured steering numbers meet the [numeric contract](../design/dbw.md#12-numeric-interface-contract)
 - [ ] No motor has yet been driven with the vehicle on the ground — that is step 7, after the
       failsafe matrix has been run wheels-off in [step 6](06-bench-test.md)
+
+> **Vehicle 2 (2026-12-21):** not passed in order. Stages 0–2 are open (above), the steering numbers meet the ≤ 1° steady-state
+> row only, and the vehicle was driven on the ground on 2026-12-20 before the failsafe matrix. Toolchain: `teensy@6.0.0`,
+> `micro_ros_arduino v2.0.8-humble`. Firmware on the vehicle `96db352`. [Validation report](validation-report.md).
 
 ---
 

@@ -1,0 +1,4 @@
+odometry: along 20.241 m, lateral -0.349 m (left +), heading change -1.49 deg
+tape:     along 20.000 m, lateral +0.450 m
+end position error 0.835 m = 4.17 % of 20.0 m (along +0.241, lateral -0.799)
+GATE 7 (<= 2 %): NOT MET

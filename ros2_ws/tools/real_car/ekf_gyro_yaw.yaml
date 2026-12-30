@@ -1,0 +1,24 @@
+# Loaded AFTER mitt_localization/config/ekf_indoor.yaml by mitt_real.sh (role ekf, MITT_EKF_YAW=gyro).
+#
+# Yaw from the IMU gyro RATE, not its absolute orientation; the wheel yaw rate (steering pot) back on
+# as a backup. Why (vehicle 2, 2026-12-20 16:53:06, 1st floor): /imu/data stopped for 12.1 s and came
+# back with the yaw 158.7 deg off (the BNO085 Game Rotation Vector restarts its zero when it is
+# re-initialised). With absolute yaw (ekf_imu_yaw.yaml) the EKF heading stepped 122.5 deg and the
+# odometry ended ~40 m / ~150 deg off after one loop. Replaying that bag through this file: largest
+# single step 0.5 deg. The gyro alone drifted 0.003 deg/s standing (bag, 50 s of 1 s windows).
+# The wheel rate is weak (controller twist cov 0.1 vs IMU 2.5e-5): it matters only while the IMU is
+# silent. It is biased (left turns read x0.68, right x1.13, straight +0.32 deg vs the gyro) until the
+# pot-to-bicycle mapping is calibrated.
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: false
+    odom0_config: [false, false, false,   # x, y, z
+                   false, false, false,   # roll, pitch, yaw
+                   true,  true,  false,   # vx, vy, vz
+                   false, false, true,    # vroll, vpitch, vyaw  <- wheel yaw rate on (backup)
+                   false, false, false]   # ax, ay, az
+    imu0_config: [false, false, false,
+                  false, false, false,    # yaw OFF: the BNO085 zero moves on re-init
+                  false, false, false,
+                  false, false, true,     # vyaw: gyro rate
+                  false, false, false]
