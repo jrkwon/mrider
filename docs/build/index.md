@@ -10,7 +10,9 @@ and links to the design document that specifies the details.
 > **Draft — not yet validated on hardware**
 >
 > These procedures are derived from the design documents. Except for the vehicle #1 teardown
-> on 2026-11-06, they have **not** been performed on a physical vehicle. Every blank in a
+> on 2026-11-06 and the steps vehicle 2 recorded, they have **not** been performed on a physical
+> vehicle. Vehicle 2 drove, but without passing the stages in order: see
+> [Vehicle 2: status and limits](vehicle2.md). Every blank in a
 > record sheet's **Yours** column must be filled and these pages updated before they are used
 > for teaching or external replication — see [Reference and Yours](#reference-and-yours). The
 > design documents remain the authoritative specification; where a build step and a design

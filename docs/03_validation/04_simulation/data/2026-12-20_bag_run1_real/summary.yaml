@@ -1,0 +1,16 @@
+bag: mitt_v2_auto_20261220_203656
+legs:
+- goal:
+  - 1.721
+  - 0.121
+  - -176.9
+  sent_s: 109.6
+  moving_s: 102.0
+  forward_m: 16.45
+  reverse_m: 3.77
+  stop:
+  - 2.386
+  - 0.089
+  - 174.8
+  stop_to_goal_m: 0.67
+  mode_at_end: ESTOP

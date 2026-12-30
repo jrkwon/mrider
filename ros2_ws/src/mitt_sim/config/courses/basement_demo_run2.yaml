@@ -1,0 +1,20 @@
+# Basement demo area, the twin of the real place: built from the car's own SLAM map.
+#
+# basement_demo_map.{pgm,yaml} is a copy of maps/demo_20261220 (vehicle 2, slam_toolbox, 2026-12-20
+# 14:55, the map the real demo flow ran on). The occupied cells become the walls; the world frame is
+# the map frame, so the twin's ground truth is in the same coordinates as AMCL on that map.
+#
+#   ros2 run mitt_bench make_map_world ros2_ws/src/mitt_sim/config/courses/basement_demo.yaml \
+#       --sdf ros2_ws/src/mitt_sim/worlds/basement_demo.sdf
+
+name: basement_demo            # Gazebo world name: ground truth on /world/basement_demo/dynamic_pose/info
+map: basement_demo_map.yaml    # relative to this file
+wall_height: 2.0
+min_cells: 3                   # drop map speckle smaller than this (8-connected cells)
+
+# Same world as basement_demo.yaml; only the start differs. run 2 (bag mitt_v2_auto_20261220_205212): first AMCL pose (-0.09, -0.02, -1 deg), goal 1 sent at +9.7 s.
+# (Below: the original note on basement_demo.yaml.)
+# Where the real car stood when AMCL took its pose before the 9 m Nav2 goal (2026-12-20 17:43-18:00,
+# docs/01_development/06_ros_stack/01_mitt_hardware_development.md "지하 리허설"). The heading was not
+# recorded; 0 is along the corridor (+x), which is how the car was driven in.
+start: {x: -0.09, y: -0.02, yaw: -0.017}

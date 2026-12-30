@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<text x="60" y="78" font-size="42" font-weight="bold" fill="#0f172a">전체 시스템 구성</text>
+<rect x="1180" y="44" width="56" height="36" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="1250" y="70" font-size="21" fill="#0f172a" font-weight="bold" text-anchor="start">구현 완료</text>
+<rect x="1412" y="53" width="56" height="29" rx="14.5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+<text x="1440" y="71" font-size="17" fill="#b45309" font-weight="bold" text-anchor="middle">일부</text>
+<text x="1482" y="70" font-size="21" fill="#0f172a" font-weight="bold" text-anchor="start">일부 구현</text>
+<rect x="340" y="150" width="260" height="110" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+<text x="470.0" y="195.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">센서</text>
+<text x="470.0" y="227.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">AS5600 · 홀 · IMU</text>
+<rect x="700" y="150" width="240" height="110" rx="14" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
+<text x="820.0" y="195.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">RC 수신기</text>
+<text x="820.0" y="227.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">FS-iA6B</text>
+<rect x="1040" y="150" width="240" height="110" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+<text x="1160.0" y="195.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">송신기</text>
+<text x="1160.0" y="227.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">FS-i6</text>
+<rect x="50" y="400" width="200" height="140" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+<text x="150.0" y="460.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">노트북</text>
+<text x="150.0" y="492.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">ROS 2</text>
+<rect x="340" y="390" width="260" height="160" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="470.0" y="460.0" font-size="26" fill="#0f172a" font-weight="bold" text-anchor="middle">Teensy 4.1</text>
+<text x="470.0" y="492.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">신호 기판</text>
+<rect x="700" y="400" width="240" height="140" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/>
+<text x="820.0" y="460.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">신호 MUX</text>
+<text x="820.0" y="492.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">Pololu 2806</text>
+<rect x="1040" y="400" width="240" height="140" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+<text x="1160.0" y="460.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">MDDS30</text>
+<text x="1160.0" y="492.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">모터 드라이버</text>
+<rect x="1380" y="390" width="240" height="160" rx="14" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/>
+<text x="1500.0" y="460.0" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">릴레이 MUX</text>
+<text x="1500.0" y="492.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">K1–K4</text>
+<rect x="1720" y="372" width="160" height="96" rx="48" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+<text x="1800" y="428" font-size="21" fill="#c2410c" font-weight="bold" text-anchor="middle">조향 모터</text>
+<rect x="1720" y="492" width="160" height="96" rx="48" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+<text x="1800" y="548" font-size="21" fill="#c2410c" font-weight="bold" text-anchor="middle">구동 모터</text>
+<rect x="1380" y="680" width="240" height="110" rx="14" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/>
+<text x="1500.0" y="744.0" font-size="22" fill="#0f172a" font-weight="bold" text-anchor="middle">릴레이 구동 기판</text>
+<rect x="1720" y="680" width="160" height="110" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+<text x="1800.0" y="744.0" font-size="22" fill="#0f172a" font-weight="bold" text-anchor="middle">순정 ECU</text>
+<rect x="380" y="880" width="240" height="110" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="500.0" y="944.0" font-size="26" fill="#dc2626" font-weight="bold" text-anchor="middle">E-stop</text>
+<rect x="1040" y="880" width="240" height="110" rx="14" fill="#fef2f2" stroke="#991b1b" stroke-width="2.5"/>
+<text x="1160.0" y="944.0" font-size="24" fill="#991b1b" font-weight="bold" text-anchor="middle">컨택터</text>
+<rect x="50" y="880" width="230" height="110" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="165.0" y="925.0" font-size="22" fill="#dc2626" font-weight="bold" text-anchor="middle">로직 배터리</text>
+<text x="165.0" y="957.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">12 V</text>
+<rect x="1440" y="880" width="240" height="110" rx="14" fill="#fef2f2" stroke="#991b1b" stroke-width="2.5"/>
+<text x="1560.0" y="925.0" font-size="22" fill="#991b1b" font-weight="bold" text-anchor="middle">구동 배터리</text>
+<text x="1560.0" y="957.0" font-size="18" fill="#475569" font-weight="normal" text-anchor="middle">12 V</text>
+<path d="M130 880 L130 620 L400 620 L400 550" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M130 880 L130 620 L400 620 L400 550" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="206" y="624" width="118" height="28" rx="14.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="265" y="641" font-size="16" fill="#dc2626" font-weight="bold" text-anchor="middle">UBEC A 5 V</text>
+<path d="M220 880 L220 820 L790 820 L790 540" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M220 880 L220 820 L790 820 L790 540" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="501" y="824" width="118" height="28" rx="14.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="560" y="841" font-size="16" fill="#dc2626" font-weight="bold" text-anchor="middle">UBEC B 5 V</text>
+<path d="M280 935 L380 935" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M280 935 L380 935" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M620 910 L720 910 L720 735 L1380 735" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M620 910 L720 910 L720 735 L1380 735" fill="none" stroke="#0891b2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="899" y="719" width="201" height="28" rx="14.0" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="1000" y="736" font-size="16" fill="#0891b2" font-weight="bold" text-anchor="middle">NC ② 릴레이 코일 전원</text>
+<path d="M620 960 L1040 960" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M620 960 L1040 960" fill="none" stroke="#0891b2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="750" y="944" width="160" height="28" rx="14.0" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="830" y="961" font-size="16" fill="#0891b2" font-weight="bold" text-anchor="middle">NC ① 컨택터 코일</text>
+<path d="M1440 935 L1280 935" fill="none" stroke="#ffffff" stroke-width="16" stroke-linejoin="round"/>
+<path d="M1440 935 L1280 935" fill="none" stroke="#991b1b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1309" y="896" width="102" height="28" rx="14.0" fill="#ffffff" stroke="#991b1b" stroke-width="1.5"/>
+<text x="1360" y="913" font-size="16" fill="#991b1b" font-weight="bold" text-anchor="middle">25 A 퓨즈</text>
+<path d="M1160 880 L1160 540" fill="none" stroke="#ffffff" stroke-width="16" stroke-linejoin="round"/>
+<path d="M1160 880 L1160 540" fill="none" stroke="#991b1b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1250 990 L1250 1035 L1800 1035 L1800 790" fill="none" stroke="#ffffff" stroke-width="16" stroke-linejoin="round"/>
+<path d="M1250 990 L1250 1035 L1800 1035 L1800 790" fill="none" stroke="#991b1b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 470 L340 470" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M250 470 L340 470" fill="none" stroke="#475569" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="270" y="429" width="51" height="28" rx="14.0" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="295" y="446" font-size="16" fill="#475569" font-weight="bold" text-anchor="middle">USB</text>
+<path d="M470 260 L470 390" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M470 260 L470 390" fill="none" stroke="#059669" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="470.0,388.0 461.0,373.0 479.0,373.0" fill="#059669"/>
+<path d="M1280 470 L1380 470" fill="none" stroke="#ffffff" stroke-width="17" stroke-linejoin="round"/>
+<path d="M1280 470 L1380 470" fill="none" stroke="#ea580c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1305" y="429" width="51" height="28" rx="14.0" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1330" y="446" font-size="16" fill="#ea580c" font-weight="bold" text-anchor="middle">DBW</text>
+<path d="M1620 420 L1720 420" fill="none" stroke="#ffffff" stroke-width="17" stroke-linejoin="round"/>
+<path d="M1620 420 L1720 420" fill="none" stroke="#ea580c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1620 540 L1720 540" fill="none" stroke="#ffffff" stroke-width="17" stroke-linejoin="round"/>
+<path d="M1620 540 L1720 540" fill="none" stroke="#ea580c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1800 680 L1800 630 L1580 630 L1580 550" fill="none" stroke="#ffffff" stroke-width="17" stroke-linejoin="round"/>
+<path d="M1800 680 L1800 630 L1580 630 L1580 550" fill="none" stroke="#ea580c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1655" y="594" width="70" height="28" rx="14.0" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1690" y="611" font-size="16" fill="#ea580c" font-weight="bold" text-anchor="middle">STOCK</text>
+<path d="M520 550 L520 660 L1440 660 L1440 680" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M520 550 L520 660 L1440 660 L1440 680" fill="none" stroke="#0891b2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="911" y="644" width="137" height="28" rx="14.0" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="980" y="661" font-size="16" fill="#0891b2" font-weight="bold" text-anchor="middle">GATE · SENSE</text>
+<path d="M1500 680 L1500 550" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M1500 680 L1500 550" fill="none" stroke="#0891b2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1500.0,552.0 1509.0,567.0 1491.0,567.0" fill="#0891b2"/>
+<path d="M1040 205 L940 205" fill="none" stroke="#059669" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M780 260 L780 400" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M780 260 L780 400" fill="none" stroke="#059669" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780.0,398.0 771.0,383.0 789.0,383.0" fill="#059669"/>
+<rect x="720" y="315" width="121" height="27" rx="13.5" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<text x="780" y="331" font-size="15" fill="#059669" font-weight="bold" text-anchor="middle">CH1·CH2·CH5</text>
+<path d="M720 260 L720 330 L560 330 L560 390" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M720 260 L720 330 L560 330 L560 390" fill="none" stroke="#059669" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="560.0,388.0 551.0,373.0 569.0,373.0" fill="#059669"/>
+<rect x="606" y="297" width="67" height="27" rx="13.5" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<text x="640" y="313" font-size="15" fill="#059669" font-weight="bold" text-anchor="middle">i-BUS</text>
+<path d="M600 470 L700 470" fill="none" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+<path d="M600 470 L700 470" fill="none" stroke="#2563eb" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="698.0,470.0 683.0,479.0 683.0,461.0" fill="#2563eb"/>
+<rect x="625" y="429" width="51" height="28" rx="14.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="650" y="446" font-size="16" fill="#2563eb" font-weight="bold" text-anchor="middle">PWM</text>
+<path d="M940 470 L1040 470" fill="none" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+<path d="M940 470 L1040 470" fill="none" stroke="#2563eb" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1038.0,470.0 1023.0,479.0 1023.0,461.0" fill="#2563eb"/>
+<rect x="557" y="143" width="56" height="29" rx="14.5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+<text x="585" y="161" font-size="17" fill="#b45309" font-weight="bold" text-anchor="middle">일부</text>
+</svg>

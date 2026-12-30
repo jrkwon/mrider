@@ -1,0 +1,14 @@
+condition,local_time,teensy_ms,duration_ms,direction,reversal_steps,count_at_episode,spacing_from_previous_same_dir
+02_wheels_up,06:35:44.165,368000,180,forward,2,12,
+02_wheels_up,06:35:46.171,370040,200,forward,2,40,28
+02_wheels_up,06:35:49.381,373340,100,forward,2,68,28
+02_wheels_up,06:35:50.484,374460,100,forward,2,96,28
+02_wheels_up,06:35:51.687,375640,120,forward,2,124,28
+02_wheels_up,06:35:54.295,378280,180,forward,2,152,28
+02_wheels_up,06:35:55.398,379360,100,forward,2,180,28
+02_wheels_up,06:35:56.200,380220,100,forward,2,208,28
+02_wheels_up,06:35:57.104,381080,100,forward,2,236,28
+02_wheels_up,06:35:57.905,381940,100,forward,2,264,28
+02_wheels_up,06:36:00.816,384840,140,reverse,2,265,
+02_wheels_up,06:36:02.223,386240,140,reverse,2,237,28
+02_wheels_up,06:36:03.828,387760,0,reverse,1,209,28

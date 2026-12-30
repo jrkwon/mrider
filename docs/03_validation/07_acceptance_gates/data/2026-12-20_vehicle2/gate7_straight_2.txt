@@ -1,0 +1,4 @@
+odometry: along 20.164 m, lateral +1.102 m (left +), heading change +4.68 deg
+tape:     along 20.000 m, lateral +0.900 m
+end position error 0.260 m = 1.30 % of 20.0 m (along +0.164, lateral +0.202)
+GATE 7 (<= 2 %): PASS

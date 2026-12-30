@@ -21,6 +21,12 @@ The absolute angle sensor (AS5600-class magnetic, mounted **load-side**; potenti
 > it wraps, the sensor is on the wrong shaft: move it load-side or switch to the pot
 > fallback. **Record the measured travel here.**
 
+> [!NOTE]
+> **Vehicle 2 uses the potentiometer fallback** *(recorded 2026-12-30)*. Its values are in
+> `config/calibration/steering.yaml`, and the reason is in
+> [dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer). The end angles
+> came from drawn lines and trigonometry, not from the angle gauge that §1.2 asks for.
+
 ### 1.1 Find mechanical center (zero)
 
 1. Vehicle wheels **off the ground** (bench stands), steering motor **unpowered** (freewheel).

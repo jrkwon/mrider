@@ -352,6 +352,29 @@ Panel 2 is the part that is easy to get wrong in the shop. The magnet is **bonde
 
 **Consequences.** One Teensy I²C bus is consumed. A diametrically-magnetized magnet must be mounted concentric to the sensed shaft, with the air gap held within the sensor's specified range — a mechanical precision requirement the pot does not impose, and the main reason the pot fallback is retained rather than deleted. Check for magnetic interference from the nearby steering motor during bench validation.
 
+> [!NOTE]
+> **Implementation record, 2026-12-30: vehicle 2 used the potentiometer**
+>
+> The decision above stands as written; this records what one vehicle did. Team 2 fitted an AS5600
+> first. On 2026-12-10 it read AGC 128 with the magnet reported as too weak, and on 2026-12-19 the
+> zero service refused it. The team did not find out whether the magnet, the gap or the sensor was
+> at fault. They changed to a single-turn potentiometer on the front right kingpin, read on Teensy
+> pin 18 (A4). This is the fallback part. The condition in the Decision, no shaft with ≤ 340° of
+> travel, did not apply. The magnet signal was not usable, which is the mounting risk named under
+> Consequences.
+>
+> The vehicle was demonstrated with it. On demonstration day, 2026-12-21, it logged 789 s in AUTO over
+> eight segments. Three ended in an `ESTOP`: two from laptop clock steps, and the last from a
+> steering-angle fault whose cause is not known. The mount is
+> temporary, and the scale was not checked with an angle gauge.
+>
+> Team pages (Korean): [development record](../01_development/01_firmware/07_steer_pot_development.md) ·
+> [guide](../02_guide/01_firmware/05_steer_pot_guide.md) ·
+> [validation](../03_validation/01_firmware/04_steer_pot.md) ·
+> [demo runs](../03_validation/06_ros_stack/02_demo_runs_20261221.md) ·
+> [final report §4.2](../course/reports/vehicle2.md#42-as5600). Limits in English:
+> [Vehicle 2: status and limits](../build/vehicle2.md).
+
 ---
 
 ## 7. Throttle path

@@ -1,0 +1,18 @@
+bag length 1820.5 s (30.3 min), 379200 status messages, mean 208.3 Hz
+1 s windows: median 211 Hz, min 55 Hz, p5 202 Hz
+gaps > 0.1 s: 28
+gaps > 0.25 s: 28
+gaps > 0.5 s: 25
+gaps > 1.0 s: 0
+   0.82 s at +228.9 s
+   0.77 s at +113.8 s
+   0.76 s at +195.8 s
+   0.74 s at +692.4 s
+   0.71 s at +427.9 s
+   0.70 s at +47.7 s
+   0.69 s at +295.4 s
+   0.68 s at +659.4 s
+   0.67 s at +526.8 s
+   0.67 s at +328.5 s
+modes: ESTOP 26.6%, MANUAL_RC 73.3%, AUTONOMOUS 0.1%
+GATE 3 (>= 30 min, 0 dropouts; a dropout = a gap > 0.25 s, the plugin's status_timeout): NOT MET

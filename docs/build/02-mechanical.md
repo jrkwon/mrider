@@ -328,21 +328,21 @@ Work in this order and bag-and-tag fasteners by panel.
 
 | Measurement | Units | Reference | Yours | Method |
 |---|---|---|---|---|
-| Column diameter | mm | — *(not measured on #1)* | | Calipers |
-| Column lock-to-lock rotation | ° | — *(not measured on #1)* | | Angle gauge on the wheel |
-| Road-wheel travel, center → full lock, left | ° | — *(not measured on #1)* | | Angle gauge on the tire |
-| Road-wheel travel, center → full lock, right | ° | — *(not measured on #1)* | | Angle gauge on the tire |
-| Column-to-road-wheel ratio | — | — *(derived)* | | Derived from the two rows above |
-| Drive-motor shaft diameter | mm | — *(not measured on #1)* | | Calipers |
-| Instrumented side | L / R | — *(your choice)* | | Pick the accessible shaft; note which side |
-| Steering: which header is fitted, and which wire on − | — | `M3`, brown `M3−` / blue `M3+` *(#1)* | | Read against the silkscreen — step 2 |
-| Drive `M1`: which two colors on the **horizontal** tab | — | — *(never recorded on #1, and nothing needs it)* | | Look into the plug. The pairing is preserved by construction, so this confirms rather than decides |
-| Drive: **which net the driver's `+` must feed** for DBW-forward | — | must match STOCK forward | | Not visible in the plug — [07 §7.4 step 4](07-manual-drive.md#74-phase-1-rc-only-no-laptop-autonomy) |
-| Drive `M1`: tab width × thickness | mm | **6.3 × 0.8** *(#1)* | | Width off the receptacle slot, thickness off the tab |
-| Steering `M2M3`: **pitch**, center to center | mm | ≈ 2.8 *(#1 — unresolved)* | | Across the module's header **pins**, not the plug's cavities. Resolve to 2.50 / 2.54 / 3.00 |
-| Steering: polarity that drives **left** (e.g. *blue positive*) | — | — *(in class 2026-11-09)* | | Stock remote, wheels off the ground — step 2 |
-| Wheelbase (rear axle → front axle) | m | — *(not measured on #1)* | | Tape |
-| Track (wheel separation) | m | — *(not measured on #1)* | | Tape |
+| Column diameter | mm | — *(not measured on #1)* | *Not measured (vehicle 2)* | Calipers |
+| Column lock-to-lock rotation | ° | — *(not measured on #1)* | *Not measured (vehicle 2)* | Angle gauge on the wheel |
+| Road-wheel travel, center → full lock, left | ° | — *(not measured on #1)* | 15.52 (front right wheel, outer) — lines + trigonometry, not an angle gauge, 2026-11-28 | Angle gauge on the tire |
+| Road-wheel travel, center → full lock, right | ° | — *(not measured on #1)* | 20.46 (front right wheel, inner) — same method, 2026-11-28 | Angle gauge on the tire |
+| Column-to-road-wheel ratio | — | — *(derived)* | *Not measured (vehicle 2)* (column travel not measured) | Derived from the two rows above |
+| Drive-motor shaft diameter | mm | — *(not measured on #1)* | *Not measured (vehicle 2)* | Calipers |
+| Instrumented side | L / R | — *(your choice)* | *Not recorded* | Pick the accessible shaft; note which side |
+| Steering: which header is fitted, and which wire on − | — | `M3`, brown `M3−` / blue `M3+` *(#1)* | *Not recorded* | Read against the silkscreen — step 2 |
+| Drive `M1`: which two colors on the **horizontal** tab | — | — *(never recorded on #1, and nothing needs it)* | *Not recorded* | Look into the plug. The pairing is preserved by construction, so this confirms rather than decides |
+| Drive: **which net the driver's `+` must feed** for DBW-forward | — | must match STOCK forward | *Not recorded*; DBW forward = car forward, encoder +ticks forward (`eafda41`) | Not visible in the plug — [07 §7.4 step 4](07-manual-drive.md#74-phase-1-rc-only-no-laptop-autonomy) |
+| Drive `M1`: tab width × thickness | mm | **6.3 × 0.8** *(#1)* | *Not measured (vehicle 2)* | Width off the receptacle slot, thickness off the tab |
+| Steering `M2M3`: **pitch**, center to center | mm | ≈ 2.8 *(#1 — unresolved)* | *Not measured (vehicle 2)* | Across the module's header **pins**, not the plug's cavities. Resolve to 2.50 / 2.54 / 3.00 |
+| Steering: polarity that drives **left** (e.g. *blue positive*) | — | — *(in class 2026-11-09)* | *Not recorded*; the firmware mirrors the steering pulse (`kSteerPulseSign` −1, `04b3316`) | Stock remote, wheels off the ground — step 2 |
+| Wheelbase (rear axle → front axle) | m | — *(not measured on #1)* | **0.535** (tape, 2026-10-30) | Tape |
+| Track (wheel separation) | m | — *(not measured on #1)* | **0.44** front wheel centres (0.37 was the gap between wheels), 2026-11-28 | Tape |
 | Loaded wheel rolling circumference | m | — *(not measured on #1)* | | Mark tire, roll one revolution |
 
 The last three rows feed the Ackermann parameters in
@@ -381,10 +381,10 @@ Two things must be true of the kingpin bolt, and both were checked on vehicle #1
 
 | Item | Reference | Yours |
 |---|---|---|
-| Kingpin bolt head turns with the road wheel | Yes *(vehicle #1, 2026-10-16)* | |
-| Head spins on the spot | Yes *(vehicle #1, 2026-10-16)* | |
-| Lock-to-lock travel at the kingpin | **≤ 340°** *(limit)* | ° |
-| Clear height above the bolt head | 100 mm *(vehicle #1)* | mm |
+| Kingpin bolt head turns with the road wheel | Yes *(vehicle #1, 2026-10-16)* | Yes (the sensor is coupled to the kingpin top) |
+| Head spins on the spot | Yes *(vehicle #1, 2026-10-16)* | *Not recorded* |
+| Lock-to-lock travel at the kingpin | **≤ 340°** *(limit)* | **≈ 36°** (pot 3709 − 3223 counts × 0.07403 °/count) |
+| Clear height above the bolt head | 100 mm *(vehicle #1)* | *Not measured (vehicle 2)* |
 
 ## 2.4 The steering actuator is the one already fitted
 
@@ -417,10 +417,10 @@ What you do at this step:
 
 | Item | Reference | Yours |
 |---|---|---|
-| Stock steering gearmotor present | Yes *(vehicle #1, 2026-10-01)* | |
-| Markings on the motor can | — *(not read on #1)* | |
-| Winding resistance, minimum, leads subtracted | — *(not measured on #1)* | Ω |
-| Implied stall current | — *(derived)* | A |
+| Stock steering gearmotor present | Yes *(vehicle #1, 2026-10-01)* | Yes |
+| Markings on the motor can | — *(not read on #1)* | *Not read* |
+| Winding resistance, minimum, leads subtracted | — *(not measured on #1)* | *Not measured (vehicle 2)* |
+| Implied stall current | — *(derived)* | *Not measured (vehicle 2)* |
 
 > [!NOTE]
 > **If your chassis has no steering motor**
@@ -474,11 +474,11 @@ board. Then turn the steering lock to lock and confirm the angle never wraps.
 
 | Item | Reference | Yours |
 |---|---|---|
-| Bolt head across flats, `HEAD_AF` | 13.3 mm *(vehicle #1, an M8 head)* | mm |
-| Washer top to bolt top, `STACK_H` | — *(not measured on #1; the model's 8.0 is a placeholder)* | mm |
-| Magnet diameter × thickness | 4.04 × 1.63 mm *(the kit's magnet, 2026-10-26)* | mm |
-| Air gap at mid-scale AGC | — *(not built on #1)* | mm |
-| AGC reading at that gap | **40 to 90** *(target, 3.3 V supply)* | |
+| Bolt head across flats, `HEAD_AF` | 13.3 mm *(vehicle #1, an M8 head)* | *Not measured (vehicle 2)* |
+| Washer top to bolt top, `STACK_H` | — *(not measured on #1; the model's 8.0 is a placeholder)* | *Not measured (vehicle 2)* |
+| Magnet diameter × thickness | 4.04 × 1.63 mm *(the kit's magnet, 2026-10-26)* | *Not recorded* |
+| Air gap at mid-scale AGC | — *(not built on #1)* | *Not measured*; no gap gave a mid-scale AGC |
+| AGC reading at that gap | **40 to 90** *(target, 3.3 V supply)* | **128** (saturated, magnet weak), session median 96, I²C 100%, 2026-12-10 → **AS5600 replaced by a potentiometer** ([report §4.2](../course/reports/vehicle2.md)) |
 
 Strain-relieve the cable at the bracket, and route it away from the steering motor's leads
 ([03-electrical §3.5.2](03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v)).
@@ -980,9 +980,13 @@ Before moving to electrical, satisfy yourself that this is still a stock vehicle
 - [ ] Absolute angle sensor coupled, clocked centered, rigidly mounted, strain-relieved
 - [ ] Drive-shaft encoder mounted concentric, cable routed away from motor leads
 - [ ] Full steering travel checked for interference, lock to lock
-- [ ] Wheelbase, track, and loaded rolling circumference recorded for
+- [x] Wheelbase, track, and loaded rolling circumference recorded for
       [software.md §3.2](../design/software.md#32-ackermann-kinematic-parameters)
 - [ ] Reversibility checklist (§2.8) passes
+
+> **Vehicle 2 (2026-12-21):** wheelbase 0.535 m, track 0.44 m, rolling circumference 0.643 m (2026-10-30). The steering sensor is a
+> potentiometer on the right front kingpin, not the AS5600 (AGC 128 on 2026-12-10). The teardown sheet, column travel, torque margin
+> and reversibility were not recorded; the stock ECU was destroyed on 2026-12-13, so §2.8 cannot pass. Gate summary: [validation report](validation-report.md).
 
 ---
 

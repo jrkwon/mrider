@@ -1,0 +1,3 @@
+# The goal the real car reached on 2026-12-20 (AMCL (5.65, 0.02) -> (14.27, 2.19)). Its heading was not
+# recorded; 0 is along the corridor. Used by: nav2_rehearsal --world basement_demo.yaml --goals this file
+- {name: real demo goal, x: 14.27, y: 2.19, yaw_deg: 0.0}

@@ -2,7 +2,49 @@
 
 ## What is here, and what is not
 
-**Three bench sketches.** They cover steps 3, 4 and 5 of the five-step bench order in
+| Folder | What it is |
+|---|---|
+| `mitt_dbw/` | The vehicle firmware, **for vehicle 2 only** |
+| `bench/` | Bench sketches, one per environment |
+
+> [!CAUTION]
+> **`mitt_dbw` is for vehicle 2 only. Read this before you flash it.**
+>
+> - **Not through the safety bring-up.** The team's validation report says "**No stage was passed in
+>   order**". Most rows of the failsafe matrix, the laptop-off E-stop, and the hardware override with
+>   the Teensy halted were not tested.
+> - **No stock mode.** Vehicle 2's stock ECU was destroyed on 2026-12-13. When the relays drop to
+>   STOCK, the motors are left unpowered and the car coasts.
+> - **Placeholder constants.** The build prints "vehicle 2 constants are PLACEHOLDERS". The warning
+>   and the team's documents do not agree on every constant.
+> - **The 0.25 m/s speed cap is not in this firmware**, which allows 1.0 m/s forward. A laptop script
+>   sets the cap at run time, and the car has run without it more than once.
+> - **A software `ESTOP` leaves the relays in DBW.** To disconnect the motors, press the E-stop or put
+>   SwC in KILL.
+>
+> Details and sources: [Vehicle 2: status and limits](../docs/build/vehicle2.md).
+
+## The vehicle firmware, `mitt_dbw`
+
+Merged on 2026-12-30 from Team 2's fork. It closes the steering and drive loops, reads the RC
+receiver, runs the safety state machine and speaks micro-ROS. The version demonstrated on
+2026-12-21 is commit `96db352`.
+
+```bash
+cd firmware/mitt_dbw
+./test/host/run_host_tests.sh        # decision code on the PC, g++ only
+./scripts/build_microros_lib.sh      # needs Docker; first time, and after any mitt_msgs change
+pio run -e mitt_dbw_v2               # build; add "-t upload" to flash
+```
+
+Wheels off the ground for the first arm after every flash. CI builds `bench/` only, so run these
+yourself after a change. The team's guides are in Korean:
+[setup](../docs/02_guide/01_firmware/04_setup_guide.md),
+[code structure](../docs/01_development/01_firmware/06_firmware_code_structure.md).
+
+## The bench sketches, `bench`
+
+**Three sketches came first.** They cover steps 3, 4 and 5 of the five-step bench order in
 [`03-electrical.md §3.5.3`](../docs/build/03-electrical.md#353-build-the-circuit-twice-and-not-for-the-reason-it-sounds-like),
 and nothing beyond it.
 
@@ -14,12 +56,10 @@ and nothing beyond it.
 | 4 | `as5600_check` | air gap set by AGC, and **no wrap** over the full mechanical travel |
 | 5 | `quad_count` | counts rise one way and fall the other — the first proof of the half-pitch offset |
 
-> [!IMPORTANT]
-> **The vehicle firmware does not exist yet.** Nothing here closes a loop, drives a motor,
-> speaks micro-ROS, reads i-BUS or implements the safety state machine. Those are Stages 0–2
-> in [`04-firmware.md`](../docs/build/04-firmware.md), and that page describes what they must
-> do rather than shipping something that does it.
->
+Team 2 added seven more environments for Stages 0–3, among them `pot_check` for the steering
+potentiometer and `tune_bench` for the loops. `bench/platformio.ini` says what each one does. **Some
+of them drive the motors.**
+
 > *This README exists because the build pages referred to "a scan sketch" and "the decoder" as
 > though they were on the shelf, and until 2026-11-07 there was no `firmware/` directory at
 > all. A procedure that names a tool nobody has written is a procedure nobody can follow.*
@@ -62,8 +102,8 @@ Both are the kind that are easy to type wrong and impossible to notice:
 
 ## Status
 
-Written 2026-11-07. **Built in CI against the pinned `teensy@6.0.0` platform; never run on
-hardware.** The first person to flash them should expect to fix something, and should fix it here
+The three sketches above were written 2026-11-07. **Built in CI against the pinned `teensy@6.0.0`
+platform; not run on hardware when this was written.** The first person to flash them should expect to fix something, and should fix it here
 rather than in a copy.
 
 *Until 2026-11-07 this said "syntax-checked against stub headers; never compiled" — and nothing

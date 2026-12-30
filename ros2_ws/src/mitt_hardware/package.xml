@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mitt_hardware</name>
+  <version>0.1.0</version>
+  <description>ros2_control hardware plugin of the real MITT vehicle (mitt_hardware/MittSystem):
+    joint commands of ackermann_steering_controller to /mitt/dbw/command, /mitt/dbw/status to
+    joint states, over the micro-ROS agent to the Teensy 4.1.</description>
+  <maintainer email="track-e@example.invalid">Track E</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>hardware_interface</depend>
+  <depend>mitt_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_index_cpp</test_depend>
+  <test_depend>mitt_control</test_depend>  <!-- mitt.urdf.xacro: $(find mitt_control) -->
+  <test_depend>mitt_description</test_depend>
+  <test_depend>steering_controllers_library</test_depend>
+  <test_depend>xacro</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

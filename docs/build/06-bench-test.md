@@ -46,16 +46,16 @@ specific way this vehicle can fail; each has a defined behavior; each is testabl
 
 | # | Loss scenario | How to induce | Expected immediate behavior | Expected steering behavior | Observed | Pass |
 |---|---|---|---|---|---|---|
-| 1 | **Command loss** | Kill the publisher (staleness > 500 ms) | Teensy → `ESTOP`: throttle → 0 | **Centered**, then motor de-energized | | ☐ |
-| 2 | **USB link loss** | Unplug `/dev/mitt_dbw` | Teensy → `ESTOP` autonomously; laptop halts Nav2 | Centered, then de-energized | | ☐ |
-| 3 | **RC loss** | Power off the transmitter | Teensy → `ESTOP`: throttle → 0 | Centered, then de-energized | | ☐ |
-| 4 | **Battery sag / brownout** | Force a stall while watching the logic rail; or bench-drop the logic rail | Logic rail below threshold → MUX coil drops → **revert to STOCK**. *The driver's own low-voltage cutoff was listed here as a second layer. It is not one: the MDDS30's `SW7:SW8` monitor — set to `10`, SLA, for this [`Aroma 6-FM-4.5` pack](../design/vehicle.md#311-the-traction-pack-from-its-own-label) — **blinks the error LED and maintains motor power**. The manual: *"the power to the motor will be maintained and will not be cut out."* It warns; it does not cut.* | steering motor de-energizes with the coil → **freewheel** | | ☐ |
-| 5 | **E-stop pressed** | Press it — **also repeat with the laptop powered off** | Traction power cut; MUX coil dropped → STOCK | steering motor loses power → **freewheel** | | ☐ |
-| 5a | **E-stop released mid-turn** *(added 2026-11-10)* | Command the steering well off center, press the E-stop **while it is turned**, wait 5 s, release | **Nothing moves on release.** Scope or logic-probe `RC1` and `RC2` while the button is down: **both 1.5 ms**. After re-arming, with the wheels held still at their setpoint and zero speed commanded, neither motor LED on the driver is lit — no creep, no error LED | does not jump on release; tracks normally after re-arm | | ☐ |
-| 6 | **Driver signal loss** | Halt the Teensy (hold reset) while a motor is commanded | **R/C signal-loss timeout** stops both motors — on the MDDS30 that is `SW6=0`, after **100 ms** | steering motor stops | | ☐ |
-| 7 | **Steering at limit / jam** | Command beyond the mechanical stop | Teensy clamps effort **toward center only**, sets stall bit | holds at limit, no further drive into the stop | | ☐ |
-| 8 | **Teensy firmware hang** | **Not the reset button — that is row 6.** Flash the build with the deliberate-hang command ([§4.4](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited)), command a motor, trigger the hang | **Motor keeps running until the watchdog fires**, then stops (row 6) while the Teensy reboots to neutral. Record the time from hang to stop | freewheel or held per §6.3 | | ☐ |
-| 9 | **Angle sensor fault** | Unplug the sensor / short I²C | Teensy → `ESTOP`, encoder-fault bit set | de-energized — **must not** drive to a garbage target | | ☐ |
+| 1 | **Command loss** | Kill the publisher (staleness > 500 ms) | Teensy → `ESTOP`: throttle → 0 | **Centered**, then motor de-energized | *Not tested (vehicle 2)* | ☐ |
+| 2 | **USB link loss** | Unplug `/dev/mitt_dbw` | Teensy → `ESTOP` autonomously; laptop halts Nav2 | Centered, then de-energized | Seen once as an incident, not a test: a 5.56 s link gap in an autonomous run → `ESTOP`, the car stopped (2026-12-20 20:56). Nav2 halt not recorded | ☐ |
+| 3 | **RC loss** | Power off the transmitter | Teensy → `ESTOP`: throttle → 0 | Centered, then de-energized | Bench: transmitter off → no frames, RC loss detected in 100 ms (2026-11-23). Not repeated on the integrated firmware | ☐ |
+| 4 | **Battery sag / brownout** | Force a stall while watching the logic rail; or bench-drop the logic rail | Logic rail below threshold → MUX coil drops → **revert to STOCK**. *The driver's own low-voltage cutoff was listed here as a second layer. It is not one: the MDDS30's `SW7:SW8` monitor — set to `10`, SLA, for this [`Aroma 6-FM-4.5` pack](../design/vehicle.md#311-the-traction-pack-from-its-own-label) — **blinks the error LED and maintains motor power**. The manual: *"the power to the motor will be maintained and will not be cut out."* It warns; it does not cut.* | steering motor de-energizes with the coil → **freewheel** | *Not tested (vehicle 2)* | ☐ |
+| 5 | **E-stop pressed** | Press it — **also repeat with the laptop powered off** | Traction power cut; MUX coil dropped → STOCK | steering motor loses power → **freewheel** | Bench: gate LOW → STOCK in the same ms as the first sense LOW; arm refused while pressed (2026-11-28). Press/release and re-arm twice, faults 0 (2026-12-20). **Laptop-off repeat not done.** STOCK has no stock ECU behind it | ☐ |
+| 5a | **E-stop released mid-turn** *(added 2026-11-10)* | Command the steering well off center, press the E-stop **while it is turned**, wait 5 s, release | **Nothing moves on release.** Scope or logic-probe `RC1` and `RC2` while the button is down: **both 1.5 ms**. After re-arming, with the wheels held still at their setpoint and zero speed commanded, neither motor LED on the driver is lit — no creep, no error LED | does not jump on release; tracks normally after re-arm | *Not tested (vehicle 2)* | ☐ |
+| 6 | **Driver signal loss** | Halt the Teensy (hold reset) while a motor is commanded | **R/C signal-loss timeout** stops both motors — on the MDDS30 that is `SW6=0`, after **100 ms** | steering motor stops | *Not tested (vehicle 2)* (Teensy never halted with a motor commanded) | ☐ |
+| 7 | **Steering at limit / jam** | Command beyond the mechanical stop | Teensy clamps effort **toward center only**, sets stall bit | holds at limit, no further drive into the stop | Setpoint clamped 1.5° inside each lock; `AT_LIMIT` set about 14% of autonomous time. Commanding past the stop not run as a test | ☐ |
+| 8 | **Teensy firmware hang** | **Not the reset button — that is row 6.** Flash the build with the deliberate-hang command ([§4.4](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited)), command a motor, trigger the hang | **Motor keeps running until the watchdog fires**, then stops (row 6) while the Teensy reboots to neutral. Record the time from hang to stop | freewheel or held per §6.3 | *Not tested (vehicle 2)* | ☐ |
+| 9 | **Angle sensor fault** | Unplug the sensor / short I²C | Teensy → `ESTOP`, encoder-fault bit set | de-energized — **must not** drive to a garbage target | AS5600 not reading → zero refused, would not arm (2026-12-19). Unplugging the potentiometer not tested | ☐ |
 
 > [!CAUTION]
 > **Row 2 changed direction — verify it deliberately**
@@ -99,9 +99,9 @@ Both layers, tested separately. Layer B is the **condition D3 was adopted on**
 
 | Layer | Test | Expected | Observed | Pass |
 |---|---|---|---|---|
-| **A — RC serial** | Take the sticks in `AUTONOMOUS` | Mode → `MANUAL_RC` within **≤ 200 ms**; sticks command an **angle**, loop still closed | | ☐ |
-| **B — hardware MUX** | **Hold the Teensy in reset**, flip the MUX channel | Transmitter drives the MDDS30 **directly**; steering responds with the Teensy dead | | ☐ |
-| B — feel | Compare A and B by hand | B commands raw **effort**, open-loop — a different feel. Record it | | ☐ |
+| **A — RC serial** | Take the sticks in `AUTONOMOUS` | Mode → `MANUAL_RC` within **≤ 200 ms**; sticks command an **angle**, loop still closed | RC driving in `MANUAL_RC` on the floor (2026-12-20); switch time from `AUTONOMOUS` not measured | ☐ |
+| **B — hardware MUX** | **Hold the Teensy in reset**, flip the MUX channel | Transmitter drives the MDDS30 **directly**; steering responds with the Teensy dead | **Not done with the Teensy halted.** 2026-12-19 sweep with the Teensy alive; back to A the car rolled backwards 4 times | ☐ |
+| B — feel | Compare A and B by hand | B commands raw **effort**, open-loop — a different feel. Record it | *Not recorded* | ☐ |
 
 **Record:** Layer B behavior in the validation report, including the effort-vs-angle
 difference. An operator should never meet that difference for the first time during an
@@ -144,23 +144,27 @@ steps 1–2 (step 3 happens in [step 7](07-manual-drive.md) on the ground):
 **Stage 4 — full integration on the chassis, wheels on stands:**
 
 - [ ] Failsafe matrix repeated on the fully assembled vehicle
-- [ ] Steering mechanical limits measured — actual travel vs. the ±22.5° design target
-- [ ] Drive-encoder ticks increment correctly under powered rotation
-- [ ] Angle sensor monotonic across full travel — **no wrap** (FMEA row 2)
+- [x] Steering mechanical limits measured — actual travel vs. the ±22.5° design target
+- [x] Drive-encoder ticks increment correctly under powered rotation
+- [x] Angle sensor monotonic across full travel — **no wrap** (FMEA row 2)
 - [ ] **No logic-rail brownout under steering stall** — measure it, do not assume
+
+> **Vehicle 2 (2026-12-21):** limits 15.52° / 20.46° (front right wheel); ticks increase forward under power; potentiometer has no
+> wrap. The failsafe matrix, freewheel, STOCK default, laptop-off E-stop and Layer B with the Teensy halted were **not** run
+> (§6.2 Observed column), and the logic rail under stall was not measured.
 
 **Record sheet — Stage 4** · [how to read the Reference column](index.md#reference-and-yours)
 
 | Measurement | Units | Reference | Yours | Why that reference |
 |---|---|---|---|---|
-| Measured full-left road-wheel angle | ° | ≈ 22.5 *(design limit)* | | [vehicle.md](../design/vehicle.md) steering limit |
-| Measured full-right road-wheel angle | ° | ≈ 22.5 *(design limit)* | | Asymmetry here is real and must reach the Ackermann config |
-| Logic rail during steering stall | V | — *(not measured on #1)* | | |
-| Logic rail sag vs. rest | V | **negligible** *(target)* | | A sag means the two-rail split is not isolating |
-| Steering stall current | A | **< 5 A** *(limit)* | | Micro-Fit 3.0 is about 5 A a circuit, and this motor stalls at its end-stops as a matter of course — [02-mechanical §2.2](02-mechanical.md#22-teardown) |
-| Drive stall current (paralleled) | A | **< 30 A** *(continuous)* | | MDDS30 rating: 30 A continuous, 80 A peak, derated to 30 A above 100 °C. *Read 32 A until 2026-11-09 — the Sabertooth 2x32, never fitted ([dbw.md §4.1](../design/dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29))* |
-| Measured sensor-shaft travel, lock-to-lock | ° | **≤ 340°** *(limit)* | | Past 340° the AS5600 wraps and the angle is ambiguous |
-| Drive-encoder PPR (measured, not inherited) | — | **36 counts/rev** *(computed)* | | 18 magnets → 9 electrical cycles → ×4 decoding |
+| Measured full-left road-wheel angle | ° | ≈ 22.5 *(design limit)* | **15.52** front right wheel (outer), lines + trigonometry, 2026-11-28 | [vehicle.md](../design/vehicle.md) steering limit |
+| Measured full-right road-wheel angle | ° | ≈ 22.5 *(design limit)* | **20.46** front right wheel (inner); the twin still takes one symmetric 15.52 | Asymmetry here is real and must reach the Ackermann config |
+| Logic rail during steering stall | V | — *(not measured on #1)* | *Not measured* | |
+| Logic rail sag vs. rest | V | **negligible** *(target)* | *Not measured* | A sag means the two-rail split is not isolating |
+| Steering stall current | A | **< 5 A** *(limit)* | *Not measured* | Micro-Fit 3.0 is about 5 A a circuit, and this motor stalls at its end-stops as a matter of course — [02-mechanical §2.2](02-mechanical.md#22-teardown) |
+| Drive stall current (paralleled) | A | **< 30 A** *(continuous)* | *Not measured* | MDDS30 rating: 30 A continuous, 80 A peak, derated to 30 A above 100 °C. *Read 32 A until 2026-11-09 — the Sabertooth 2x32, never fitted ([dbw.md §4.1](../design/dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29))* |
+| Measured sensor-shaft travel, lock-to-lock | ° | **≤ 340°** *(limit)* | **≈ 36°** (potentiometer on the kingpin, 486 counts) | Past 340° the AS5600 wraps and the angle is ambiguous |
+| Drive-encoder PPR (measured, not inherited) | — | **36 counts/rev** *(computed)* | **36** effective: roll-out 0.017884 m/tick × 36 = 0.644 m vs 0.643 m rolled | 18 magnets → 9 electrical cycles → ×4 decoding |
 
 ---
 
@@ -198,14 +202,19 @@ sample, and the acceptance criterion below governs the fit, not any single row.*
 
 | Point | Road-wheel angle θ (°) | Raw counts | Residual (°) |
 |---|---|---|---|
-| Full left | *(measure)* | *(measure)* | — |
-| Intermediate 1 | *(measure)* | *(measure)* | *(compute)* |
-| Center | 0 | `c0` = *(measure)* | — |
-| Intermediate 2 | *(measure)* | *(measure)* | *(compute)* |
-| Full right | *(measure)* | *(measure)* | — |
+| Full left | +15.52 *(2026-11-28 lines, not a gauge)* | 3709 | — |
+| Intermediate 1 | *not taken* | — | *not computed* |
+| Center | 0 | `c0` = **3503** (wheel parallel to the body) | — |
+| Intermediate 2 | *not taken* | — | *not computed* |
+| Full right | −20.46 *(same)* | 3223 | — |
 
 `k` = *(compute)* °/count · linearity residual max = *(compute)* ° · artifact:
 `config/calibration/steering.yaml`
+
+> **Vehicle 2 (2026-12-20, potentiometer, firmware `1af2909`):** `k` = 35.98° / 486 = **0.07403 °/count**; residual not computed
+> (no intermediate points). Sweep after re-zero: straight 0.00°, left +15.60° (expected +15.89°), right −20.09° (expected −20.09°).
+> Setpoint ±0.3927 rad cannot reach ±22.5°: the firmware clamps 1.5° inside each lock (+13.75° / −19.23° commanded on the floor).
+> `fb7cc82`, [validation report §3](validation-report.md#3-calibration-06-part-b).
 
 **Setpoint normalization check** ([calibration.md §1.3](../design/calibration.md#13-setpoint-normalization-check)):
 `DbwCommand.steering_angle = +0.3927` rad must produce a **measured** +22.5° at the wheels;
@@ -240,12 +249,16 @@ Acceptance is on the mean and the verification drive below, not on any one run.*
 
 | Run | Measured distance `L` (m) | `Δticks` | `meters_per_tick` |
 |---|---|---|---|
-| 1 | *(measure)* | *(measure)* | *(compute)* |
-| 2 | *(measure)* | *(measure)* | *(compute)* |
-| 3 | *(measure)* | *(measure)* | *(compute)* |
-| **Mean** | | | *(compute)* |
+| 1 | 8.00 | 448 | 0.0178571 |
+| 2 | 8.00 | 447 | 0.0178971 |
+| 3 | 8.00 | 447 | 0.0178971 |
+| **Mean** | 8.00 | 447.3 | **0.017884** (spread 0.22%) |
 
 Loaded rolling circumference = *(measure)* m · artifact: `config/calibration/odom.yaml`
+
+> **Vehicle 2:** pushed by hand on a taped 8.00 m (no 10 m tape), E-stop released and SwC on KILL — with the E-stop pressed the
+> encoder did not count (2026-12-20 23:49–23:56). Rolling circumference 0.643 m (2026-10-30). `odom.yaml` still holds 0.0178611
+> (0.643 / 36, +0.13% off), not changed the night before the demo. **Verification, 20 m straight: 4.17 / 1.30 / 3.96%** (1 of 3 within 2%).
 
 **Verification:** drive a fresh measured 20 m straight line; integrated odometry must match
 within **~2%**. Then drive a known square loop — the closure error is the *fused* odometry
@@ -314,13 +327,17 @@ here is yours. Acceptance is the projection check below.*
 
 | Sensor | x (m) | y (m) | z (m) | roll (°) | pitch (°) | yaw (°) |
 |---|---|---|---|---|---|---|
-| `camera_link` | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* |
-| `laser`/`lidar_link` | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* |
-| `imu_link` | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* |
-| `gnss_link` (optional) | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* | *(measure)* |
+| `camera_link` | *not measured* | *not measured* | *not measured* | *not measured* | *not measured* | *not measured* |
+| `laser`/`lidar_link` | 0.57 | 0 | 0.415 | *not measured* | *not measured* | 180 |
+| `imu_link` | *URDF estimate* | *URDF estimate* | *URDF estimate* | *not measured* | *not measured* | *not measured* |
+| `gnss_link` (optional) | — | — | — | — | — | — |
 
 **Verification:** overlay projected LiDAR points on a camera image of a known scene; points
 must land on the corresponding structure.
+
+> **Vehicle 2:** LiDAR x refined with a box face 1.13 m ahead of the rear axle (read 1.179 m at x 0.62, 1.129 m at 0.57); yaw 180°
+> checked with a hand in front; z is the scan plane, 0.415 m (2026-12-20). IMU on the rear axle centre per the team, URDF
+> (0.187, 0, 0.162) not changed. Camera not used. The LiDAR–camera projection check was not done. `config/calibration/extrinsics.yaml`.
 
 > [!CAUTION]
 > **Extrinsics are only valid while the mast holds its geometry**
@@ -386,7 +403,7 @@ re-flashed firmware.
 - [ ] Every row of the §6.2 failsafe table verified wheels-off, 5a included
 - [ ] Freewheel-on-E-stop confirmed (or hold-behavior re-analyzed for a wiper-motor build)
 - [ ] Default = STOCK on every power-up and every fault
-- [ ] Steering mechanical limits measured against the ±22.5° target
+- [x] Steering mechanical limits measured against the ±22.5° target
 - [ ] No logic-rail brownout under steering stall
 - [ ] Drive stall current confirmed **< 30 A/channel continuous**
 - [ ] Steering sweep verifies within ±1° and returns to 0° at center
@@ -395,6 +412,11 @@ re-flashed firmware.
 - [ ] LiDAR points project onto the correct camera structure
 - [ ] IMU verified; yaw changes correctly through a known 90°
 - [ ] All seven calibration artifacts committed with full stamps
+
+> **Vehicle 2 (2026-12-21):** steering limits measured (15.52° / 20.46°). Odometry over 20 m: 4.17 / 1.30 / 3.96% — **not within 2%**.
+> Steering sweep checked against the end angles, not a gauge. No camera calibration, no LiDAR–camera projection, no 90° yaw test.
+> Committed under `config/calibration/`: `steering.yaml`, `odom.yaml` (placeholder value), `extrinsics.yaml`, `imu.yaml`,
+> `time_sync.yaml`. Failsafe rows: §6.2. [Validation report](validation-report.md).
 
 ---
 

@@ -1,0 +1,16 @@
+# Time synchronisation, vehicle 2 (docs/design/calibration.md §6, §7). File name [POLICY]:
+# calibration.md §7 says "offset recorded in bridge config; loopback-latency note".
+#
+# RECORD ONLY. mitt_hardware judges staleness by the laptop's receive time, not by
+# DbwStatus.stamp, until uros_time_synced is true.
+
+vehicle: 2
+date: "2026-12-20"
+operator: "team 2"
+vehicle_serial: "vehicle 2"
+firmware_commit: "2161fa7"   # firmware/imu (before the 2026-12-20 branch restructure: e717ee4, same source tree)
+software_commit: null
+
+usb_loopback_ms_mean: null  # §6 step 3, not measured
+uros_time_synced: false     # §6 step 2, not verified
+offset_ms: null

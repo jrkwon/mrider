@@ -1,0 +1,21 @@
+# Sensor extrinsics, vehicle 2 (docs/design/calibration.md §4, §7).
+#
+# RECORD ONLY. The values in use are the URDF joints (mitt_description/urdf/mitt_sensors.xacro),
+# which calibration.md §4.4 allows ("or the URDF <joint> origins"). This file records how far
+# they have been checked.
+
+vehicle: 2
+date: "2026-12-20"
+operator: "team 2"
+vehicle_serial: "vehicle 2"
+firmware_commit: "2161fa7"   # firmware/imu (before the 2026-12-20 branch restructure: e717ee4, same source tree)
+software_commit: null
+
+laser_joint: {source: "vehicle2.yaml lidar_x/y/z and lidar_yaw_deg", measured: true, refined: true,   # §4.2, §4.3
+              xyz_tape: "0.62 0 0.40 m from the rear axle centre and the floor, rough; y: 25 cm to both sides, 2026-12-20",
+              x_refined: "0.57: a box face 1.13 m (tape) ahead of the rear axle read 1.179 m at x 0.62 and 1.129 m at x 0.57, 2026-12-20",
+              yaw_fine: "within 1 deg of 180: the box face read +3.0 deg; tape from the left and right front wheels differed by about 3 cm (box itself 3.4-3.9 deg), 2026-12-20",
+              yaw_checked: "180 deg (vehicle2.yaml lidar_yaw_deg): hand in front of the LiDAR showed at 180 deg with yaw 0, 2026-12-20"}
+imu_joint: {source: "URDF estimate (0.187, 0, 0.162)", measured: false,   # §5 step 4
+            team_note: "on the rear axle centre (team, 2026-12-20); URDF not changed: ekf_indoor.yaml fuses only IMU yaw and yaw rate, which do not depend on where the IMU sits"}
+camera_joint: {source: "URDF estimate", measured: false, refined: false}  # §4.4

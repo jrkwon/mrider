@@ -57,8 +57,21 @@ def generate_launch_description():
                     LaunchConfiguration("use_sim_time"), value_type=bool)},
             ],
             remappings=[
-                ("/cmd_vel_out",
-                 "/ackermann_steering_controller/reference_unstamped"),
+                ("/cmd_vel_out", "/cmd_vel_mux"),
+            ],
+            output="screen",
+        ),
+        # -0.0 -> +0.0 before the controller: atan(omega L / -0.0) steers a standing
+        # car the wrong way (scripts/zero_sign_filter.py, 2026-12-20).
+        Node(
+            package="mitt_control",
+            executable="zero_sign_filter.py",
+            name="zero_sign_filter",
+            parameters=[{"use_sim_time": ParameterValue(
+                LaunchConfiguration("use_sim_time"), value_type=bool)}],
+            remappings=[
+                ("cmd_vel_in", "/cmd_vel_mux"),
+                ("cmd_vel_out", "/ackermann_steering_controller/reference_unstamped"),
             ],
             output="screen",
         ),

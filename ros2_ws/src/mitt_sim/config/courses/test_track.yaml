@@ -1,0 +1,33 @@
+# Odometry test track for the twin: a long, wide corridor ring.
+#
+# The odometry gate (docs/design/software.md section 8) needs a 20 m straight and room for a
+# figure-8, neither of which fits the 2.5 m corridors of loop_course. The bottom corridor here is
+# 30 m long and 6.5 m wide: the straight runs along it, the figure-8 is laid out inside it.
+# Regenerate after editing:
+#
+#   ros2 run mitt_bench make_course ros2_ws/src/mitt_sim/config/courses/test_track.yaml \
+#       --sdf ros2_ws/src/mitt_sim/worlds/test_track.sdf \
+#       --map ros2_ws/src/mitt_sim/config/courses/test_track_map
+#
+# Not a model of any real space: the walls are only there for the LiDAR and to keep a run honest.
+
+name: test_track
+
+outer:
+  x_min: -15.0
+  x_max: 15.0
+  y_min: -4.0
+  y_max: 9.5
+corridor_width: 6.5            # leaves a 0.5 m thin block between the bottom and top corridors
+wall_height: 2.0
+wall_thickness: 0.15
+
+start: {x: -13.0, y: -0.75, yaw: 0.0}   # the straight: bottom corridor centreline, heading +x
+
+alcoves:
+  - {wall: outer_bottom, at: -6.0, width: 1.0, depth: 0.4}
+  - {wall: outer_bottom, at: 7.0, width: 1.6, depth: 0.6}
+  - {wall: outer_top, at: 2.0, width: 1.0, depth: 0.4}
+
+pillars:
+  - {wall: outer_bottom, at: 1.0, size: 0.3}

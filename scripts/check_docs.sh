@@ -415,11 +415,15 @@ for f in docs/images/*.svg docs/images/*.png; do
     [ -z "$HITS" ] && ORPHAN="$ORPHAN $b"
 done
 MISSING=""
-for ref in $(grep -rhoE '(\]\(|src=")[^")]*images/[A-Za-z0-9._-]+\.(svg|png)' \
-                 --include='*.md' docs README.md 2>/dev/null \
-             | sed 's|.*/||' | sort -u); do
-    [ -e "docs/images/$ref" ] || MISSING="$MISSING $ref"
-done
+# A figure lives in docs/images/, or in an images/ folder beside its page (the
+# vehicle 2 team's pages, docs/01_development and the rest). Accept either.
+while IFS=: read -r page link; do
+    [ -n "$link" ] || continue
+    rel="$(printf '%s' "$link" | sed -E 's/^(\]\(|src=")//')"
+    ref="${rel##*/}"
+    [ -e "docs/images/$ref" ] || [ -e "$(dirname "$page")/$rel" ] || MISSING="$MISSING $ref"
+done < <(grep -roE '(\]\(|src=")[^")]*images/[A-Za-z0-9._-]+\.(svg|png)' \
+             --include='*.md' docs README.md 2>/dev/null | sort -u)
 if [ -n "$ORPHAN" ] || [ -n "$MISSING" ]; then
     [ -n "$ORPHAN" ]  && printf "   nothing links to:%s\n" "$ORPHAN" >&2
     [ -n "$MISSING" ] && printf "   linked but absent:%s\n" "$MISSING" >&2

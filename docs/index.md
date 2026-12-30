@@ -50,14 +50,21 @@ reuses.
 >
 > The design documents are consensus-reviewed and authoritative. The **digital twin runs
 > end to end** — Gazebo Harmonic, `slam_toolbox` mapping, and Nav2 reaching goals
-> ([run it yourself](run-the-twin.md)). Hardware sourcing is underway
-> ([order log](order-log.md)); nothing has been built yet.
+> ([run it yourself](run-the-twin.md)). **Vehicle 2**, built by a
+> student team, was demonstrated on 2026-12-21.
 >
-> The [Build Guide](build/index.md) is written from the designs but has **not been
-> validated on a physical vehicle** — those pages carry a *Draft* banner.
+> The [Build Guide](build/index.md) is written from the designs and has **not been completed end
+> to end on a physical vehicle**. Its pages carry vehicle 2's results where the team recorded them.
 >
 > MRider is taught as **[자율주행미들웨어응용](course/syllabus.md)** in Fall 2026, where four
 > student tracks build the subsystems that are still missing.
+
+> [!CAUTION]
+> **The vehicle firmware and real-car launch setup are for vehicle 2 only**
+>
+> The failsafe matrix and the staged bring-up were not completed, some constants are still marked
+> as placeholders, vehicle 2 has lost its stock ECU, and the 0.25 m/s speed cap is set by a script
+> at run time. Read [Vehicle 2: status and limits](build/vehicle2.md) before powering anything.
 
 ## System at a Glance
 

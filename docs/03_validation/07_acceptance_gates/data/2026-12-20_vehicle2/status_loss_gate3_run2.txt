@@ -1,0 +1,35 @@
+# status_loss.py gate3_usb30_2_20261220_234854
+379200 messages over 1820.5 s of the laptop clock: 208.30 Hz (sent 208.33 Hz)
+receive gaps > 0.25 s: 28, of them with the firmware stamp continuous: 28
+  t=    15.1 s   receive +0.58 s   firmware stamp +0.005 s
+  t=    48.4 s   receive +0.70 s   firmware stamp +0.005 s
+  t=    81.5 s   receive +0.66 s   firmware stamp +0.005 s
+  t=   114.6 s   receive +0.77 s   firmware stamp +0.005 s
+  t=   147.9 s   receive +0.66 s   firmware stamp +0.005 s
+  t=   196.5 s   receive +0.76 s   firmware stamp +0.005 s
+  t=   229.7 s   receive +0.82 s   firmware stamp +0.005 s
+  t=   262.9 s   receive +0.57 s   firmware stamp +0.005 s
+  t=   296.1 s   receive +0.69 s   firmware stamp +0.004 s
+  t=   329.2 s   receive +0.67 s   firmware stamp +0.005 s
+  t=   362.3 s   receive +0.64 s   firmware stamp +0.005 s
+  t=   395.5 s   receive +0.59 s   firmware stamp +0.004 s
+  t=   428.6 s   receive +0.71 s   firmware stamp +0.005 s
+  t=   461.5 s   receive +0.65 s   firmware stamp +0.005 s
+  t=   494.4 s   receive +0.63 s   firmware stamp +0.005 s
+  t=   527.5 s   receive +0.67 s   firmware stamp +0.005 s
+  t=   560.5 s   receive +0.65 s   firmware stamp +0.005 s
+  t=   593.6 s   receive +0.64 s   firmware stamp +0.005 s
+  t=   626.8 s   receive +0.66 s   firmware stamp +0.005 s
+  t=   660.0 s   receive +0.68 s   firmware stamp +0.005 s
+  t=   693.1 s   receive +0.74 s   firmware stamp +0.005 s
+  t=   726.5 s   receive +0.61 s   firmware stamp +0.005 s
+  t=   759.5 s   receive +0.66 s   firmware stamp +0.005 s
+  t=   792.7 s   receive +0.60 s   firmware stamp +0.005 s
+  t=   841.1 s   receive +0.60 s   firmware stamp +0.005 s
+  t=  1051.5 s   receive +0.41 s   firmware stamp +0.005 s
+  t=  1181.9 s   receive +0.41 s   firmware stamp +0.005 s
+  t=  1214.6 s   receive +0.43 s   firmware stamp +0.005 s
+losses (both clocks jump > 14 ms): 2
+  t=  1448.7 s   0.029 s of firmware time
+  t=  1733.9 s   0.016 s of firmware time
+messages short of the sent rate over the run: 69 (clock steps and clock speed count too, not only losses)

@@ -1,0 +1,35 @@
+# Drive odometry: encoder ticks -> metres, vehicle 2 (docs/design/calibration.md §2, §7).
+#
+# READ AT RUN TIME. real.launch.py passes this directory to xacro (calibration_dir:=), and
+# mitt_ros2_control.xacro hands meters_per_tick to mitt_hardware/MittSystem, which integrates
+# DbwStatus.drive_ticks into the rear wheel joint position. A new value needs a relaunch, not a
+# rebuild. real.launch.py refuses to start if `vehicle` differs from vehicle:= or
+# meters_per_tick is not a positive number.
+#
+# The firmware has its own copy (firmware/mitt_dbw/include/config/vehicle_config.h
+# kMetersPerTick) for DbwStatus.wheel_speed. Change both in the same commit.
+
+vehicle: 2
+date: "2026-12-20"
+operator: "team 2"
+vehicle_serial: "vehicle 2"
+firmware_commit: "2161fa7"          # firmware/imu when this file was written (was e717ee4, same source tree)
+software_commit: null               # ros2_ws commit of this file; fill in when committed
+
+# [MEASURE] PLACEHOLDER, not a rollout. 0.643 m loaded rolling circumference (tyre mark, one
+# revolution, 2026-10-30, mitt_description/config/vehicles/vehicle2.yaml) / 36 counts per wheel
+# revolution (18 magnets -> 9 electrical cycles x4, docs/build/06-bench-test.md Stage 4,
+# computed, not counted on this car). Replace with the rollout of calibration.md §2.1 step 3.
+meters_per_tick: 0.0178611
+source: placeholder                 # placeholder | rollout
+rolling_circumference_m: 0.643
+ticks_per_wheel_rev: 36             # computed
+
+# [MEASURE] firmware kDriveTicksSign = +1, NOT VERIFIED: roll the car forward by hand and check
+# that drive_ticks grows (04 §7). The plugin assumes + = forward.
+drive_ticks_sign: +1
+
+# calibration.md §2.1 step 3: push the car a taped straight distance L, record the drive_ticks
+# delta, meters_per_tick = L / |delta|, three runs, average. One entry per run:
+#   - {date: "YYYY-MM-DD", distance_m: 10.0, delta_ticks: 0, firmware_commit: "..."}
+runs: []

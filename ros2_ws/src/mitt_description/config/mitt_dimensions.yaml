@@ -67,6 +67,16 @@ payload_mass: 6.0        # kg  estimate (weigh it as built)
 # Consequence: camera framing changes for phase-2 behavior cloning.
 mast_height: 0.65        # m   estimate (set by the measured tip-over margin)
 camera_pitch_deg: -12.0  #     downward tilt to frame the floor 2-8 m ahead
+# Yaw of laser_link about +z on the mast, CCW positive. 0 = the LiDAR's 0-degree
+# ray points forward (+x), as built in this file's model. A LiDAR bolted on the
+# other way round reads 180 here; nothing else changes, the TF carries it.
+lidar_yaw_deg: 0.0       # deg estimate (as designed)
+# Where the LiDAR's scan centre sits, from base_link. lidar_z 0 means "on the mast
+# as modelled" (x = 45 % of the wheelbase, z = mast_height - 0.06) and lidar_x and
+# lidar_y are then unused. A LiDAR mounted elsewhere gives all three.
+lidar_x: 0.0             # m   unused while lidar_z is 0
+lidar_y: 0.0             # m   left of the centreline; unused while lidar_z is 0
+lidar_z: 0.0             # m   0 = on the mast (as designed)
 
 # --- Steering ---------------------------------------------------------------
 # Design target inherited from B-MROVER, consistent across three of its files.

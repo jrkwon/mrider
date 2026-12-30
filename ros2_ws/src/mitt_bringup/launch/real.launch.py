@@ -56,6 +56,15 @@ Before any node runs it checks, and stops with the reason:
      pluginlib error forty lines up the log.
   3. The device nodes exist. A missing /dev/mitt_dbw otherwise shows up as
      an agent that waits forever in silence.
+  4. The laptop's calibration file REPO/config/calibration/odom.yaml exists, is
+     this vehicle's, and has a positive meters_per_tick. mitt_hardware gets it
+     through xacro calibration_dir:= (docs/design/calibration.md 2.1, 7).
+     calibration_dir:= overrides where it is looked for. (Added 2026-12-20.)
+  5. ROS_LOCALHOST_ONLY is not 1. setup_env.sh sets 1 for the twin, but the
+     micro-ROS agent ignores it (it builds its Fast DDS participant itself), so
+     with 1 this laptop's nodes never see /mitt/dbw/status and mitt_hardware
+     fails to activate after 10 s. The vehicle's own domain (check 1) is the
+     isolation that remains, as software.md 3.4 intends. (Added 2026-12-20.)
 
 THERE IS NO IMU DRIVER HERE, BECAUSE THE IMU IS NOT THE LAPTOP'S
 ---------------------------------------------------------------
@@ -67,6 +76,7 @@ mentions it - and a silent /imu/data is a firmware or wiring fault, not a
 missing launch argument.
 """
 
+import math
 import os
 import sys
 
@@ -145,6 +155,52 @@ def _lidar_executable():
     return None
 
 
+def _find_calibration_dir():
+    """
+    Find REPO/config/calibration by walking up from the installed share.
+
+    The install tree lives inside the clone (ros2_ws/install/mitt_bringup/
+    share/mitt_bringup, or ros2_ws/install/share/mitt_bringup when merged), so
+    a few levels up is the repository root. None when not found.
+    """
+    here = get_package_share_directory("mitt_bringup")
+    for _ in range(8):
+        candidate = os.path.join(here, "config", "calibration")
+        if os.path.isfile(os.path.join(candidate, "odom.yaml")):
+            return candidate
+        parent = os.path.dirname(here)
+        if parent == here:
+            break
+        here = parent
+    return None
+
+
+def _odom_problem(calib_dir, vehicle):
+    """Why calib_dir/odom.yaml cannot drive vehicle `vehicle`, or None."""
+    import yaml  # here, not at the top: the imports there follow a sys.path insert
+    path = os.path.join(calib_dir, "odom.yaml")
+    if not os.path.isfile(path):
+        return f"{path} does not exist - docs/design/calibration.md 2.1, 7"
+    try:
+        with open(path) as f:
+            data = yaml.safe_load(f)
+    except (OSError, yaml.YAMLError) as e:
+        return f"{path} cannot be read: {e}"
+    if not isinstance(data, dict):
+        return f"{path} is not a YAML mapping"
+    if str(data.get("vehicle")) != vehicle:
+        return (f"{path} is for vehicle {data.get('vehicle')!r}, not {vehicle} "
+                "- a calibration of another car")
+    mpt = data.get("meters_per_tick")
+    try:
+        ok = not isinstance(mpt, bool) and math.isfinite(float(mpt)) and float(mpt) > 0
+    except (TypeError, ValueError):
+        ok = False
+    if not ok:
+        return f"{path}: meters_per_tick must be a positive number (got {mpt!r})"
+    return None
+
+
 def _bringup(context, *_args, **_kwargs):
     def arg(name):
         return LaunchConfiguration(name).perform(context)
@@ -168,6 +224,17 @@ def _bringup(context, *_args, **_kwargs):
                 f"vehicle {vehicle} lives in ROS domain {want}, but this shell "
                 f"has ROS_DOMAIN_ID='{have or 'unset'}'. In EVERY terminal: "
                 f"MITT_VEHICLE={vehicle} source ros2_ws/setup_env.sh")
+
+    # -- 5. Can this shell see the micro-ROS agent at all? ---------------------
+    # Seen on vehicle 2, 2026-12-20: with ROS_LOCALHOST_ONLY=1 no rmw node
+    # saw the Teensy's topics, with 0 they appeared. The agent's source never
+    # reads the variable (micro_ros_agent, FastDDSEntities.cpp).
+    if os.environ.get("ROS_LOCALHOST_ONLY", "") == "1":
+        problems.append(
+            "ROS_LOCALHOST_ONLY=1 in this shell (setup_env.sh sets it for the "
+            "twin). The micro-ROS agent ignores it, so with 1 nothing here sees "
+            "/mitt/dbw/status. In EVERY terminal, after setup_env.sh: "
+            "export ROS_LOCALHOST_ONLY=0 (the vehicle's domain still isolates it)")
 
     # -- 2. Is the software this launch needs actually installed? -------------
     needed = [("mitt_hardware",
@@ -209,6 +276,21 @@ def _bringup(context, *_args, **_kwargs):
         if not os.path.exists(dev):
             problems.append(f"{dev} does not exist - {hint}")
 
+    # -- 4. The laptop's calibration: meters_per_tick for mitt_hardware ------
+    calib_dir = arg("calibration_dir")
+    if calib_dir:
+        calib_dir = os.path.abspath(os.path.expanduser(calib_dir))
+    else:
+        calib_dir = _find_calibration_dir()
+    if calib_dir is None:
+        problems.append(
+            "config/calibration/odom.yaml not found above the installed "
+            "mitt_bringup. Pass calibration_dir:=/abs/path/to/REPO/config/calibration")
+    elif vehicle in [str(v) for v in VEHICLES]:
+        odom_problem = _odom_problem(calib_dir, vehicle)
+        if odom_problem:
+            problems.append(odom_problem)
+
     # -- This vehicle's measured geometry ------------------------------------
     # config/vehicles/vehicle<N>.yaml over the estimates: in the URDF through
     # `xacro vehicle:=N`, and in the controller's own copy of the geometry
@@ -241,6 +323,7 @@ def _bringup(context, *_args, **_kwargs):
             PathJoinSubstitution([desc_pkg, "urdf", "mitt.urdf.xacro"]),
             " sim:=false",
             " vehicle:=", vehicle,
+            " calibration_dir:=", calib_dir,
         ]),
         value_type=str,
     )
@@ -401,5 +484,10 @@ def generate_launch_description():
             description="file:///abs/path/camera_front.yaml from the "
                         "calibration in 06-bench-test 6.7. Empty = "
                         "uncalibrated."),
+        DeclareLaunchArgument(
+            "calibration_dir", default_value="",
+            description="Directory with this vehicle's odom.yaml. Empty = "
+                        "config/calibration of the repository this workspace "
+                        "is built in."),
         OpaqueFunction(function=_bringup),
     ])

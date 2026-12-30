@@ -1,0 +1,48 @@
+command fields: ['stamp', 'steering_angle', 'speed']
+== drive (axis 1): 22 rest->push steps
+   23:12:00.851 stick +1.00  joy->cmd - ms  joy->wheel - ms
+   23:12:03.030 stick +1.00  joy->cmd - ms  joy->wheel - ms
+   23:12:04.242 stick -0.90  joy->cmd - ms  joy->wheel - ms
+   23:12:07.272 stick +1.00  joy->cmd - ms  joy->wheel - ms
+   23:12:09.818 stick +1.00  joy->cmd - ms  joy->wheel - ms
+   23:12:10.874 stick +1.00  joy->cmd - ms  joy->wheel - ms
+   23:13:00.631 stick +1.00  joy->cmd 1 ms  joy->wheel 122 ms
+   23:13:18.139 stick +1.00  joy->cmd 2 ms  joy->wheel 189 ms
+   23:13:19.580 stick +1.00  joy->cmd 1 ms  joy->wheel 129 ms
+   23:13:21.782 stick +1.00  joy->cmd 9 ms  joy->wheel 118 ms
+   23:13:23.901 stick +1.00  joy->cmd 10 ms  joy->wheel 141 ms
+   23:13:26.670 stick +1.00  joy->cmd 1 ms  joy->wheel 157 ms
+   23:13:28.673 stick +1.00  joy->cmd 8 ms  joy->wheel 213 ms
+   23:13:30.789 stick +1.00  joy->cmd 2 ms  joy->wheel 128 ms
+   23:13:33.024 stick +1.00  joy->cmd 7 ms  joy->wheel 178 ms
+   23:13:35.109 stick +1.00  joy->cmd 2 ms  joy->wheel 185 ms
+   23:13:37.177 stick +1.00  joy->cmd 4 ms  joy->wheel 95 ms
+   23:13:39.284 stick +1.00  joy->cmd 8 ms  joy->wheel 56 ms
+   23:13:41.164 stick +1.00  joy->cmd 8 ms  joy->wheel 130 ms
+   23:13:43.303 stick +1.00  joy->cmd 9 ms  joy->wheel 58 ms
+   23:13:45.343 stick +1.00  joy->cmd 8 ms  joy->wheel 193 ms
+   23:13:47.187 stick +1.00  joy->cmd 4 ms  joy->wheel 134 ms
+   joy->wheel median 132 ms, p95 198 ms, min 56, max 213, n 16/22
+   joy->command median 6 ms, p95 9 ms
+== steer (axis 2): 19 rest->push steps
+   23:12:10.258 stick +1.00  joy->cmd 3 ms  joy->wheel - ms
+   23:13:02.300 stick +1.00  joy->cmd 1 ms  joy->wheel 229 ms
+   23:13:53.008 stick +1.00  joy->cmd 3 ms  joy->wheel 219 ms
+   23:13:55.732 stick +1.00  joy->cmd 9 ms  joy->wheel 100 ms
+   23:13:58.145 stick -1.00  joy->cmd 6 ms  joy->wheel 69 ms
+   23:14:00.647 stick +1.00  joy->cmd 4 ms  joy->wheel 239 ms
+   23:14:02.488 stick -1.00  joy->cmd 3 ms  joy->wheel 89 ms
+   23:14:04.605 stick +1.00  joy->cmd 7 ms  joy->wheel 75 ms
+   23:14:06.914 stick -1.00  joy->cmd 8 ms  joy->wheel 84 ms
+   23:14:09.382 stick +1.00  joy->cmd 9 ms  joy->wheel 88 ms
+   23:14:11.882 stick -1.00  joy->cmd 10 ms  joy->wheel 79 ms
+   23:14:14.032 stick +1.00  joy->cmd 9 ms  joy->wheel 71 ms
+   23:14:15.970 stick -1.00  joy->cmd 1 ms  joy->wheel 87 ms
+   23:14:18.435 stick +1.00  joy->cmd 6 ms  joy->wheel 231 ms
+   23:14:20.565 stick -1.00  joy->cmd 6 ms  joy->wheel 83 ms
+   23:14:22.587 stick +1.00  joy->cmd 4 ms  joy->wheel 82 ms
+   23:14:24.463 stick -1.00  joy->cmd 9 ms  joy->wheel 76 ms
+   23:14:26.748 stick +1.00  joy->cmd 3 ms  joy->wheel 90 ms
+   23:14:28.455 stick -1.00  joy->cmd 6 ms  joy->wheel 83 ms
+   joy->wheel median 85 ms, p95 232 ms, min 69, max 239, n 18/19
+   joy->command median 6 ms, p95 9 ms

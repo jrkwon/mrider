@@ -42,10 +42,28 @@ started "just to see".
 """
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+
+
+def _ekf_node(context, loc_pkg, use_sim_time):
+    # ekf_params: an optional second file, loaded after ekf_indoor.yaml so its keys win. Vehicle 2
+    # runs ros2_ws/tools/real_car/ekf_gyro_yaw.yaml on the car; the twin takes the same file here.
+    # use_sim_time is still set last, whatever that file says.
+    params = [PathJoinSubstitution([loc_pkg, "config", "ekf_indoor.yaml"])]
+    extra = LaunchConfiguration("ekf_params").perform(context).strip()
+    if extra:
+        params.append(extra)
+    params.append({"use_sim_time": use_sim_time})
+    return [Node(
+        package="robot_localization",
+        executable="ekf_node",
+        name="ekf_filter_node",
+        output="screen",
+        parameters=params,
+    )]
 
 
 def generate_launch_description():
@@ -54,15 +72,11 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        DeclareLaunchArgument(
+            "ekf_params", default_value="",
+            description="Optional extra EKF parameter file (absolute path), "
+                        "loaded after config/ekf_indoor.yaml."),
 
-        Node(
-            package="robot_localization",
-            executable="ekf_node",
-            name="ekf_filter_node",
-            output="screen",
-            parameters=[
-                PathJoinSubstitution([loc_pkg, "config", "ekf_indoor.yaml"]),
-                {"use_sim_time": use_sim_time},
-            ],
-        ),
+        OpaqueFunction(function=_ekf_node,
+                       kwargs={"loc_pkg": loc_pkg, "use_sim_time": use_sim_time}),
     ])
