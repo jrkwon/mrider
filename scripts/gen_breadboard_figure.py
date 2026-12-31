@@ -98,8 +98,8 @@ e(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" he
 e('<title>Bench breadboard layout, drawn to a real 400-point half-size board</title>')
 e('<desc>Three 400-point half-size breadboards, 30 columns by 10 rows plus four power rails. '
   'Board A carries the Teensy 4.1 straddling the center channel, with rail-bridge jumpers taking '
-  'its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns and 4.7k on '
-  'the I2C columns. Board B carries the two Hall latches, board C the AS5600.</desc>')
+  'its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns. Pin 18 '
+  'takes one wire and no pull-up. Board B carries the two Hall latches, board C the steering potentiometer.</desc>')
 e('<defs><marker id="ab2" markerWidth="10" markerHeight="10" refX="9" refY="3.2" orient="auto"><path d="M0,0 L0,6.4 L9,3.2 z" fill="#1d4ed8"/></marker></defs>')
 e(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 
@@ -114,9 +114,9 @@ board(1050,1430,Cc_t,Cc_b,C_A,C_F,'C','#0f766e')
 
 # node bands
 for x in (col(4),col(5)): e(f'<rect x="{x-9}" y="388" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>')
-for x in (col(9),col(10),col(11)): e(f'<rect x="{x-9}" y="228" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>')
+for x in (col(9),col(11)): e(f'<rect x="{x-9}" y="228" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>')
 for x in (col(3),col(4),col(5),col(10),col(11),col(12)): e(f'<rect x="{x-9}" y="678" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>')
-for x in (col(20),col(22),col(24),col(26)): e(f'<rect x="{x-9}" y="1128" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>')
+for x in (col(20),col(22),col(24)): e(f'<rect x="{x-9}" y="1128" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>')
 
 # ===== LAYER 2: chips =====
 e('<rect x="232" y="288" width="476" height="96" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>')
@@ -131,15 +131,13 @@ for x,t in ((col(3),'GND'),(col(4),'0'),(col(5),'1')):
 for cx,lbl in ((col(4),'Hall A'),(col(11),'Hall B')):
     e(f'<path d="M{cx-21},766 L{cx-21},744 Q{cx},720 {cx+21},744 L{cx+21},766 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>')
     e(f'<text x="{cx}" y="756" font-size="9.5" font-weight="bold" fill="#f1f5f9" text-anchor="middle">DRV</text>')
-e('<rect x="560" y="1178" width="168" height="38" rx="4" fill="#0f766e" stroke="#115e59" stroke-width="2"/>')
-e('<text x="644" y="1203" font-size="13" font-weight="bold" fill="#ecfeff" text-anchor="middle">AS5600</text>')
+e('<rect x="560" y="1178" width="120" height="38" rx="4" fill="#0f766e" stroke="#115e59" stroke-width="2"/>')
+e('<text x="620" y="1203" font-size="13" font-weight="bold" fill="#ecfeff" text-anchor="middle">steering pot</text>')
 
 # ===== LAYER 3: components =====
 zig(col(4),396,498); gap(col(4),476,"#b45309",2.6)
 zig(col(5),396,498); gap(col(5),476,"#b45309",2.6)
 cap_dn(col(4),416,476); cap_dn(col(5),436,476)
-zig(col(10),236,182); gap(col(10),202,"#b45309",2.6)
-zig(col(11),236,182); gap(col(11),202,"#b45309",2.6)
 # E-stop sense divider. Pin 20 is on the UPPER row, so the divider lives in the
 # free upper rows, coming in from the right where nothing else is.
 e(f'<path d="M{col(13)},276 L{col(13)-8},276 L{col(13)-14},268 L{col(13)-24},284 L{col(13)-34},268 L{col(13)-44},284 L{col(13)-50},272 L{col(9)},276" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>')
@@ -169,10 +167,8 @@ e(f'<path d="M{col(22)},1136 L{col(22)},1102" stroke="#2563eb" stroke-width="2.6
 e(f'<path d="M{col(4)},416 L112,416 L112,706 L{col(5)},706" fill="none" stroke="#15803d" stroke-width="3"/>')
 e(f'<path d="M{col(5)},436 L90,436 L90,686 L{col(12)},686" fill="none" stroke="#15803d" stroke-width="3"/>')
 gap(col(4),436,"#15803d"); gap(col(3),686,"#15803d"); gap(col(4),686,"#15803d")
-e(f'<path d="M{col(10)},256 L795,256 L795,1136 L{col(26)},1136" fill="none" stroke="#15803d" stroke-width="3"/>')
-e(f'<path d="M{col(11)},276 L818,276 L818,1156 L{col(24)},1156" fill="none" stroke="#15803d" stroke-width="3"/>')
-gap(col(11),256,"#15803d")
-for x,y in ((col(4),416),(col(5),436),(col(5),706),(col(12),686),(col(10),256),(col(11),276),(col(26),1136),(col(24),1156)):
+e(f'<path d="M{col(11)},236 L818,236 L818,1156 L{col(24)},1156" fill="none" stroke="#15803d" stroke-width="3"/>')
+for x,y in ((col(4),416),(col(5),436),(col(5),706),(col(12),686),(col(11),236),(col(24),1156)):
     e(f'<circle cx="{x}" cy="{y}" r="4.5" fill="#15803d"/>')
 
 # ===== LAYER 5: labels =====
@@ -180,14 +176,14 @@ e('<text x="24" y="140" font-size="15" font-weight="bold" fill="#14532d">BOARD A
 e('<text x="24" y="572" font-size="15" font-weight="bold" fill="#1e3a8a">BOARD B — DRIVE: two Hall latches, BOTH ON THE SAME HUB</text>')
 e('<text x="24" y="592" font-size="12" fill="#1d4ed8">Only one rear wheel is instrumented. The pair sits <tspan font-weight="bold">6.80 mm apart on that one carrier</tspan> — a quarter cycle out of step, which is what</text>')
 e('<text x="24" y="608" font-size="12" fill="#1d4ed8">gives <tspan font-weight="bold">direction</tspan>. One latch counts; it cannot tell forward from reverse. <tspan font-weight="bold">A and B are two sensors on one wheel, not one sensor on each of two.</tspan></text>')
-e('<text x="24" y="1040" font-size="15" font-weight="bold" fill="#0f766e">BOARD C — STEERING: the AS5600</text>')
+e('<text x="24" y="1040" font-size="15" font-weight="bold" fill="#0f766e">BOARD C — STEERING: the potentiometer</text>')
 e('<text x="352" y="520" font-size="11.5" font-weight="bold" fill="#b45309">2 × 10 kΩ → lower + rail</text>')
 e('<text x="326" y="430" font-size="11.5" font-weight="bold" fill="#1d4ed8">2 × 1 nF</text>')
 e('<text x="326" y="445" font-size="11.5" fill="#1d4ed8">→ lower − rail</text>')
-e('<text x="476" y="196" font-size="11.5" font-weight="bold" fill="#b45309">2 × 4.7 kΩ → upper + rail</text>')
 e(f'<text x="{col(11)+6}" y="262" font-size="10.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">10 kΩ</text>')
 e(f'<text x="{col(9)+13}" y="224" font-size="10.5" font-weight="bold" fill="#1d4ed8">2.7 kΩ</text>')
 e(f'<path d="M{col(13)},276 L{col(13)},222 L560,222" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>')
+gap(col(13),236,"#15803d")
 e('<text x="568" y="226" font-size="10.5" font-weight="bold" fill="#1d4ed8">from the E-stop COIL node — the NC side</text>')
 e('<rect x="884" y="150" width="290" height="162" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>')
 e('<text x="898" y="176" font-size="13.5" font-weight="bold" fill="#1e3a8a">E-STOP SENSE → pin 20</text>')
@@ -209,8 +205,8 @@ e('<text x="500" y="460" font-size="11" fill="#94a3b8" text-anchor="middle">the 
 # jumper identity labels
 e('<text x="122" y="408" font-size="11" font-weight="bold" fill="#15803d">pin 0 → Hall A OUT</text>')
 e('<text x="100" y="428" font-size="11" font-weight="bold" fill="#15803d">pin 1 → Hall B OUT</text>')
-e('<text x="806" y="700" font-size="11" font-weight="bold" fill="#15803d">pin 19 → SCL</text>')
-e('<text x="828" y="760" font-size="11" font-weight="bold" fill="#15803d">pin 18 → SDA</text>')
+e('<text x="828" y="740" font-size="11" font-weight="bold" fill="#15803d">pin 18 → the pot\'s wiper</text>')
+e('<text x="828" y="757" font-size="11" font-weight="bold" fill="#b91c1c">NO pull-up on this wire</text>')
 e(f'<text x="{col(4)}" y="710" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Hall A · OUT → pin 0</text>')
 e(f'<text x="{col(11)}" y="710" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Hall B · OUT → pin 1</text>')
 for base in (3,10):
@@ -221,10 +217,9 @@ for base in (3,10):
         e(f'<text x="{x}" y="806" font-size="9.5" font-weight="bold" fill="#334155" text-anchor="middle">{u}</text>')
 e('<text x="470" y="770" font-size="10.5" fill="#475569">1 = VCC  2 = GND  3 = OUT —</text>')
 e('<text x="470" y="785" font-size="10.5" font-weight="bold" fill="#b91c1c">assumed. Check the datasheet.</text>')
-for x,t in ((col(20),'VCC'),(col(22),'GND'),(col(24),'SDA'),(col(26),'SCL')): e(f'<text x="{x}" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">{t}</text>')
+for x,t in ((col(20),'VCC'),(col(22),'GND'),(col(24),'WIPER')): e(f'<text x="{x}" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">{t}</text>')
 e(f'<text x="{col(24)}" y="1252" font-size="10.5" font-weight="bold" fill="#15803d" text-anchor="middle">→ pin 18</text>')
-e(f'<text x="{col(26)}" y="1270" font-size="10.5" font-weight="bold" fill="#15803d" text-anchor="middle">→ pin 19</text>')
-e('<text x="180" y="1300" font-size="12" fill="#0f766e">The AS5600 breakout may carry its own pull-ups. If it does, the 4.7 kΩ on board A are in parallel — fine.</text>')
+e('<text x="180" y="1300" font-size="12" fill="#0f766e">Three wires: 3.3 V, GND and the wiper. Read the pin order off the module you bought; it differs between makers.</text>')
 e('<text x="180" y="1320" font-size="12" fill="#0f766e">Rows A–E of every board are left unused here. That is normal; a half-size board has far more holes than this needs.</text>')
 
 e('</svg>')
@@ -259,9 +254,9 @@ def panel(x,y,w,h,fill,stroke,title,tcol,lines,lcol,ls=19,fs=12):
 
 panel(24,96,566,250,'#f0fdf4','#22c55e','Three boards per station — and nothing more to order','#14532d',[
  '<tspan font-weight="bold">9 breadboards</tspan> = 3 stations × 3 boards. Exactly what was ordered.',
- '<tspan font-weight="bold">AS5600 ×5</tspan> covers it, because the bench unit is <tspan font-weight="bold">the one you then fit</tspan>',
- '~to that vehicle — better anyway, since AGC is tuned per part.',
- '<tspan font-weight="bold">The drive board needs no AS5600; the steering board needs no latches.</tspan>',
+ '<tspan font-weight="bold">One steering potentiometer per station</tspan>, and it is <tspan font-weight="bold">the one you then fit</tspan>',
+ '~to that vehicle. Buy at least one spare.',
+ '<tspan font-weight="bold">The drive board needs no potentiometer; the steering board no latches.</tspan>',
  'Splitting them costs one breadboard and buys a harness-shaped bench.',
  'Jumper sets ×3 — one per station — is also right.',
  '<tspan font-weight="bold">Nothing on these boards may carry coil current.</tspan> No relay, no MOSFET,',
@@ -285,12 +280,12 @@ panel(24,376,1132,300,'#f8fafc','#94a3b8','Prove it in this order — each step 
  '<tspan font-weight="bold">2 · Latches, on a meter, before any code.</tspan> Probe each OUT against GND and pass a magnet by. It must snap between <tspan font-weight="bold">0 V</tspan>',
  '~<tspan font-weight="bold">and 3.3 V and stay there</tspan> when the magnet leaves — that is what makes it a <tspan font-style="italic">latch</tspan>. Falls back on its own → it is a switch, and',
  '~the whole quadrature scheme is wrong. <tspan font-weight="bold">Flip the magnet to reset it.</tspan>',
- '<tspan font-weight="bold">3 · I²C scan.</tspan> <tspan font-weight="bold">0x36</tspan> must appear, and nothing else — one device per bus is the design.',
- '<tspan font-weight="bold">4 · AGC.</tspan> Read <tspan font-weight="bold">0x1A</tspan> at the working gap, tune to mid-scale, and <tspan font-weight="bold">write the gap down</tspan> — it is the number the other two',
- '~vehicles are built to.',
+ '<tspan font-weight="bold">3 · Potentiometer.</tspan> Run <tspan font-weight="bold">pot_check</tspan> and turn it end to end: about 0 to 4095, no jump. Squeezed to the top → a pull-up on pin 18.',
+ '<tspan font-weight="bold">4 · Pulled wires.</tspan> Take off 3.3 V, GND and the wiper in turn and <tspan font-weight="bold">write down what each reads</tspan>. A pulled wiper leaves the',
+ '~pin floating and may read like a real angle. Untested as of 2026-12-31.',
  '<tspan font-weight="bold">5 · Counts last.</tspan> Bring up the decoder and move a magnet past both latches in sequence. Up one way and down the other',
  '~is the <tspan font-weight="bold">first proof the (n + ½) spacing is right</tspan> — cheap here, expensive on a wheel.',
- '<tspan font-weight="bold" fill="#15803d">Steps 1–3 need no firmware beyond a scan sketch. If something is wrong, it is wrong before code can be blamed.</tspan>',
+ '<tspan font-weight="bold" fill="#15803d">Steps 1 and 2 need no firmware at all. If something is wrong there, it is wrong before code can be blamed.</tspan>',
 ],'#334155',ls=22,fs=12.5)
 
 panel(24,706,1132,186,'#fef2f2','#ef4444','Before a single wire goes in','#991b1b',[

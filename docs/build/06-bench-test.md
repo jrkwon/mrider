@@ -55,7 +55,7 @@ specific way this vehicle can fail; each has a defined behavior; each is testabl
 | 6 | **Driver signal loss** | Halt the Teensy (hold reset) while a motor is commanded | **R/C signal-loss timeout** stops both motors — on the MDDS30 that is `SW6=0`, after **100 ms** | steering motor stops | *Not tested (vehicle 2)* (Teensy never halted with a motor commanded) | ☐ |
 | 7 | **Steering at limit / jam** | Command beyond the mechanical stop | Teensy clamps effort **toward center only**, sets stall bit | holds at limit, no further drive into the stop | Setpoint clamped 1.5° inside each lock; `AT_LIMIT` set about 14% of autonomous time. Commanding past the stop not run as a test | ☐ |
 | 8 | **Teensy firmware hang** | **Not the reset button — that is row 6.** Flash the build with the deliberate-hang command ([§4.4](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited)), command a motor, trigger the hang | **Motor keeps running until the watchdog fires**, then stops (row 6) while the Teensy reboots to neutral. Record the time from hang to stop | freewheel or held per §6.3 | *Not tested (vehicle 2)* | ☐ |
-| 9 | **Angle sensor fault** | Unplug the sensor / short I²C | Teensy → `ESTOP`, encoder-fault bit set | de-energized — **must not** drive to a garbage target | AS5600 not reading → zero refused, would not arm (2026-12-19). Unplugging the potentiometer not tested | ☐ |
+| 9 | **Angle sensor fault** | **Do this row after the zero in §6.5**: without a zero the fault bit is always set. Steering motor unpowered. Before each pull the bit must be clear and the angle must follow the wheel. Pull the potentiometer's 3.3 V, GND and **wiper** wires, one at a time, at three or more wheel positions. The wiper is the one in doubt: pin 18 then floats ([safety.md §2](../design/safety.md#2-failsafe-matrix)) | Teensy → `ESTOP`, encoder-fault bit set | de-energized — **must not** drive to a garbage target | AS5600 not reading → zero refused, would not arm (2026-12-19). Unplugging the potentiometer not tested | ☐ |
 
 > [!CAUTION]
 > **Row 2 changed direction — verify it deliberately**
@@ -163,7 +163,7 @@ steps 1–2 (step 3 happens in [step 7](07-manual-drive.md) on the ground):
 | Logic rail sag vs. rest | V | **negligible** *(target)* | *Not measured* | A sag means the two-rail split is not isolating |
 | Steering stall current | A | **< 5 A** *(limit)* | *Not measured* | Micro-Fit 3.0 is about 5 A a circuit, and this motor stalls at its end-stops as a matter of course — [02-mechanical §2.2](02-mechanical.md#22-teardown) |
 | Drive stall current (paralleled) | A | **< 30 A** *(continuous)* | *Not measured* | MDDS30 rating: 30 A continuous, 80 A peak, derated to 30 A above 100 °C. *Read 32 A until 2026-11-09 — the Sabertooth 2x32, never fitted ([dbw.md §4.1](../design/dbw.md#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29))* |
-| Measured sensor-shaft travel, lock-to-lock | ° | **≤ 340°** *(limit)* | **≈ 36°** (potentiometer on the kingpin, 486 counts) | Past 340° the AS5600 wraps and the angle is ambiguous |
+| Measured sensor-shaft travel, lock-to-lock | ° | **≤ 340°** *(limit)* | **≈ 36°** (potentiometer on the kingpin, 486 counts) | Must be well inside the potentiometer's own travel (about 303° on vehicle 2, calculated) |
 | Drive-encoder PPR (measured, not inherited) | — | **36 counts/rev** *(computed)* | **36** effective: roll-out 0.017884 m/tick × 36 = 0.644 m vs 0.643 m rolled | 18 magnets → 9 electrical cycles → ×4 decoding |
 
 ---
@@ -180,13 +180,15 @@ stamped with date, operator, vehicle serial, and the firmware/software git commi
 **Find mechanical center** ([calibration.md §1.1](../design/calibration.md#11-find-mechanical-center-zero)):
 
 1. Wheels off the ground, steering motor **unpowered** (freewheel).
-2. By hand, set the front wheels physically straight — use a straightedge across both front
-   tires.
+2. By hand, set the **front right wheel** parallel to the car body. *Not a straightedge across both
+   front tires: on vehicle 2 that was about 6° wrong.*
 3. Read the absolute-sensor raw counts. Record as `c0`.
 4. Store it via the Teensy's ROS 2 zeroing service. The Teensy persists `c0` in EEPROM, so
    center survives reboot — this boot-stable center is exactly what
    [ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding) bought, and the direct fix for
    B-MROVER's arbitrary boot center (finding F4).
+5. Lower the car and roll it a few meters straight. If it drifts to one side, correct the wheel and
+   store the zero again.
 
 **Counts→degrees scale** ([calibration.md §1.2](../design/calibration.md#12-countsdegrees-scale-two-point-multi-point)):
 

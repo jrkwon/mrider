@@ -65,9 +65,26 @@ Behavior on each loss scenario. "Traction" = drive motors; "steering" = the Teen
 | 6 | **Actuation signal loss** (Teensy stops emitting pulses) | **driver R/C signal-loss timeout** | affected channels **stop their motors** | steering motor stops | pulses resume → motors re-enabled |
 | 7 | **Steering at mechanical limit / linkage jam** | Teensy: stall detected (encoder velocity ≈ 0 under effort) | **clamps effort toward center only**, sets stall bit in `DbwStatus.faults` | holds at limit, no further drive into the stop | command away from limit |
 | 8 | **Teensy firmware hang** | **hardware watchdog**, fed only by a completed control-loop iteration; operator observation | **Nothing, until the watchdog fires** — the pulse timers keep emitting the last width (see the note below). The watchdog resets the Teensy, pulses stop, and row 6 stops the motors while it reboots to neutral outputs | freewheel or held per §4 | watchdog reset; if repeated, abort session |
-| 9 | **Absolute angle sensor fault** (I²C NAK, out-of-range, magnet lost) | Teensy: plausibility + range check each loop | Enter `ESTOP`; set encoder-fault bit. **Never run the loop on a bad angle** | de-energized (do not drive to a garbage target) | diagnose sensor; re-zero per [calibration.md](calibration.md) |
+| 9 | **Absolute angle sensor fault** (potentiometer at a rail, noisy, outside the calibrated range, or moving faster than the steering can) | Teensy: plausibility + range check each loop. **A disconnected wiper wire is not known to be caught; see the note below** | Enter `ESTOP`; set encoder-fault bit. **Never run the loop on a bad angle** | de-energized (do not drive to a garbage target) | diagnose sensor; re-zero per [calibration.md](calibration.md) |
 
 Rows 1–5 are the required set; 6–9 are additional. Every row is testable on the bench (§6).
+
+> [!WARNING]
+> **Row 9 is open for the potentiometer — not tested as of 2026-12-31**
+>
+> - **Broken 3.3 V or ground wire:** the reading should go to a rail, which the firmware rejects.
+> - **Broken wiper wire:** pin 18 is left floating. Its pull-up is not fitted and the pin's own
+>   keeper is off, so nothing pulls the reading anywhere. It may land inside the valid range and
+>   look like an angle. The AS5600 would have stopped answering; a potentiometer cannot.
+> - **Slipping coupler or moved body:** the reading stays valid and is wrong. There is no second
+>   sensor on the steering to compare it with.
+>
+> **Before the steering loop is closed on any vehicle**, after its zero is stored (without a zero the
+> fault bit is always set and the test proves nothing), with the motor unpowered, pull each of
+> the three wires in turn at several wheel positions and record what the firmware reports
+> ([06-bench-test §6.2](../build/06-bench-test.md#62-failsafe-matrix-verification)). If a pulled
+> wiper does not raise the encoder fault every time, do not close the loop until the design is
+> changed.
 
 > [!WARNING]
 > **Releasing the E-stop is a power-up for the motor driver — added 2026-11-10**
@@ -231,8 +248,8 @@ Severity S: 1 = negligible, 5 = hazardous. Detection D: 1 = obvious/monitored, 5
 
 | # | Failure mode | Effect | S | Mitigation | Detection (D) |
 |---|---|---|---|---|---|
-| 1 | Absolute steering sensor fails (I²C NAK, magnet lost, out of range) | steering angle reads garbage; loop could drive to a limit | 4 | range/plausibility check each loop → `ESTOP`, de-energize, flag fault; motor incremental encoder cross-check | in-range monitor (2) |
-| 2 | **Magnet wrap** — sensed shaft rotates past one turn | angle folds back; loop drives the wrong way, *silently* | **5** | **load-side mounting (±22.5°) makes wrap mechanically impossible**; travel measured at the §6 bench gate before ordering; pot fallback if no ≤340° shaft exists | continuity check at calibration (3) |
+| 1 | Absolute steering sensor fails (wire off, worn track, slipped coupler) | steering angle reads garbage; loop could drive to a limit | 4 | range, noise and rate check each loop → `ESTOP`, de-energize, flag fault. *The motor-encoder cross-check named here before does not exist on this vehicle: no encoder is fitted* | in-range monitor (2) for a rail or an impossible jump. **A floating wiper or a slipped coupler may stay in range: hidden (4) until the §2 row 9 test says otherwise** |
+| 2 | **Sensor travel exceeded** — the sensed shaft turns past the sensor's single turn *(called magnet wrap until 2026-12-31)* | angle folds back or stops following; loop drives the wrong way, *silently* | **5** | **load-side mounting (±22.5°) makes it mechanically impossible**; travel measured at the §6 bench gate before ordering; both locks must read clear of the potentiometer's ends | continuity check at calibration (3) |
 | 3 | Command setpoint stale (laptop hang, USB drop) | steering has no valid target | 3 | staleness > 500 ms → `ESTOP`, center, de-energize (row 1/2) | staleness watchdog (1) |
 | 4 | Traction battery sag under stall | **logic reset → loss of the entire safety supervisor** | **5** | isolated logic rail + hold-up cap (§5); undervoltage monitor → MUX drop to STOCK; E-stop and RC MUX remain independent | logic-rail UV monitor (2) |
 | 4a | Traction sag resets **the motor driver** while the logic rail holds *(added 2026-11-10)* | driver reboots and calibrates its center on a live pulse → creep or offset on every later command, or a refusal to run | 4 | **none automatic** — the E-stop sense watches the coil supply, not `B+`. Operator: E-stop down, sticks centered, release | **none (5)** — open, see [03-electrical §3.5](../build/03-electrical.md#35-signal-wiring) |
@@ -259,6 +276,6 @@ FMEA has **14 rows** (≥ 8 required). Rows 2, 4, 8, 9, 10, 12 and 14 are the se
 - **Steering motor is on the traction/motor rail** → freewheels on power loss; acceptable at ≤ walking speed with an operator alongside (§4.3), verified by the §4.4 test.
 - **Logic rail is isolated** from traction sag, built from day one — the Teensy holds the whole supervisor. **Laptop on internal battery.**
 - Command staleness > 500 ms → `ESTOP`. A stale setpoint with a live actuator is never an accepted state.
-- **The angle sensor is never trusted blindly**: range/plausibility checked every loop, and mounted where wrap is mechanically impossible.
+- **The angle sensor is never trusted blindly**: range/plausibility checked every loop, and mounted where wrap is mechanically impossible. *Open as of 2026-12-31: a disconnected wiper or a slipped coupler may pass those checks (§2, row 9).*
 - **The traction pack is charged in place through the stock port, with the vehicle safed, and no load is ever spliced onto its leads**. Loads connect at the barrier block only ([vehicle.md §3.1.2](vehicle.md#312-charging-the-traction-pack-and-keeping-it-chargeable)).
 - Bring-up is **staged, wheels-off first**; autonomy only after Stage 5.

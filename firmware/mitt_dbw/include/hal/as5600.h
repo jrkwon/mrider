@@ -1,7 +1,8 @@
 // Copyright 2026 MRider contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// As5600: the steering angle sensor, on Wire (pins 18 and 19, 100 kHz, I2cBus).
+// As5600: the superseded steering angle sensor, kept as an option (docs/design/dbw.md §6.2; the
+// default is hal::SteerPot). On Wire (pins 18 and 19, 100 kHz, I2cBus).
 //   - One read = STATUS and RAW ANGLE in ONE transaction, 3 bytes from register 0x0B (04 §3.1,
 //     ~0.6 ms). Stage 0 read the two registers in two transactions, ~0.85-0.9 ms.
 //   - It only reads. Judging the value (magnet, calibration, range, rate, reference) is

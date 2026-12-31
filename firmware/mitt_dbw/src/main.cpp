@@ -10,7 +10,7 @@
 // row 8), so a hang anywhere stops the feeding.
 //
 // STAGE 5 + IMU (06 §8 "drive and autonomous"): every 4.8 ms tick reads the steering angle (the
-// pot on pin 18 on vehicle 2, or the AS5600: config::kSteerSensor), the drive encoder, the E-stop
+// pot on pin 18, or the AS5600 as an option: config::kSteerSensor), the drive encoder, the E-stop
 // sense (pin 20), the RC receiver's i-BUS (Serial3 RX, pin 15) and the latest /mitt/dbw/command;
 // the Supervisor, the steering and drive loops and the OutputArbiter decide. Pin 21 goes HIGH
 // (DBW) only by an RC arm (E-stop released, SwC KILL -> MANUAL) and drops on E-stop or SwC KILL;

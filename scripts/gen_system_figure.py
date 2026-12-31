@@ -76,13 +76,13 @@ CLUSTERS = [
         ("lpack", "Logic pack LiFePO4\\n+ 5 A fuse", "#11a"),
         ("ubec", "UBEC 5 V 3 A  x2", "#11b"),
         ("teensy", "Teensy 4.1  on the signal perfboard\\n"
-                   "I2C 18/19 - encoder 0/1 - E-stop sense 20\\n"
+                   "steering pot 18 - encoder 0/1 - E-stop sense 20\\n"
                    "i-BUS on Serial3 RX 15", "#2"),
         ("smux", "RC servo MUX\\nhardware override, Layer B", "#9"),
         ("rx", "RC receiver FS-iA6B", "#10"),
     ]),
     ("sense", "SENSORS", "#f0fdf4", "#15803d", [
-        ("as5600", "AS5600 absolute angle\\nat the kingpin, load side", "#5"),
+        ("steerpot", "Steering potentiometer\\nfront right kingpin, load side", "#5"),
         ("hall", "2x DRV5013 Hall latch\\n18 magnets - 36 counts/rev", "#6a"),
         ("imu", "IMU BNO085", "#18"),
         ("lidar", "2D LiDAR RPLIDAR A1M8", "#16"),
@@ -127,7 +127,7 @@ EDGES = [
     ("rx", "smux", SIGNAL, "select + PWM", 1.6, "solid"),
     ("rx", "teensy", SIGNAL, "i-BUS -> Serial3", 1.6, "dashed"),
     ("k0", "teensy", SIGNAL, "E-stop sense -> pin 20", 1.6, "dashed"),
-    ("as5600", "teensy", SIGNAL, "I2C 18/19", 1.6, "solid"),
+    ("steerpot", "teensy", SIGNAL, "wiper -> pin 18", 1.6, "solid"),
     ("hall", "teensy", SIGNAL, "A/B -> pins 0/1", 1.6, "solid"),
 
     # host

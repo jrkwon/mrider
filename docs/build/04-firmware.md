@@ -116,14 +116,13 @@ use the **same numbers**. *If they differed, the bench would prove nothing about
 |---|---|---|---|
 | Drive encoder **A** (Hall latch A OUT) | **0** | chosen | A QDC channel. `QuadEncoder(ch, 0, 1, 0)` is the library's own example, so the pair is known good. **Crossbar: pin 0 excludes pins 5 and 37** |
 | Drive encoder **B** (Hall latch B OUT) | **1** | chosen | Same channel. **Crossbar: pin 1 excludes pin 36** |
-| Steering **SDA** (AS5600) | **18** | **fixed by hardware** | `Wire` on a Teensy 4.1. Not a choice |
-| Steering **SCL** | **19** | **fixed by hardware** | Same |
+| Steering potentiometer **wiper** | **18** | chosen | Analog input **A4**. No pull-up on this line, and **`Wire` must never be started**: it would drive this pin. *(SDA for the AS5600 until 2026-12-31. Pin 19, its SCL, is now unused)* |
 | **E-stop sense** in | **20** | chosen | Plain digital in, fed by the relay board's divider. **Taking it forecloses Serial5, whose TX is pin 20** |
 | **Relay gate** out | **21** | chosen | Any digital out. Goes to a terminal, not a header |
 | **i-BUS** RX | **15** | chosen | Serial3 RX. **Must be a hardware serial RX, and it cannot be Serial1** — see below |
 | **PWM** out to the signal MUX — **steering** | **2** | chosen | PWM-capable. To the MUX's master input for the channel that reaches `RC1` |
 | **PWM** out to the signal MUX — **drive** | **3** | chosen | PWM-capable. Master input for the channel that reaches `RC2` |
-| IMU **SDA1** (BNO085) | **17** | **fixed by hardware** | `Wire1` on a Teensy 4.1 — a **separate bus** from the steering sensor, on purpose ([sensors.md §3](../design/sensors.md#3-imu)). **Taking 16 and 17 forecloses Serial4** |
+| IMU **SDA1** (BNO085) | **17** | **fixed by hardware** | `Wire1` on a Teensy 4.1, **not `Wire`**, whose SDA pin carries the steering potentiometer ([sensors.md §3](../design/sensors.md#3-imu)). **Taking 16 and 17 forecloses Serial4** |
 | IMU **SCL1** | **16** | **fixed by hardware** | Same |
 
 *The last four rows read "not assigned" until 2026-11-10, while the signal-board figure in
@@ -201,7 +200,7 @@ pio pkg list                     # platform + framework versions
 Corresponds to [safety.md Stage 0](../design/safety.md#6-bring-up-protocol-staged-wheels-off-first).
 **Nothing is connected to the motor driver yet.**
 
-Wire only: absolute angle sensor (I²C), drive encoder, **E-stop sense**, USB to laptop.
+Wire only: steering potentiometer (3.3 V, GND, wiper to pin 18), drive encoder, **E-stop sense**, USB to laptop.
 
 > [!IMPORTANT]
 > **The E-stop sense input, and what the firmware must do with it**
@@ -246,22 +245,87 @@ Wire only: absolute angle sensor (I²C), drive encoder, **E-stop sense**, USB to
 ### Verify the angle sensor first, in isolation
 
 ```bash
-# With a simple sketch printing raw counts, rotate the sensed shaft by hand
-# through its FULL mechanical travel and watch for a wrap.
+cd firmware/bench
+pio run -e pot_check -t upload -t monitor    # raw counts, voltage and noise, 10 lines a second
+# Turn the steering by hand through its FULL mechanical travel.
 ```
 
 > [!CAUTION]
-> **The wrap check is not optional**
+> **The travel check is not optional**
 >
-> The AS5600 is **single-turn absolute**. Rotate the sensed shaft lock-to-lock and confirm
-> the reading is **monotonic with no discontinuity**. A wrap here is FMEA row 2, severity 5:
-> a garbage angle feeding a position loop that drives a motor.
->
-> If it wraps, you mounted it on the wrong shaft. Move it load-side, or switch to the
-> potentiometer fallback. Do not proceed.
+> The potentiometer is **single-turn**. Turn the steering lock to lock and confirm the reading is
+> **monotonic with no jump**, and stays **between 40 and 4055** at both locks. Reaching an end of
+> the track is FMEA row 2, severity 5: a garbage angle feeding a position loop that drives a motor.
+> If it does, turn the potentiometer body in its mount and measure again. Do not proceed.
 
-Also check for magnetic interference: hold the steering motor near the sensor and confirm the
-reading does not shift.
+> [!WARNING]
+> **Pull each wire before you trust the fault check** *(open as of 2026-12-31)*
+>
+> A wiper wire that is off leaves pin 18 floating, and nobody has tested what it reads then
+> ([safety.md §2, row 9](../design/safety.md#2-failsafe-matrix)). Test it like this:
+>
+> 1. **Do it after your constants are in and the zero is stored.** Without a zero the encoder fault is
+>    always set, so the test would pass and prove nothing.
+> 2. Steering motor unpowered. Before **each** pull, check in `/mitt/dbw/status` that the encoder
+>    fault is **clear** and that `steering_angle` follows the wheel.
+> 3. Take off 3.3 V, GND and the wiper, one at a time, at several wheel positions. The encoder fault
+>    must set **every time**. Write down `steering_angle` while the wire is off.
+> 4. Reconnect. If the fault does not clear, it has latched: put the wheels back where they were and
+>    reboot the Teensy before the next pull.
+>
+> **If a pulled wiper can look like an angle, do not close the steering loop.** The change to
+> `ESTOP` is a separate check: a lost angle causes it only with `kSteerSensorUsed = true`. Make it
+> with both effort ceilings at 0 and the motor still unpowered.
+
+### What each vehicle measures
+
+The firmware has one block of constants per vehicle, in
+[`vehicle_config.h`](https://github.com/jrkwon/mrider/blob/main/firmware/mitt_dbw/include/config/vehicle_config.h).
+**Only vehicle 2 has one.** For any other number the build stops with an `#error`, and that is on
+purpose: a borrowed constant gives a steering angle that looks right and is wrong. Copy the
+template under *A NEW VEHICLE* in that file, replace every `MEASURE`, and add an environment to
+`platformio.ini`. **Never copy a number from vehicle 2.**
+
+| Measure on your vehicle | How | Goes into |
+|---|---|---|
+| Raw counts at full left and full right lock | `pot_check` with `firmware/bench/tools/steer_pot_calib.py`, wheel held against each lock | `kSteerRawLeft`, `kSteerRawRight` |
+| Front right wheel angle at each lock | Digital angle gauge, [calibration.md §1.2](../design/calibration.md#12-countsdegrees-scale-two-point-multi-point). Pass both to the tool as `--theta-left` and `--theta-right`; its defaults are vehicle 2's | `kThetaLeftDeg`, `kThetaRightDeg`. The scale is computed from them |
+| Which way the wheels turn for a steering pulse **longer than 1500 µs** | Through Layer B (transmitter straight to the driver), wheels off the floor. See the note on direction below | `kSteerPulseSign`: `+1` if the longer pulse turns the wheels left, `-1` if right. Vehicle 2 is `-1` |
+| Meters per encoder tick, and its sign rolling forward | Roll-out, [calibration.md §2](../design/calibration.md#2-drive-distance-encoder-ticksmeters) | `kMetersPerTick`, `kDriveTicksSign` |
+| The zero, wheels straight | [calibration.md §1.1](../design/calibration.md#11-find-mechanical-center-zero), E-stop pressed, then the `/mitt/dbw/zero_steering` service | The Teensy's EEPROM. **Not in the code** |
+| That the angle can be trusted | The zero is stored, the encoder fault stays clear while the wheels turn lock to lock, and the pulled-wire test above passes | `kSteerSensorUsed`: start with `false`, then `true` |
+
+The calibration tool prints its result under vehicle 2's constant names (`kSteerPotRawLeft` and so
+on). Take only the numbers and put them under the names in this table.
+
+> [!WARNING]
+> **Steering direction: two rules disagree, and this is open** *(2026-12-31)*
+>
+> The design rule is that a positive effort is a longer pulse and turns the wheels **left**, and that
+> a reversed motor is fixed in the wiring. But CH1 to the **right** is also a longer pulse, and
+> Layer B passes it straight to the driver. With a longer pulse meaning left, the stick steers
+> backwards in Layer B. Vehicle 2 kept the stick correct and set `kSteerPulseSign = -1`; the reason is
+> in `vehicle_config.h`. This follows from the code and from vehicle 2; no other vehicle has tested it.
+>
+> **Whatever you choose, check both before driving:** CH1 right turns the wheels right through
+> Layer B, and through the Teensy.
+>
+> Do not rely on `pwm_effort_check_pot` for this. On vehicle 2 the motor driver did not follow that
+> sketch even at effort 0.30; `tune_bench` and the main firmware set the pins differently and moved
+> the motors. The sketch also has vehicle 2's sign compiled in, so its printed verdict can be wrong
+> for another vehicle. Judge by looking at the wheels.
+
+Record all of them, with the date and how you measured, in `config/calibration/steering.yaml` on
+your vehicle's branch. That file is a record: the firmware does not read it.
+
+> [!CAUTION]
+> **The loop gains and effort ceilings are vehicle 2's as well**
+>
+> `mitt_config.h` holds gains, friction values and the two effort ceilings that were tuned on
+> vehicle 2, and every vehicle's build uses them. For the first bench build of another vehicle, set
+> `kSteerEffortCeiling` and `kDriveEffortCeiling` to 0 **on your vehicle's branch** (the file is
+> shared, so do not merge that to `main`), which keeps both loops off, and raise them in the order §4.4 and [safety.md §6](../design/safety.md#6-bring-up-protocol-staged-wheels-off-first)
+> give. `tune_bench` also has vehicle 2's constants typed into its source.
 
 ### Bring up micro-ROS
 
@@ -301,8 +365,10 @@ board's `IMUP` terminal, signals on `IMUS`.
 Before any code, with the board unpowered: **measure SDA1 to 3.3 V and SCL1 to 3.3 V.** A few kΩ
 means the breakout carries its own pull-ups, which `Wire1` needs and the signal board does not
 provide. An open circuit means it does not — add 4.7 kΩ from each line to 3.3 V at the breakout.
-Then run the scan sketch against `Wire1`: one address answers, `0x4A` or `0x4B`. `Wire` must still
-show `0x36` and nothing else.
+Then **take the potentiometer's wiper off its terminal** and run the `imu_check` bench sketch: one
+address answers on `Wire1`, `0x4A` or `0x4B`. The sketch also scans `Wire`, which would drive pin 18
+against the wiper. It expects the old AS5600 there, so its complaint about a missing `0x36` is
+normal now. Put the wiper back afterwards.
 
 What the firmware has to do, and the one rule it may not break:
 
@@ -342,9 +408,9 @@ sleep 1800 && kill %1
 
 **Stage 0 gate**
 
-- [x] Angle sensor monotonic across full travel, no wrap, no motor interference
+- [x] Potentiometer monotonic across full travel, both locks clear of its ends
 - [ ] `counts → radians` conversion verified against a digital angle gauge
-- [ ] Range/plausibility check rejects an unplugged sensor (fault bit sets, mode → `ESTOP`)
+- [ ] After zeroing, the encoder fault is clear before each pull and sets with **each** of the potentiometer's three wires pulled in turn, at several wheel positions; with `kSteerSensorUsed = true`, mode → `ESTOP`
 - [ ] `/mitt/dbw/status` ≥ 50 Hz, zero dropouts over 30 min
 - [x] Encoder counts change in the correct sign for forward rotation
 

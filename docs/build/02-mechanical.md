@@ -352,30 +352,29 @@ have filled this table.
 
 ## 2.3 Steering travel decides your angle sensor
 
-*Rewritten 2026-11-29. Until then §2.3 to §2.5 described a potentiometer coupled to the steering
-column and a gearmotor you bought and bracketed. Neither was built. What follows is the design
-the [Order Log](../order-log.md) and the model in `cad/` record.*
+*Changed 2026-12-31: the sensor is now a potentiometer. Until then this section described an
+AS5600 magnetic encoder ([why it changed](../design/dbw.md#61-decision-2026-12-31-a-potentiometer-on-the-kingpin)).*
 
-The steering angle sensor is an **AS5600** (#5), a magnetic encoder that reads the angle of a
-small magnet turning in front of it. It is absolute over **one turn only**. On a shaft that turns
-further than that it wraps, and reports a wrong angle with no error.
-
-So the gate is the travel of the shaft the magnet sits on, measured lock to lock:
-
-- **≤ 340°** → the AS5600 is correct for that shaft.
-- **More than 340°** → choose another shaft, or a different sensor
-  ([dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
-
-On this vehicle the shaft is the **kingpin**, the axis the front wheel steers about. It turns
-only as far as the road wheel does, which is a few tens of degrees, and it is on the load side of
-the gearbox and the linkage, so backlash shows up as measured error instead of hidden bias
+The steering angle sensor is a **single-turn potentiometer** (#5) whose shaft is turned by the
+**kingpin**, the axis the front wheel steers about. The kingpin turns only as far as the road
+wheel does, a few tens of degrees, and it is on the load side of the gearbox and the linkage, so
+backlash shows up as measured error instead of hidden bias
 ([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)).
 
-Two things must be true of the kingpin bolt, and both were checked on vehicle #1 on 2026-10-16:
+The gate is the travel of that shaft, measured lock to lock. It must be well inside the travel of
+the potentiometer you bought. A potentiometer that reaches its end stops following the wheel, or
+is forced and breaks. Vehicle 2's covers about 303° over the full reading (calculated from its
+calibration, not measured), and its kingpin turns about 36°.
 
-1. **The bolt head turns with the road wheel.** Put a paint mark on the head and steer.
+**Use the front right kingpin.** The ROS vehicle interface (`mitt_hardware`) treats the measured
+angle as the front right wheel's. A sensor on the left would need that code changed.
+
+Two things must be true of the top of the kingpin, and both were checked on vehicle #1 on
+2026-10-16:
+
+1. **It turns with the road wheel.** Put a paint mark on the bolt head and steer.
 2. **It spins on the spot.** A head that orbits as the wheel steers is not on the steering axis,
-   and the magnet cannot stay centered over the sensor.
+   and it will push the potentiometer's shaft sideways.
 
 **Record sheet — steering sensor shaft** · [how to read the Reference column](index.md#reference-and-yours)
 
@@ -383,7 +382,7 @@ Two things must be true of the kingpin bolt, and both were checked on vehicle #1
 |---|---|---|
 | Kingpin bolt head turns with the road wheel | Yes *(vehicle #1, 2026-10-16)* | Yes (the sensor is coupled to the kingpin top) |
 | Head spins on the spot | Yes *(vehicle #1, 2026-10-16)* | *Not recorded* |
-| Lock-to-lock travel at the kingpin | **≤ 340°** *(limit)* | **≈ 36°** (pot 3709 − 3223 counts × 0.07403 °/count) |
+| Lock-to-lock travel at the kingpin | **Well inside the potentiometer's travel** *(limit)* | **≈ 36°** (pot 3709 − 3223 counts × 0.07403 °/count) |
 | Clear height above the bolt head | 100 mm *(vehicle #1)* | *Not measured (vehicle 2)* |
 
 ## 2.4 The steering actuator is the one already fitted
@@ -436,8 +435,82 @@ This sensor is the authoritative angle source for the entire system
 ([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)). The position loop, odometry and
 the behavior-cloning steering labels all inherit its mounting quality.
 
-It is two parts: a **cap** that carries the magnet on the kingpin bolt head, and a **bracket**
-that holds the AS5600 over it.
+It is three parts: the **potentiometer**, a **bracket** that holds its body to the chassis, and a
+**coupler** that turns its shaft from the top of the front right kingpin.
+
+[![Steering sensing with a potentiometer: the body is held to the chassis by a bracket, the shaft is turned by a coupler on the front right kingpin, and three wires go to 3.3 V, GND and pin 18](../images/steering-pot.svg)](../images/steering-pot.svg)
+
+![Vehicle 2's potentiometer above the front right kingpin: a small black rotary sensor module bolted to a white 3D-printed bracket on the chassis, its shaft pointing down into a coupler on top of the kingpin, with three wires going up](../course/reports/images/vehicle2_steer_pot_kingpin.jpg)
+
+*Vehicle 2, 2026-12-20. **This mount is temporary.** It shows the arrangement, not a finished part.*
+
+> [!WARNING]
+> **You have to design this mount** *(as of 2026-12-31)*
+>
+> There is **no CAD model** for the bracket or the coupler in `cad/`, and no drawing with
+> dimensions. The exact potentiometer is not recorded either: the files say a single-turn,
+> three-pin rotary sensor module, with no part number, resistance or supplier. Choose the part
+> first, then design the mount around it, and commit both so that the next team does not start
+> here.
+
+**What the mount must do.** Each line comes from something that happened on vehicle 2 or from how
+the sensor works:
+
+- **Shaft on the kingpin axis**, turning **1:1** with the road wheel. No tolerance has been
+  measured. Check that nothing is pushed sideways from lock to lock.
+- **Body fixed to the chassis**, not to anything that steers, and rigid.
+- **A coupler that cannot slip and has no play.** Vehicle 2's came loose and moved the zero by
+  about 5°. Its remaining play still changes the reading at a lock by 0.2–0.6°, depending on how
+  hard the wheel is pushed.
+- **Both locks clear of the ends of the potentiometer.** The firmware rejects raw readings of 40
+  and below or 4055 and above. Clamp the body so that straight ahead reads near the middle of the
+  range, 2048.
+- **Nothing touches the module, the coupler or the wires** anywhere between the locks.
+- **Strain relief on the wires**, so that a pull never reaches the solder joints. A wiper wire that
+  comes off may not raise a fault ([safety.md §2, row 9](../design/safety.md#2-failsafe-matrix)).
+- **Removable without cutting or drilling stock parts**, so the vehicle can go back to stock.
+
+**Fit it in this order:**
+
+1. Wire the potentiometer to the signal board ([§3.5.2](03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v)) and run the `pot_check` bench sketch.
+2. Set the front right wheel straight. Turn the potentiometer until it reads near 2048, then fix
+   the coupler.
+3. Fix the body to the bracket and the bracket to the chassis.
+4. Turn the steering slowly from lock to lock and back. The reading must change smoothly, without
+   a jump, and return to the same values.
+5. Push the wheel against each lock and let go. Note how much the reading changes: that is the
+   play in the coupler.
+6. Record both lock readings below. **Measure both locks and the zero again whenever anyone has
+   touched the mount.**
+
+**Record sheet — steering sensor mount** · [how to read the Reference column](index.md#reference-and-yours)
+
+| Item | Reference | Yours |
+|---|---|---|
+| Potentiometer: maker, part number, resistance, travel | — *(not recorded on any vehicle as of 2026-12-31)* | *Not recorded (vehicle 2)*; about 303° over 0–4095, calculated |
+| Raw reading, straight ahead | near **2048** *(target)* | **3503** (zero stored 2026-12-20) |
+| Raw reading at full left lock | **41 to 4054** *(limit)* | **3709** |
+| Raw reading at full right lock | **41 to 4054** *(limit)* | **3223** |
+| Change when the push on a lock is released | **0** *(target)* | 0.2–0.6° |
+| Spread at rest, `pot_check` | — *(not built on #1)* | 2–4 counts |
+
+*The values in the last column are vehicle 2's. They describe one potentiometer on one kingpin and
+must not be copied.*
+
+Route the cable away from the steering motor's leads
+([03-electrical §3.5.2](03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v)).
+
+### 2.5.1 The magnetic encoder (superseded, kept as an option)
+
+> [!IMPORTANT]
+> **Skip this section if you are building the vehicle.** This was the design until 2026-12-31. All
+> three teams of Fall 2026 tried it and none got it working: the signal was too weak, and the gap
+> between magnet and sensor was hard to keep constant
+> ([dbw.md §6](../design/dbw.md#61-decision-2026-12-31-a-potentiometer-on-the-kingpin)). It also
+> needs different wiring and a firmware setting (`SteerSensor::kAs5600`).
+
+The magnetic encoder is two parts: a **cap** that carries the magnet on the kingpin bolt head,
+and a **bracket** that holds the AS5600 over it.
 
 [![Steering sensing: the magnet cap on the kingpin bolt head, and the AS5600 on a chassis bracket
 facing it across a small air gap](../images/steering-sensing.svg)](../images/steering-sensing.svg)
@@ -470,7 +543,7 @@ drilled.
 running, adjust the gap until the AGC value sits near mid-scale, which is about 64 on a 3.3 V
 board. Then turn the steering lock to lock and confirm the angle never wraps.
 
-**Record sheet — steering sensor mount** · [how to read the Reference column](index.md#reference-and-yours)
+**Record sheet — magnetic encoder mount (option only)** · [how to read the Reference column](index.md#reference-and-yours)
 
 | Item | Reference | Yours |
 |---|---|---|
@@ -479,9 +552,6 @@ board. Then turn the steering lock to lock and confirm the angle never wraps.
 | Magnet diameter × thickness | 4.04 × 1.63 mm *(the kit's magnet, 2026-10-26)* | *Not recorded* |
 | Air gap at mid-scale AGC | — *(not built on #1)* | *Not measured*; no gap gave a mid-scale AGC |
 | AGC reading at that gap | **40 to 90** *(target, 3.3 V supply)* | **128** (saturated, magnet weak), session median 96, I²C 100%, 2026-12-10 → **AS5600 replaced by a potentiometer** ([report §4.2](../course/reports/vehicle2.md)) |
-
-Strain-relieve the cable at the bracket, and route it away from the steering motor's leads
-([03-electrical §3.5.2](03-electrical.md#352-sensor-runs-both-are-long-both-pass-a-motor-neither-is-5-v)).
 
 ## 2.6 Mount the drive-shaft encoder
 
@@ -975,9 +1045,10 @@ Before moving to electrical, satisfy yourself that this is still a stock vehicle
 ## 2.9 Gate to step 3
 
 - [ ] Teardown record sheet complete — every **Yours** cell filled, including the ones whose Reference is a dash
-- [ ] Column travel measured; angle-sensor technology confirmed against it
+- [ ] Kingpin travel measured, and well inside the potentiometer's travel
 - [ ] Steering gearmotor mounted; ≥2× torque margin confirmed against measured `τ_column`
-- [ ] Absolute angle sensor coupled, clocked centered, rigidly mounted, strain-relieved
+- [ ] Steering potentiometer coupled to the front right kingpin without slip or play, near mid-range straight ahead, body rigid on the chassis, wires strain-relieved
+- [ ] Both lock readings recorded, and clear of the potentiometer's ends
 - [ ] Drive-shaft encoder mounted concentric, cable routed away from motor leads
 - [ ] Full steering travel checked for interference, lock to lock
 - [x] Wheelbase, track, and loaded rolling circumference recorded for
@@ -985,7 +1056,7 @@ Before moving to electrical, satisfy yourself that this is still a stock vehicle
 - [ ] Reversibility checklist (§2.8) passes
 
 > **Vehicle 2 (2026-12-21):** wheelbase 0.535 m, track 0.44 m, rolling circumference 0.643 m (2026-10-30). The steering sensor is a
-> potentiometer on the right front kingpin, not the AS5600 (AGC 128 on 2026-12-10). The teardown sheet, column travel, torque margin
+> potentiometer on the right front kingpin, on a temporary mount. The teardown sheet, column travel, torque margin
 > and reversibility were not recorded; the stock ECU was destroyed on 2026-12-13, so §2.8 cannot pass. Gate summary: [validation report](validation-report.md).
 
 ---

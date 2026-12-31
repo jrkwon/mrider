@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1611" viewBox="0 0 1180 1611" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-<rect width="1180" height="1611" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1629" viewBox="0 0 1180 1629" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+<rect width="1180" height="1629" fill="#ffffff"/>
 <text x="24" y="36" font-size="19" font-weight="bold" fill="#0f172a">Signal perfboard &#8212; where everything sits</text>
 <text x="24" y="58" font-size="12.5" fill="#475569">[GA2] 80 &#215; 80 double-sided, 2.54 mm pitch: 29 &#215; 29 holes, <tspan font-weight="bold">27 &#215; 27 after the one-hole margin</tspan> (the 80 mm side is the same 29 as the GA6).</text>
-<text x="24" y="77" font-size="12.5" fill="#475569">A socketed Teensy 4.1, two pull-up pairs, two filter caps, eight terminals and three servo headers. <tspan font-weight="bold">The pin order drawn here is unverified &#8212; check it against the board.</tspan></text>
+<text x="24" y="77" font-size="12.5" fill="#475569">A socketed Teensy 4.1, one pull-up pair, two filter caps, eight terminals and three servo headers. <tspan font-weight="bold">The pin order drawn here is unverified &#8212; check it against the board.</tspan></text>
 <rect x="82" y="124" width="780" height="780" rx="7" fill="#fdf6e3" stroke="#a16207" stroke-width="2.5"/>
 <circle cx="108" cy="150" r="3.1" fill="#ebe3d2"/>
 <circle cx="108" cy="176" r="3.1" fill="#ebe3d2"/>
@@ -902,8 +902,7 @@
 <g opacity="0.62">
 <line x1="290" y1="176" x2="290" y2="410" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 5"/>
 <line x1="290" y1="228" x2="316" y2="410" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 5"/>
-<line x1="446" y1="176" x2="368" y2="384" stroke="#0f766e" stroke-width="2.6" stroke-dasharray="6 5"/>
-<line x1="446" y1="228" x2="342" y2="384" stroke="#0f766e" stroke-width="2.6" stroke-dasharray="6 5"/>
+<line x1="446" y1="176" x2="368" y2="410" stroke="#0f766e" stroke-width="2.6" stroke-dasharray="6 5"/>
 <line x1="576" y1="228" x2="524" y2="410" stroke="#334155" stroke-width="2.6" stroke-dasharray="6 5"/>
 <line x1="264" y1="800" x2="186" y2="644" stroke="#1d4ed8" stroke-width="2.6" stroke-dasharray="6 5"/>
 <line x1="264" y1="852" x2="212" y2="644" stroke="#1d4ed8" stroke-width="2.6" stroke-dasharray="6 5"/>
@@ -932,8 +931,6 @@
 <line x1="784" y1="176" x2="784" y2="670" stroke="#334155" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
 <line x1="186" y1="566" x2="186" y2="644" stroke="#1d4ed8" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
 <line x1="212" y1="566" x2="212" y2="644" stroke="#1d4ed8" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
-<line x1="342" y1="358" x2="342" y2="410" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
-<line x1="368" y1="358" x2="368" y2="410" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
 <line x1="680" y1="332" x2="680" y2="384" stroke="#be123c" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
 <line x1="212" y1="410" x2="212" y2="280" stroke="#dc2626" stroke-width="2.6" opacity="0.95"/>
 <line x1="524" y1="566" x2="524" y2="748" stroke="#dc2626" stroke-width="2.6" opacity="0.95"/>
@@ -1052,14 +1049,6 @@
 <text x="732" y="550">31</text>
 <text x="758" y="550">32</text>
 </g>
-<line x1="342" y1="358" x2="342" y2="280" stroke="#0f766e" stroke-width="2.4"/>
-<rect x="335.0" y="304.0" width="14" height="30" rx="3" fill="#0f766e" opacity="0.92"/>
-<text x="329.0" y="317.0" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="end">R1</text>
-<text x="329.0" y="331.0" font-size="10.5" fill="#0f766e" text-anchor="end">4.7 k</text>
-<line x1="368" y1="358" x2="368" y2="280" stroke="#0f766e" stroke-width="2.4"/>
-<rect x="361.0" y="304.0" width="14" height="30" rx="3" fill="#0f766e" opacity="0.92"/>
-<text x="381.0" y="317.0" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="start">R2</text>
-<text x="381.0" y="331.0" font-size="10.5" fill="#0f766e" text-anchor="start">4.7 k</text>
 <line x1="186" y1="592" x2="186" y2="670" stroke="#1d4ed8" stroke-width="2.4"/>
 <rect x="179.0" y="616.0" width="14" height="30" rx="3" fill="#1d4ed8" opacity="0.92"/>
 <text x="173.0" y="629.0" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="end">C1</text>
@@ -1088,8 +1077,8 @@
 <text x="303" y="156" font-size="10.5" font-weight="bold" fill="#b45309" text-anchor="middle">RELAY</text>
 <circle cx="446" cy="176" r="4" fill="#0f766e"/>
 <circle cx="446" cy="228" r="4" fill="#0f766e"/>
-<text x="492" y="180" font-size="10" font-weight="bold" fill="#0f766e">SDA</text>
-<text x="492" y="232" font-size="10" font-weight="bold" fill="#0f766e">SCL</text>
+<text x="492" y="180" font-size="10" font-weight="bold" fill="#0f766e">WIPER</text>
+<text x="492" y="232" font-size="10" font-weight="bold" fill="#0f766e">n/c</text>
 <text x="459" y="156" font-size="10.5" font-weight="bold" fill="#0f766e" text-anchor="middle">STRS</text>
 <circle cx="576" cy="176" r="4" fill="#dc2626"/>
 <circle cx="576" cy="228" r="4" fill="#dc2626"/>
@@ -1149,14 +1138,13 @@
 <circle cx="264" cy="566" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="290" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="316" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
-<circle cx="342" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="368" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="394" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="420" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="446" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="524" cy="410" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
 <circle cx="524" cy="566" r="9" fill="none" stroke="#be123c" stroke-width="1.6" opacity="0.75"/>
-<text x="108" y="926" font-size="11" font-weight="bold" fill="#be123c">Circled: 17 pads take a second wire. Two is ordinary; three is a joint nobody can inspect.</text>
+<text x="108" y="926" font-size="11" font-weight="bold" fill="#be123c">Circled: 16 pads take a second wire. Two is ordinary; three is a joint nobody can inspect.</text>
 <rect x="24" y="948" width="1132" height="121" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
 <text x="44" y="978" font-size="14" font-weight="bold" fill="#1e3a8a">Read the pin order off the board before you believe any column here</text>
 <text x="44" y="1004" font-size="12.5" fill="#1e40af">Every column in this drawing is computed from the pin order printed along the Teensy. <tspan font-weight="bold">It has not been verified against a board.</tspan></text>
@@ -1176,7 +1164,7 @@
 <text x="44" y="1303" font-size="12" fill="#166534"><tspan font-weight="bold">4.</tspan> Terminals and headers at the edges.</text>
 <text x="44" y="1321" font-size="12" fill="#166534"><tspan font-weight="bold">5.</tspan> Continuity and short checks, Teensy <tspan font-weight="bold">OUT</tspan>.</text>
 <text x="44" y="1339" font-size="12" fill="#166534"><tspan font-weight="bold">6.</tspan> Only now fit the Teensy.</text>
-<rect x="600" y="1085" width="556" height="496" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<rect x="600" y="1085" width="556" height="514" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
 <text x="620" y="1115" font-size="14" font-weight="bold" fill="#92400e">Why the passives sit where they do</text>
 <text x="620" y="1141" font-size="12" fill="#b45309"><tspan font-weight="bold">Both 3.3 V buses come from the Teensy's own 3V3 pins</tspan>,</text>
 <text x="620" y="1159" font-size="12" fill="#b45309">  one on each row &#8212; so they are joined only when the</text>
@@ -1188,18 +1176,19 @@
 <text x="620" y="1267" font-size="12" fill="#b45309">  exactly like a dead sensor.</text>
 <text x="620" y="1285" font-size="12" fill="#b45309"><tspan font-weight="bold">The 1 nF go to GND from the same two lines.</tspan> A motor</text>
 <text x="620" y="1303" font-size="12" fill="#b45309">  edge landing on a 10 k node is a <tspan font-weight="bold">count</tspan>.</text>
-<text x="620" y="1321" font-size="12" fill="#b45309"><tspan font-weight="bold">The 4.7 k sit on SDA and SCL</tspan>, parallel to the AS5600</text>
-<text x="620" y="1339" font-size="12" fill="#b45309">  breakout's own pair.</text>
-<text x="620" y="1357" font-size="12" fill="#b45309"><tspan font-weight="bold">Both PWM headers go to the MUX's MASTER inputs</tspan>, and</text>
-<text x="620" y="1375" font-size="12" fill="#b45309">  the MUX's two outputs drive the motor driver's RC1 and</text>
-<text x="620" y="1393" font-size="12" fill="#b45309">  RC2. Pin 2 is steering, pin 3 is drive.</text>
-<text x="620" y="1411" font-size="12" fill="#b45309"><tspan font-weight="bold">The servo headers' middle pad is left open.</tspan> That pad</text>
-<text x="620" y="1429" font-size="12" fill="#b45309">  is the connector's +5. This board runs on <tspan font-weight="bold">UBEC A</tspan></text>
-<text x="620" y="1447" font-size="12" fill="#b45309">  and the MUX and receiver on <tspan font-weight="bold">UBEC B</tspan> &#8212; joining them</text>
-<text x="620" y="1465" font-size="12" fill="#b45309">  undoes the authority split the two UBECs exist for.</text>
-<text x="620" y="1483" font-size="12" fill="#b45309">  Signal and ground land; +5 does not.</text>
-<text x="620" y="1501" font-size="12" fill="#b45309"><tspan font-weight="bold">R5 is a wire LINK and R6 is not fitted.</tspan> The FS-iA6B's</text>
-<text x="620" y="1519" font-size="12" fill="#b45309">  i-BUS metered 3.3 V at the bench (2026-12). Another</text>
-<text x="620" y="1537" font-size="12" fill="#b45309">  receiver is metered again first: 5 V takes R5/R6 as a</text>
-<text x="620" y="1555" font-size="12" fill="#b45309">  divider. <tspan font-weight="bold">The Teensy 4.1 is not 5 V tolerant.</tspan></text>
+<text x="620" y="1321" font-size="12" fill="#b45309"><tspan font-weight="bold">There is no pull-up on pin 18.</tspan> It reads the steering</text>
+<text x="620" y="1339" font-size="12" fill="#b45309">  potentiometer. R1 and R2, the old 4.7 k pair, are not</text>
+<text x="620" y="1357" font-size="12" fill="#b45309">  fitted; on a board that has them, <tspan font-weight="bold">cut R2</tspan>.</text>
+<text x="620" y="1375" font-size="12" fill="#b45309"><tspan font-weight="bold">Both PWM headers go to the MUX's MASTER inputs</tspan>, and</text>
+<text x="620" y="1393" font-size="12" fill="#b45309">  the MUX's two outputs drive the motor driver's RC1 and</text>
+<text x="620" y="1411" font-size="12" fill="#b45309">  RC2. Pin 2 is steering, pin 3 is drive.</text>
+<text x="620" y="1429" font-size="12" fill="#b45309"><tspan font-weight="bold">The servo headers' middle pad is left open.</tspan> That pad</text>
+<text x="620" y="1447" font-size="12" fill="#b45309">  is the connector's +5. This board runs on <tspan font-weight="bold">UBEC A</tspan></text>
+<text x="620" y="1465" font-size="12" fill="#b45309">  and the MUX and receiver on <tspan font-weight="bold">UBEC B</tspan> &#8212; joining them</text>
+<text x="620" y="1483" font-size="12" fill="#b45309">  undoes the authority split the two UBECs exist for.</text>
+<text x="620" y="1501" font-size="12" fill="#b45309">  Signal and ground land; +5 does not.</text>
+<text x="620" y="1519" font-size="12" fill="#b45309"><tspan font-weight="bold">R5 is a wire LINK and R6 is not fitted.</tspan> The FS-iA6B's</text>
+<text x="620" y="1537" font-size="12" fill="#b45309">  i-BUS metered 3.3 V at the bench (2026-12). Another</text>
+<text x="620" y="1555" font-size="12" fill="#b45309">  receiver is metered again first: 5 V takes R5/R6 as a</text>
+<text x="620" y="1573" font-size="12" fill="#b45309">  divider. <tspan font-weight="bold">The Teensy 4.1 is not 5 V tolerant.</tspan></text>
 </svg>

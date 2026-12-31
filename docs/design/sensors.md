@@ -186,18 +186,17 @@ Teensy over I²C**. The firmware publishes `sensor_msgs/Imu` on `/imu/data` over
 > | | |
 > |---|---|
 > | **Bus** | The Teensy 4.1's **second** I²C bus, `Wire1` — **SDA1 = pin 17, SCL1 = pin 16** |
-> | **Not** | `Wire` (pins 18/19), which carries the steering angle sensor and nothing else |
+> | **Not** | `Wire` (pins 18/19), which must stay off: pin 18 carries the steering potentiometer's wiper |
 > | **Supply** | 3.3 V and GND from the Teensy's own 3V3 pin, like every other sensor on the signal board |
 > | **Published** | `sensor_msgs/Imu` on `/imu/data`, `frame_id: imu_link`, ≥ 100 Hz, stamped with micro-ROS session time |
 > | **Laptop side** | **No driver.** It arrives through the micro-ROS agent with `/mitt/dbw/status` |
 >
-> **Why its own bus.** The steering loop reads the AS5600 at ≥ 200 Hz, and that reading is the one
+> **Why its own bus.** *(Written for the AS5600, which the kingpin potentiometer replaced on 2026-12-31. The IMU stays on `Wire1`: the potentiometer uses pin 18, so `Wire` must not be started.)* The steering loop read the AS5600 at ≥ 200 Hz, and that reading is the one
 > thing the loop cannot run without ([FMEA row 1](safety.md#7-fmea-lightweight)). A second device
 > on those two wires can hold them low, and then the angle is unreadable for a reason that has
 > nothing to do with steering. The Teensy has three I²C buses; using a second one costs two pins
-> and removes the coupling. *The bench order already asserts that `0x36` is the only address that
-> answers on `Wire`* ([03-electrical §3.5.3](../build/03-electrical.md#353-build-the-circuit-twice-and-not-for-the-reason-it-sounds-like));
-> that stays true.
+> and removes the coupling. *With the AS5600, the bench order asserted that `0x36` was the only address
+> answering on `Wire`. With the potentiometer nothing is on `Wire` at all.*
 >
 > **What it gains.** One USB device fewer on the laptop, no driver package to choose and pin, and
 > the IMU and the wheel odometry stamped by **one** clock on **one** link.

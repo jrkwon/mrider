@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1470" width="1180" height="1470" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <title>Bench breadboard layout, drawn to a real 400-point half-size board</title>
-<desc>Three 400-point half-size breadboards, 30 columns by 10 rows plus four power rails. Board A carries the Teensy 4.1 straddling the center channel, with rail-bridge jumpers taking its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns and 4.7k on the I2C columns. Board B carries the two Hall latches, board C the AS5600.</desc>
+<desc>Three 400-point half-size breadboards, 30 columns by 10 rows plus four power rails. Board A carries the Teensy 4.1 straddling the center channel, with rail-bridge jumpers taking its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns. Pin 18 takes one wire and no pull-up. Board B carries the two Hall latches, board C the steering potentiometer.</desc>
 <defs><marker id="ab2" markerWidth="10" markerHeight="10" refX="9" refY="3.2" orient="auto"><path d="M0,0 L0,6.4 L9,3.2 z" fill="#1d4ed8"/></marker></defs>
 <rect width="1180" height="1470" fill="#ffffff"/>
 <text x="24" y="34" font-size="20" font-weight="bold" fill="#0f172a">Bench layout — drawn to a real 400-point half-size board</text>
@@ -1236,7 +1236,6 @@
 <rect x="251" y="388" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="271" y="388" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="351" y="228" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>
-<rect x="371" y="228" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="391" y="228" width="18" height="56" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="231" y="678" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="251" y="678" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>
@@ -1247,7 +1246,6 @@
 <rect x="571" y="1128" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="611" y="1128" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="651" y="1128" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>
-<rect x="691" y="1128" width="18" height="36" rx="4" fill="#fde68a" fill-opacity="0.6"/>
 <rect x="232" y="288" width="476" height="96" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
 <rect x="232" y="316" width="28" height="40" rx="3" fill="#94a3b8"/>
 <text x="246" y="341" font-size="8.5" fill="#0f172a" text-anchor="middle">USB</text>
@@ -1265,8 +1263,8 @@
 <text x="260" y="756" font-size="9.5" font-weight="bold" fill="#f1f5f9" text-anchor="middle">DRV</text>
 <path d="M379,766 L379,744 Q400,720 421,744 L421,766 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
 <text x="400" y="756" font-size="9.5" font-weight="bold" fill="#f1f5f9" text-anchor="middle">DRV</text>
-<rect x="560" y="1178" width="168" height="38" rx="4" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
-<text x="644" y="1203" font-size="13" font-weight="bold" fill="#ecfeff" text-anchor="middle">AS5600</text>
+<rect x="560" y="1178" width="120" height="38" rx="4" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+<text x="620" y="1203" font-size="13" font-weight="bold" fill="#ecfeff" text-anchor="middle">steering pot</text>
 <path d="M260,396 L260,429.0 L253,435.0 L267,443.0 L253,451.0 L267,459.0 L260,465.0 L260,498" fill="none" stroke="#b45309" stroke-width="2.6"/>
 <circle cx="260" cy="476" r="6" fill="#ffffff"/>
 <path d="M254,476 a6,6 0 0 1 12,0" fill="none" stroke="#b45309" stroke-width="2.6"/>
@@ -1277,12 +1275,6 @@
 <path d="M245,450 L257,450 M245,457 L257,457 M251,457 L251,476" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
 <path d="M280,436 L271,442 L271,450" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
 <path d="M265,450 L277,450 M265,457 L277,457 M271,457 L271,476" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-<path d="M380,236 L380,227.0 L373,221.0 L387,213.0 L373,205.0 L387,197.0 L380,191.0 L380,182" fill="none" stroke="#b45309" stroke-width="2.6"/>
-<circle cx="380" cy="202" r="6" fill="#ffffff"/>
-<path d="M374,202 a6,6 0 0 1 12,0" fill="none" stroke="#b45309" stroke-width="2.6"/>
-<path d="M400,236 L400,227.0 L393,221.0 L407,213.0 L393,205.0 L407,197.0 L400,191.0 L400,182" fill="none" stroke="#b45309" stroke-width="2.6"/>
-<circle cx="400" cy="202" r="6" fill="#ffffff"/>
-<path d="M394,202 a6,6 0 0 1 12,0" fill="none" stroke="#b45309" stroke-width="2.6"/>
 <path d="M440,276 L432,276 L426,268 L416,284 L406,268 L396,284 L390,272 L360,276" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
 <path d="M360,236 L360,237.0 L353,231.0 L367,223.0 L353,215.0 L367,207.0 L360,201.0 L360,202" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
 <path d="M260,236 L260,202" stroke="#2563eb" stroke-width="3"/>
@@ -1316,30 +1308,26 @@
 <path d="M234,686 a6,6 0 0 1 12,0" fill="none" stroke="#15803d" stroke-width="3"/>
 <circle cx="260" cy="686" r="6" fill="#ffffff"/>
 <path d="M254,686 a6,6 0 0 1 12,0" fill="none" stroke="#15803d" stroke-width="3"/>
-<path d="M380,256 L795,256 L795,1136 L700,1136" fill="none" stroke="#15803d" stroke-width="3"/>
-<path d="M400,276 L818,276 L818,1156 L660,1156" fill="none" stroke="#15803d" stroke-width="3"/>
-<circle cx="400" cy="256" r="6" fill="#ffffff"/>
-<path d="M394,256 a6,6 0 0 1 12,0" fill="none" stroke="#15803d" stroke-width="3"/>
+<path d="M400,236 L818,236 L818,1156 L660,1156" fill="none" stroke="#15803d" stroke-width="3"/>
 <circle cx="260" cy="416" r="4.5" fill="#15803d"/>
 <circle cx="280" cy="436" r="4.5" fill="#15803d"/>
 <circle cx="280" cy="706" r="4.5" fill="#15803d"/>
 <circle cx="420" cy="686" r="4.5" fill="#15803d"/>
-<circle cx="380" cy="256" r="4.5" fill="#15803d"/>
-<circle cx="400" cy="276" r="4.5" fill="#15803d"/>
-<circle cx="700" cy="1136" r="4.5" fill="#15803d"/>
+<circle cx="400" cy="236" r="4.5" fill="#15803d"/>
 <circle cx="660" cy="1156" r="4.5" fill="#15803d"/>
 <text x="24" y="140" font-size="15" font-weight="bold" fill="#14532d">BOARD A — the Teensy end</text>
 <text x="24" y="572" font-size="15" font-weight="bold" fill="#1e3a8a">BOARD B — DRIVE: two Hall latches, BOTH ON THE SAME HUB</text>
 <text x="24" y="592" font-size="12" fill="#1d4ed8">Only one rear wheel is instrumented. The pair sits <tspan font-weight="bold">6.80 mm apart on that one carrier</tspan> — a quarter cycle out of step, which is what</text>
 <text x="24" y="608" font-size="12" fill="#1d4ed8">gives <tspan font-weight="bold">direction</tspan>. One latch counts; it cannot tell forward from reverse. <tspan font-weight="bold">A and B are two sensors on one wheel, not one sensor on each of two.</tspan></text>
-<text x="24" y="1040" font-size="15" font-weight="bold" fill="#0f766e">BOARD C — STEERING: the AS5600</text>
+<text x="24" y="1040" font-size="15" font-weight="bold" fill="#0f766e">BOARD C — STEERING: the potentiometer</text>
 <text x="352" y="520" font-size="11.5" font-weight="bold" fill="#b45309">2 × 10 kΩ → lower + rail</text>
 <text x="326" y="430" font-size="11.5" font-weight="bold" fill="#1d4ed8">2 × 1 nF</text>
 <text x="326" y="445" font-size="11.5" fill="#1d4ed8">→ lower − rail</text>
-<text x="476" y="196" font-size="11.5" font-weight="bold" fill="#b45309">2 × 4.7 kΩ → upper + rail</text>
 <text x="406" y="262" font-size="10.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">10 kΩ</text>
 <text x="373" y="224" font-size="10.5" font-weight="bold" fill="#1d4ed8">2.7 kΩ</text>
 <path d="M440,276 L440,222 L560,222" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+<circle cx="440" cy="236" r="6" fill="#ffffff"/>
+<path d="M434,236 a6,6 0 0 1 12,0" fill="none" stroke="#15803d" stroke-width="3"/>
 <text x="568" y="226" font-size="10.5" font-weight="bold" fill="#1d4ed8">from the E-stop COIL node — the NC side</text>
 <rect x="884" y="150" width="290" height="162" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
 <text x="898" y="176" font-size="13.5" font-weight="bold" fill="#1e3a8a">E-STOP SENSE → pin 20</text>
@@ -1360,8 +1348,8 @@
 <text x="500" y="460" font-size="11" fill="#94a3b8" text-anchor="middle">the pins land UNDER the body — you connect in the rows above and below</text>
 <text x="122" y="408" font-size="11" font-weight="bold" fill="#15803d">pin 0 → Hall A OUT</text>
 <text x="100" y="428" font-size="11" font-weight="bold" fill="#15803d">pin 1 → Hall B OUT</text>
-<text x="806" y="700" font-size="11" font-weight="bold" fill="#15803d">pin 19 → SCL</text>
-<text x="828" y="760" font-size="11" font-weight="bold" fill="#15803d">pin 18 → SDA</text>
+<text x="828" y="740" font-size="11" font-weight="bold" fill="#15803d">pin 18 → the pot's wiper</text>
+<text x="828" y="757" font-size="11" font-weight="bold" fill="#b91c1c">NO pull-up on this wire</text>
 <text x="260" y="710" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Hall A · OUT → pin 0</text>
 <text x="400" y="710" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Hall B · OUT → pin 1</text>
 <circle cx="240" cy="782" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
@@ -1386,10 +1374,8 @@
 <text x="470" y="785" font-size="10.5" font-weight="bold" fill="#b91c1c">assumed. Check the datasheet.</text>
 <text x="580" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">VCC</text>
 <text x="620" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">GND</text>
-<text x="660" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">SDA</text>
-<text x="700" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">SCL</text>
+<text x="660" y="1234" font-size="9.5" fill="#64748b" text-anchor="middle">WIPER</text>
 <text x="660" y="1252" font-size="10.5" font-weight="bold" fill="#15803d" text-anchor="middle">→ pin 18</text>
-<text x="700" y="1270" font-size="10.5" font-weight="bold" fill="#15803d" text-anchor="middle">→ pin 19</text>
-<text x="180" y="1300" font-size="12" fill="#0f766e">The AS5600 breakout may carry its own pull-ups. If it does, the 4.7 kΩ on board A are in parallel — fine.</text>
+<text x="180" y="1300" font-size="12" fill="#0f766e">Three wires: 3.3 V, GND and the wiper. Read the pin order off the module you bought; it differs between makers.</text>
 <text x="180" y="1320" font-size="12" fill="#0f766e">Rows A–E of every board are left unused here. That is normal; a half-size board has far more holes than this needs.</text>
 </svg>

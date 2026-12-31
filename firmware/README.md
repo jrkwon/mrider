@@ -42,9 +42,18 @@ yourself after a change. The team's guides are in Korean:
 [setup](../docs/02_guide/01_firmware/04_setup_guide.md),
 [code structure](../docs/01_development/01_firmware/06_firmware_code_structure.md).
 
+### Another vehicle
+
+The build stops with an `#error` for any vehicle without its own measured constants. That is on
+purpose. The steering sensor is a potentiometer on pin 18 for every vehicle, but its constants belong
+to one mount on one car: **never copy vehicle 2's.** Measure yours, fill in the template under
+*A NEW VEHICLE* in `mitt_dbw/include/config/vehicle_config.h`, and add an environment to
+`platformio.ini`. The list of what to measure and where it goes is in
+[`04-firmware.md` §4.3](../docs/build/04-firmware.md#what-each-vehicle-measures).
+
 ## The bench sketches, `bench`
 
-**Three sketches came first.** They cover steps 3, 4 and 5 of the five-step bench order in
+These cover steps 3, 4 and 5 of the five-step bench order in
 [`03-electrical.md §3.5.3`](../docs/build/03-electrical.md#353-build-the-circuit-twice-and-not-for-the-reason-it-sounds-like),
 and nothing beyond it.
 
@@ -52,13 +61,24 @@ and nothing beyond it.
 |---|---|---|
 | 1 | *(no code)* | 3.3 V on the rail. A meter, so a jumper fault cannot be blamed on software |
 | 2 | *(no code)* | each Hall latch snaps 0 ↔ 3.3 V and **stays**. A meter and a magnet |
-| 3 | `i2c_scan` | `0x36` answers, **and nothing else does** — the design is one device per bus |
-| 4 | `as5600_check` | air gap set by AGC, and **no wrap** over the full mechanical travel |
+| 3 | `pot_check` | the steering potentiometer reads its whole travel on pin 18, with no jump |
+| 4 | `pot_check` | what each pulled wire reads. **A pulled wiper is untested as of 2026-12-31** |
 | 5 | `quad_count` | counts rise one way and fall the other — the first proof of the half-pitch offset |
 
-Team 2 added seven more environments for Stages 0–3, among them `pot_check` for the steering
-potentiometer and `tune_bench` for the loops. `bench/platformio.ini` says what each one does. **Some
-of them drive the motors.**
+There are more environments for Stages 0–3, most of them added by Team 2, among them `tune_bench` for
+the loops. `bench/platformio.ini` says what each one does. **Some of them drive the motors**, and
+`tune_bench` and `pwm_effort_check_pot` have vehicle 2's constants typed in.
+
+> [!CAUTION]
+> **With the steering potentiometer connected, do not flash `i2c_scan`, `as5600_check`, `imu_check` or
+> `pwm_effort_check`.** They start `Wire`, which drives pin 18 against the potentiometer's wiper. Use
+> `pot_check`, or take the wiper off first. `pwm_effort_check_pot` leaves pin 18 alone, but on vehicle 2
+> the motor driver did not follow it, and it has vehicle 2's sign compiled in
+> ([`04-firmware.md` §4.3](../docs/build/04-firmware.md#what-each-vehicle-measures)).
+
+`i2c_scan` and `as5600_check` belong to the AS5600 magnetic encoder, which the potentiometer replaced
+on 2026-12-31 ([dbw.md §6](../docs/design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
+They stay for anyone who tries that option.
 
 > *This README exists because the build pages referred to "a scan sketch" and "the decoder" as
 > though they were on the shelf, and until 2026-11-07 there was no `firmware/` directory at
@@ -72,9 +92,8 @@ specifies:
 ```bash
 pip install --user platformio
 cd firmware/bench
-pio run -e i2c_scan     -t upload -t monitor      # step 3
-pio run -e as5600_check -t upload -t monitor      # step 4
-pio run -e quad_count   -t upload -t monitor      # step 5
+pio run -e pot_check  -t upload -t monitor      # steps 3 and 4
+pio run -e quad_count -t upload -t monitor      # step 5
 ```
 
 Each environment builds **exactly one** source file. There is no shared state between them, so
@@ -83,8 +102,8 @@ no sketch can mask another's fault — which is the same reason the five steps a
 ## Pins come from one table and are not repeated here
 
 [`04-firmware.md` § the pin assignment](../docs/build/04-firmware.md#the-pin-assignment-the-one-table-that-must-be-frozen-before-an-iron-is-hot)
-is the only place pin numbers are decided. The sketches use `18/19` for I²C because the Teensy
-4.1's `Wire` fixes them, and `0/1` for the encoder because that table chose them. **If you change
+is the only place pin numbers are decided. The sketches use `18` for the steering
+potentiometer and `0/1` for the encoder because that table chose them. **If you change
 a pin, change it there first** — the bench layout and the soldered signal board both read from
 that table, and if any of the three disagreed the bench would prove nothing about the board.
 
@@ -92,7 +111,7 @@ that table, and if any of the three disagreed the bench would prove nothing abou
 
 Both are the kind that are easy to type wrong and impossible to notice:
 
-- **AGC mid-scale is ≈ 64, not 128.** The AS5600's AGC spans `0–255` at 5 V but `0–128` at
+- **AGC mid-scale is ≈ 64, not 128** *(AS5600 option only)*. The AS5600's AGC spans `0–255` at 5 V but `0–128` at
   3.3 V, and the Teensy 4.1 is a 3.3 V part. Aiming at 128 on this board means closing the air
   gap until the magnet nearly touches and the sensor still reports *too weak*.
 - **36 counts per revolution.** 18 alternating magnets are **9 electrical cycles**, and the
@@ -102,9 +121,9 @@ Both are the kind that are easy to type wrong and impossible to notice:
 
 ## Status
 
-The three sketches above were written 2026-11-07. **Built in CI against the pinned `teensy@6.0.0`
-platform; not run on hardware when this was written.** The first person to flash them should expect to fix something, and should fix it here
-rather than in a copy.
+`i2c_scan`, `as5600_check` and `quad_count` were written 2026-11-07, `pot_check` in December by Team 2,
+who ran it on vehicle 2. **All are built in CI against the pinned `teensy@6.0.0` platform.** If one
+needs a fix, make it here rather than in a copy.
 
 *Until 2026-11-07 this said "syntax-checked against stub headers; never compiled" — and nothing
 in CI touched `firmware/` at all, so the statement was true and stayed true. A page that tells

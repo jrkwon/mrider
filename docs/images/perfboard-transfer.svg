@@ -30,7 +30,7 @@
   <text x="70" y="215" font-size="12.5" font-weight="bold" fill="#1e3a8a">Board B — Hall latches</text>
 
   <rect x="56" y="246" width="230" height="46" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-  <text x="70" y="275" font-size="12.5" font-weight="bold" fill="#115e59">Board C — AS5600</text>
+  <text x="70" y="275" font-size="12.5" font-weight="bold" fill="#115e59">Board C — steering pot</text>
 
   <path d="M292,149 L690,149" stroke="#15803d" stroke-width="3" marker-end="url(#g)"/>
   <path d="M292,209 L430,209 L430,262 L690,262" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#b)"/>
@@ -48,8 +48,8 @@
   <rect x="694" y="186" width="420" height="104" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 4"/>
   <text x="710" y="212" font-size="12.5" font-weight="bold" fill="#334155">No board at all — the sensors are AT the hub and</text>
   <text x="710" y="232" font-size="12.5" font-weight="bold" fill="#334155">the kingpin, on the ends of 1 m cables.</text>
-  <text x="710" y="256" font-size="11.5" fill="#64748b">Latches on a printed bracket, AS5600 on a chassis bracket.</text>
-  <text x="710" y="274" font-size="11.5" fill="#64748b">Their four wires land on terminals of the signal board.</text>
+  <text x="710" y="256" font-size="11.5" fill="#64748b">Latches on a printed bracket, pot on a chassis bracket.</text>
+  <text x="710" y="274" font-size="11.5" fill="#64748b">Their wires land on terminals of the signal board.</text>
 
   <rect x="694" y="302" width="420" height="0" fill="none"/>
   <rect x="56" y="302" width="1058" height="0" fill="none"/>
@@ -103,11 +103,10 @@
   <text x="256" y="496" font-size="11" font-weight="bold" fill="#1d4ed8">1 nF ×2 — same two lines</text>
 
   <g stroke="#b45309" stroke-width="2.4" fill="none">
-    <path d="M316,664 L316,684 L310,688 L322,694 L310,700 L322,706 L316,710 L316,726 L316,446"/>
-    <path d="M336,664 L336,684 L330,688 L342,694 L330,700 L342,706 L336,710 L336,726 L336,446"/>
+    <path d="M326,664 L326,686" stroke="#15803d"/>
   </g>
-  <text x="352" y="694" font-size="11" font-weight="bold" fill="#b45309">4.7 k ×2 —</text>
-  <text x="352" y="710" font-size="11" font-weight="bold" fill="#b45309">SDA and SCL</text>
+  <text x="352" y="694" font-size="11" font-weight="bold" fill="#b45309">steering wiper,</text>
+  <text x="352" y="710" font-size="11" font-weight="bold" fill="#b45309">no pull-up</text>
 
   <!-- terminals -->
   <g fill="#bbf7d0" stroke="#15803d" stroke-width="2">

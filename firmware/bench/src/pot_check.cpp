@@ -7,15 +7,14 @@
 //
 // WHY THIS SKETCH EXISTS
 // ----------------------
-// The team replaces the AS5600 on the kingpin with a single-turn potentiometer, the fallback the
-// original pre-registers (docs/design/dbw.md §6). The pot reuses the AS5600 cable and terminals:
+// The steering sensor is a single-turn potentiometer on the kingpin (docs/design/dbw.md §6.1). It
+// replaced the AS5600, first on vehicle 2 and since 2026-12-31 for the project. The pot reuses the AS5600 cable and terminals:
 //   pot VCC -> STRP 3.3 V, pot GND -> STRP GND, pot OUT -> STRS SDA -> pin 18 (= A4).
 // R2 (the 4.7 kOhm SDA pull-up, holes (11, 6)-(11, 9)) pulls the wiper toward 3.3 V and bends
 // the line between angle and reading, so it comes off before calibrating. A first try with R2
 // still on is fine: the reading still rises and falls with the shaft, only squeezed toward the
 // top (about 2750 instead of 2048 at mid-travel for a 10 kOhm pot).
-// Pin 18 as an analog input instead of Wire SDA is a team [POLICY] change to the pin table of
-// docs/build/04-firmware.md.
+// Pin 18 as an analog input is in the pin table of docs/build/04-firmware.md.
 //
 // This sketch only reads. It never starts Wire, so pin 18 is never driven: a sketch that does
 // (i2c_scan, as5600_check, mitt_dbw before its pot change) pulls the pin low against the wiper.

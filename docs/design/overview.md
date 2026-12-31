@@ -78,11 +78,10 @@ ADR in the linked document below.
   + Arduino Nano pair.
   → [dbw.md](dbw.md), [architecture.md](architecture.md),
   [the decision record](adr-dbw-architecture-review.md#46-decision-adopted-2026-08-07)
-- **Steering — Teensy-local position loop at ≥ 200 Hz**, against an **absolute magnetic angle
-  sensor mounted load-side** (downstream of the steering gearbox, ±22.5°) so backlash shows up
+- **Steering — Teensy-local position loop at ≥ 200 Hz**, against an **absolute angle
+  sensor mounted load-side**, a potentiometer on the front right kingpin (downstream of the steering gearbox, ±22.5°) so backlash shows up
   as measured error. Setpoint arrives as a typed `DbwCommand` message — no PWM round trip.
-  Potentiometer is the pre-registered fallback if no shaft with ≤ 340° travel is accessible.
-  → [dbw.md](dbw.md)
+  It replaced a magnetic encoder on 2026-12-31. → [dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)
 - **Drive odometry — drive-motor shaft encoder** with wheel-diameter calibration, fused with
   IMU via EKF to bound gearbox/slip error. **PPR is verified on the part fitted, not
   inherited** — the source project conflicts with itself. → [dbw.md](dbw.md), [calibration.md](calibration.md)
