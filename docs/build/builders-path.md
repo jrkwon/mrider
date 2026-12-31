@@ -379,7 +379,7 @@ each stage is tested, is specified in [step 4](04-firmware.md) and
 
 | Stage | Setup | Pass |
 |---|---|---|
-| 0 | Teensy and sensors, no motor | `/mitt/dbw/status` at ≥ 50 Hz for 30 minutes with no dropout. An unplugged sensor raises a fault |
+| 0 | Teensy and sensors, no motor | `/mitt/dbw/status` at ≥ 50 Hz for 30 minutes with no dropout. After zeroing, each pulled potentiometer wire raises a fault that stays ([the test](04-firmware.md#43-stage-0-teensy-alone-no-motor-wired)) |
 | 1 | Steering motor on a current-limited supply | Holds an angle within 1°. Resetting the Teensy stops the motor. A deliberate hang stops the motor through the watchdog |
 | 2 | Both motors, wheels off | The transmitter takes over within 200 ms. With the Teensy held in reset, the transmitter still drives through the hardware MUX |
 

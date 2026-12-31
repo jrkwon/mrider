@@ -266,16 +266,20 @@ pio run -e pot_check -t upload -t monitor    # raw counts, voltage and noise, 10
 >
 > 1. **Do it after your constants are in and the zero is stored.** Without a zero the encoder fault is
 >    always set, so the test would pass and prove nothing.
-> 2. Steering motor unpowered. Before **each** pull, check in `/mitt/dbw/status` that the encoder
+> 2. Steering motor leads disconnected. Before **each** pull, check in `/mitt/dbw/status` that the encoder
 >    fault is **clear** and that `steering_angle` follows the wheel.
 > 3. Take off 3.3 V, GND and the wiper, one at a time, at several wheel positions. The encoder fault
->    must set **every time**. Write down `steering_angle` while the wire is off.
+>    must set **and stay set** for as long as the wire is off. Watch for at least 5 s and turn the
+>    wheel meanwhile: the firmware clears the fault after 0.2 s of steady readings, so a fault that
+>    only flashes is a **fail**. Write down `steering_angle` while the wire is off.
 > 4. Reconnect. If the fault does not clear, it has latched: put the wheels back where they were and
 >    reboot the Teensy before the next pull.
 >
 > **If a pulled wiper can look like an angle, do not close the steering loop.** The change to
 > `ESTOP` is a separate check: a lost angle causes it only with `kSteerSensorUsed = true`. Make it
-> with both effort ceilings at 0 and the motor still unpowered.
+> with both effort ceilings at 0 and the steering motor leads still disconnected: release the E-stop,
+> arm to `MANUAL_RC`, then pull the wire. The mode must change **from `MANUAL_RC`** to `ESTOP`. It
+> also reads `ESTOP` at boot and before arming, which proves nothing.
 
 ### What each vehicle measures
 
@@ -307,8 +311,9 @@ on). Take only the numbers and put them under the names in this table.
 > backwards in Layer B. Vehicle 2 kept the stick correct and set `kSteerPulseSign = -1`; the reason is
 > in `vehicle_config.h`. This follows from the code and from vehicle 2; no other vehicle has tested it.
 >
-> **Whatever you choose, check both before driving:** CH1 right turns the wheels right through
-> Layer B, and through the Teensy.
+> **Before driving, CH1 right must turn the wheels right both through Layer B and through the
+> Teensy.** With the current code only `-1` passes both, with the motor wired so that a longer pulse
+> turns the wheels right. Reversing CH1 in the transmitter does not help: it flips both layers.
 >
 > Do not rely on `pwm_effort_check_pot` for this. On vehicle 2 the motor driver did not follow that
 > sketch even at effort 0.30; `tune_bench` and the main firmware set the pins differently and moved
@@ -410,7 +415,7 @@ sleep 1800 && kill %1
 
 - [x] Potentiometer monotonic across full travel, both locks clear of its ends
 - [ ] `counts → radians` conversion verified against a digital angle gauge
-- [ ] After zeroing, the encoder fault is clear before each pull and sets with **each** of the potentiometer's three wires pulled in turn, at several wheel positions; with `kSteerSensorUsed = true`, mode → `ESTOP`
+- [ ] After zeroing, the encoder fault is clear before each pull, and sets and stays set with **each** of the potentiometer's three wires pulled in turn, at several wheel positions; with `kSteerSensorUsed = true`, mode changes from `MANUAL_RC` to `ESTOP`
 - [ ] `/mitt/dbw/status` ≥ 50 Hz, zero dropouts over 30 min
 - [x] Encoder counts change in the correct sign for forward rotation
 

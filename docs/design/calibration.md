@@ -38,7 +38,7 @@ The absolute angle sensor (a single-turn potentiometer on the front right kingpi
 1. Vehicle wheels **off the ground** (bench stands), steering motor **unpowered** (freewheel).
 2. By hand, set the **front right wheel**, the one the sensor is on, parallel to the car body. *Do not use a straightedge across both front tires: on vehicle 2 that gave a zero about 6° wrong (2026-12-20).*
 3. With the wheels straight, read the absolute-sensor raw counts. Record as `c0` (zero-offset counts).
-4. Store `c0` via the Teensy's ROS 2 zeroing service ([dbw.md §10.1](dbw.md#101-primary-transport-micro-ros-typed-messages)); the Teensy persists it (EEPROM) so center survives reboot — this is the boot-stable center that ADR B buys us, and the direct fix for B-MROVER's arbitrary boot center (finding F4).
+4. With the E-stop **pressed** (the service refuses otherwise), store `c0` via the Teensy's ROS 2 zeroing service ([dbw.md §10.1](dbw.md#101-primary-transport-micro-ros-typed-messages)); the Teensy persists it (EEPROM) so center survives reboot — this is the boot-stable center that ADR B buys us, and the direct fix for B-MROVER's arbitrary boot center (finding F4).
 5. Lower the car and roll it a few meters straight on the floor. If it drifts to one side, correct the wheel and store the zero again.
 
 ### 1.2 Counts→degrees scale (two-point / multi-point)

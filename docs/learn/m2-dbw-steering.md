@@ -211,9 +211,9 @@ Two constants do the whole job
 ([calibration.md §1](../design/calibration.md#1-steering-zerocenter-and-countsdegrees)):
 
 - **`c0`** — the counts reading when the wheels are physically straight. Found by setting the
-  front right wheel, the one the sensor is on, parallel to the car body, checking that the car rolls
-  straight, reading counts, and storing it via the Teensy's
-  ROS 2 zeroing service, where the earlier firmware took a typed serial command.
+  front right wheel, the one the sensor is on, parallel to the car body, reading counts,
+  and storing it via the Teensy's ROS 2 zeroing service, where the earlier firmware took a typed
+  serial command. Rolling the car straight afterwards checks it.
   The Teensy persists it in EEPROM, so **center survives reboot** — the whole point of ADR B.
 - **`k`** — degrees per count, from a two-point fit at full left and full right lock:
   `k = (θ_L − θ_R) / (c_L − c_R)`.
@@ -346,7 +346,7 @@ slow system.
 |---|---|---|
 | Stop the setpoint publisher mid-hold | Staleness > 500 ms → `ESTOP`; steering centered, then de-energized | *(record)* |
 | **Hold the Teensy in reset** mid-hold | Pulses stop, so the driver's **R/C signal-loss timeout** stops the motor. *A reset, not a hang — a hung loop keeps emitting the last pulse, and M3 tests that separately* | *(record)* |
-| Pull the angle sensor's wires **one at a time, steering motor unpowered, after zeroing** ([row 9](../design/safety.md#2-failsafe-matrix)) | Fault bit is clear before, sets after. **The wiper's result is not known** *(2026-12-31)*: record the angle it reads | *(record)* |
+| Pull the angle sensor's wires **one at a time, steering motor unpowered, after zeroing** ([row 9](../design/safety.md#2-failsafe-matrix)) | Fault bit is clear before, then sets and stays set. **The wiper's result is not known** *(2026-12-31)*: record the angle it reads | *(record)* |
 | Command past the mechanical stop | Effort clamps **toward center only**; stall bit sets | *(record)* |
 | Block the column by hand under effort | Stall detected (encoder velocity ≈ 0 under effort) | *(record)* |
 | Cut motor power mid-hold | Column freewheels — turns freely by hand | *(record)* |

@@ -324,7 +324,7 @@ Work all nine rows. Suggested inductions:
 
 # Row 9 — sensor fault
 #   steering motor UNPOWERED, zero stored, fault bit clear before each pull.
-#   pull 3.3 V, GND and the wiper one at a time; the fault bit must set each time.
+#   pull 3.3 V, GND and the wiper one at a time; the fault bit must set and STAY set.
 #   Nobody has tested the wiper (as of 2026-12-31): record the angle it reads.
 ```
 

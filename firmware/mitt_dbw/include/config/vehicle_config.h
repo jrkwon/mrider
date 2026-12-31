@@ -185,7 +185,7 @@ constexpr int8_t kSteerPulseSign = -1;
 //       (static_cast<int32_t>(kSteerRawLeft) - static_cast<int32_t>(kSteerRawRight));
 //   constexpr float kMetersPerTick = MEASURE;      // roll-out, calibration.md §2.1
 //   constexpr int8_t kDriveTicksSign = MEASURE;    // +1 or -1: ticks grow rolling forward
-//   constexpr bool kSteerSensorUsed = MEASURE;     // false until angle_ok holds on the bench
+//   constexpr bool kSteerSensorUsed = MEASURE;     // false until zeroed and wire test passed
 //   constexpr int8_t kSteerPulseSign = MEASURE;    // +1: a pulse > 1500 us turns the wheels LEFT;
 //                                                 //   -1: RIGHT. With +1, CH1 right steers left
 //                                                 //   through Layer B: see vehicle 2's note above

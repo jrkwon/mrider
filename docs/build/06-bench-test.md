@@ -55,7 +55,7 @@ specific way this vehicle can fail; each has a defined behavior; each is testabl
 | 6 | **Driver signal loss** | Halt the Teensy (hold reset) while a motor is commanded | **R/C signal-loss timeout** stops both motors — on the MDDS30 that is `SW6=0`, after **100 ms** | steering motor stops | *Not tested (vehicle 2)* (Teensy never halted with a motor commanded) | ☐ |
 | 7 | **Steering at limit / jam** | Command beyond the mechanical stop | Teensy clamps effort **toward center only**, sets stall bit | holds at limit, no further drive into the stop | Setpoint clamped 1.5° inside each lock; `AT_LIMIT` set about 14% of autonomous time. Commanding past the stop not run as a test | ☐ |
 | 8 | **Teensy firmware hang** | **Not the reset button — that is row 6.** Flash the build with the deliberate-hang command ([§4.4](04-firmware.md#44-stage-1-steering-motor-on-the-bench-current-limited)), command a motor, trigger the hang | **Motor keeps running until the watchdog fires**, then stops (row 6) while the Teensy reboots to neutral. Record the time from hang to stop | freewheel or held per §6.3 | *Not tested (vehicle 2)* | ☐ |
-| 9 | **Angle sensor fault** | **Do this row after the zero in §6.5**: without a zero the fault bit is always set. Steering motor unpowered. Before each pull the bit must be clear and the angle must follow the wheel. Pull the potentiometer's 3.3 V, GND and **wiper** wires, one at a time, at three or more wheel positions. The wiper is the one in doubt: pin 18 then floats ([safety.md §2](../design/safety.md#2-failsafe-matrix)) | Teensy → `ESTOP`, encoder-fault bit set | de-energized — **must not** drive to a garbage target | AS5600 not reading → zero refused, would not arm (2026-12-19). Unplugging the potentiometer not tested | ☐ |
+| 9 | **Angle sensor fault** | **Do this row after the zero in §6.5**: without a zero the fault bit is always set. Steering motor leads disconnected, `kSteerSensorUsed = true`, armed to `MANUAL_RC`. Before each pull the bit must be clear and the angle must follow the wheel. Full steps: [04-firmware §4.3](04-firmware.md#43-stage-0-teensy-alone-no-motor-wired). Pull the potentiometer's 3.3 V, GND and **wiper** wires, one at a time, at three or more wheel positions. The wiper is the one in doubt: pin 18 then floats ([safety.md §2](../design/safety.md#2-failsafe-matrix)) | `MANUAL_RC` → `ESTOP`; encoder-fault bit sets **and stays set** while the wire is off | de-energized — **must not** drive to a garbage target | AS5600 not reading → zero refused, would not arm (2026-12-19). Unplugging the potentiometer not tested | ☐ |
 
 > [!CAUTION]
 > **Row 2 changed direction — verify it deliberately**
@@ -183,7 +183,7 @@ stamped with date, operator, vehicle serial, and the firmware/software git commi
 2. By hand, set the **front right wheel** parallel to the car body. *Not a straightedge across both
    front tires: on vehicle 2 that was about 6° wrong.*
 3. Read the absolute-sensor raw counts. Record as `c0`.
-4. Store it via the Teensy's ROS 2 zeroing service. The Teensy persists `c0` in EEPROM, so
+4. With the E-stop **pressed**, store it via the Teensy's ROS 2 zeroing service. The Teensy persists `c0` in EEPROM, so
    center survives reboot — this boot-stable center is exactly what
    [ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding) bought, and the direct fix for
    B-MROVER's arbitrary boot center (finding F4).

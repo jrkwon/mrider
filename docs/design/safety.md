@@ -83,7 +83,7 @@ Rows 1–5 are the required set; 6–9 are additional. Every row is testable on 
 > fault bit is always set and the test proves nothing), with the motor unpowered, pull each of
 > the three wires in turn at several wheel positions and record what the firmware reports
 > ([06-bench-test §6.2](../build/06-bench-test.md#62-failsafe-matrix-verification)). If a pulled
-> wiper does not raise the encoder fault every time, do not close the loop until the design is
+> wiper does not raise the encoder fault every time, **and hold it** while the wire is off, do not close the loop until the design is
 > changed.
 
 > [!WARNING]
