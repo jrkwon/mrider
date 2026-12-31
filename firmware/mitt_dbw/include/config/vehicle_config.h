@@ -40,13 +40,13 @@ namespace mitt::config {
 
 constexpr uint32_t kVehicle = 2;  // domain ID = kDomainIdBase + kVehicle = 12 (04 §9.1)
 
-// Steering angle sensor [POLICY], team decision 2026-12-19: the AS5600 on the kingpin is replaced
-// by a single-turn pot on pin 18 (A4), the fallback of docs/design/dbw.md §6 and calibration.md
-// §1, wired as bench pot_check (commit 9f42e42; R2, the SDA pull-up, cut on the signal board).
-// Pin 18 as an analog input differs from the pin table of docs/build/04-firmware.md. kAs5600
-// brings back the original path (hal::As5600 on Wire) with the AS5600 constants further down;
-// the wiring must match the choice, and Wire must never run with the pot on pin 18.
-constexpr SteerSensor kSteerSensor = SteerSensor::kPot;
+// Steering angle sensor [POLICY]: a single-turn pot on pin 18 (A4). This team chose it on
+// 2026-12-19 in place of the AS5600 on the kingpin; since 2026-12-31 it is the project's design
+// (docs/design/dbw.md §6.1). Wired as bench pot_check (commit 9f42e42; R2, the SDA pull-up, cut on
+// the signal board). SteerSensor::kAs5600 here brings back the superseded path (hal::As5600 on
+// Wire) with the AS5600 constants further down; the wiring must match the choice, and Wire must
+// never run with the pot on pin 18.
+constexpr SteerSensor kSteerSensor = kDefaultSteerSensor;
 
 // ---- The pot (kSteerSensor = kPot) ----
 // c_L, c_R [MEASURE] 2026-12-20 13:56 on vehicle 2, after the pot mount was re-fixed: pot on the
@@ -98,7 +98,7 @@ constexpr float kSteerAs5600DegPerCount = 360.0f / 4096.0f;
 //     constants that match the saved
 //     c0 clear it: measured c_L, c_R and the sign of k (06 §8 step 0).
 //   - Which kingpin carries the AS5600 is not recorded (04 §11 V2 assumes the front right one;
-//     docs/images/steering-sensing.svg draws it on the front left). If it is the front right
+//     docs/images/steering-sensing.svg, the superseded design, draws it on the front left). If it is the front right
 //     one, the measured values should give k wrap(c_L - c0) = +15.52 deg and
 //     k wrap(c_R - c0) = -20.46 deg within 1 deg (borrowed from calibration.md §1.4, [POLICY]):
 //     about 177 and 233 counts from c0 in magnitude.
@@ -165,6 +165,39 @@ constexpr int8_t kSteerPulseSign = -1;
 
 }  // namespace mitt::config
 
+// ---- A NEW VEHICLE ------------------------------------------------------------------------------
+// Add "#elif MITT_VEHICLE == N" with the block below and an env in platformio.ini. Every MEASURE is
+// a value to take on THAT vehicle. The word is not defined anywhere, so the build stops until each
+// one is replaced. Never copy a number from another vehicle's branch: it describes where one pot
+// sits on one kingpin. How to take each one: docs/build/04-firmware.md §4.3, "What each vehicle
+// measures".
+//
+//   namespace mitt::config {
+//   constexpr uint32_t kVehicle = N;                            // ROS domain 10 + N
+//   constexpr SteerSensor kSteerSensor = kDefaultSteerSensor;   // the pot, pin 18 (A4)
+//   constexpr bool kSteerPot = kSteerSensor == SteerSensor::kPot;
+//   constexpr float kThetaLeftDeg = MEASURE;       // front right wheel at full left lock, > 0
+//   constexpr float kThetaRightDeg = MEASURE;      // the same wheel at full right lock, < 0
+//   constexpr uint16_t kSteerRawLeft = MEASURE;    // pot raw at full left lock
+//   constexpr uint16_t kSteerRawRight = MEASURE;   // pot raw at full right lock
+//   constexpr float kSteerDegPerCount =
+//       (kThetaLeftDeg - kThetaRightDeg) /
+//       (static_cast<int32_t>(kSteerRawLeft) - static_cast<int32_t>(kSteerRawRight));
+//   constexpr float kMetersPerTick = MEASURE;      // roll-out, calibration.md §2.1
+//   constexpr int8_t kDriveTicksSign = MEASURE;    // +1 or -1: ticks grow rolling forward
+//   constexpr bool kSteerSensorUsed = MEASURE;     // false until zeroed and wire test passed
+//   constexpr int8_t kSteerPulseSign = MEASURE;    // +1: a pulse > 1500 us turns the wheels LEFT;
+//                                                 //   -1: RIGHT. With +1, CH1 right steers left
+//                                                 //   through Layer B: see vehicle 2's note above
+//   }  // namespace mitt::config
+//
+// The zero c0 is not here: the zero service saves it on the Teensy.
+// config/mitt_config.h also holds values tuned on vehicle 2 and shared by every build: the gains,
+// the friction feed-forward and the two effort ceilings. For a new vehicle's first bench build set
+// kSteerEffortCeiling and kDriveEffortCeiling to 0 on that vehicle's branch (the file is shared: do
+// not merge the zeros), which keeps both loops off, then raise them in the order written there.
+
 #else
-#error "this MITT_VEHICLE has no measured constants: add its branch here first (06 §3, §11)"
+#error \
+    "this MITT_VEHICLE has no measured constants: measure them on the vehicle and add its branch (see A NEW VEHICLE above; docs/build/04-firmware.md 4.3)"
 #endif

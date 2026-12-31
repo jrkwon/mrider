@@ -838,7 +838,7 @@ backlash, encoder noise, USB latency, or motor stall — the layers that actuall
 
 | Weeks | Track A — Twin (no hardware needed) | Track B — Hardware |
 |---|---|---|
-| 1–4 | Settle the Gazebo pairing (§6.2); build `micro_ros_agent` from source; scaffold `ros2_ws`; port `mitt_description` Ackermann URDF with parameterized dimensions; `gz_ros2_control` + `ackermann_steering_controller`; joystick teleop in sim | **Bench gate: measure steering-shaft travel before ordering** ([dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)); order parts; steering spike — AS5600 + PID on the bench, no ROS ([safety.md Stage 0–1](safety.md#6-bring-up-protocol-staged-wheels-off-first)) |
+| 1–4 | Settle the Gazebo pairing (§6.2); build `micro_ros_agent` from source; scaffold `ros2_ws`; port `mitt_description` Ackermann URDF with parameterized dimensions; `gz_ros2_control` + `ackermann_steering_controller`; joystick teleop in sim | **Bench gate: measure steering-shaft travel before ordering** ([dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)); order parts; steering spike — angle sensor + PID on the bench, no ROS ([safety.md Stage 0–1](safety.md#6-bring-up-protocol-staged-wheels-off-first)) |
 | 5–8 | `mitt_hardware` plugin; odometry node; EKF bring-up | micro-ROS on the Teensy; throttle shaping; **both override layers demonstrated** (Stage 2); relay MUX + E-stop (Stage 3); teleop on the real vehicle (Stage 5) |
 | 9–11 | Feed measured values back into the twin so sim and real agree within 10% | `mitt_bench` validation — the numbers below |
 | 12–14 | Nav2 params for the real chassis | LiDAR + camera, TF/extrinsics, `slam_toolbox` hallway map |

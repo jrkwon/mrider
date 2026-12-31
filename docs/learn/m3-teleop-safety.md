@@ -279,7 +279,7 @@ Then test. The gap between prediction and observation is the actual learning.
 | 6 | Teensy **held in reset** while a motor is commanded (pulses stop) | | | |
 | 7 | Steering commanded past its limit | | | |
 | 8 | Firmware **hang** with a motor commanded — the deliberate-hang build, not the reset button | | | |
-| 9 | Angle sensor unplugged | | | |
+| 9 | Angle sensor wires pulled one at a time, **steering motor unpowered, after zeroing** | | | |
 
 ### Part 2 — Manual control
 
@@ -323,7 +323,9 @@ Work all nine rows. Suggested inductions:
 #   not armed or is being fed from the wrong place -- press the E-stop.
 
 # Row 9 — sensor fault
-#   unplug the angle sensor; the loop must refuse to run on a bad angle
+#   steering motor UNPOWERED, zero stored, fault bit clear before each pull.
+#   pull 3.3 V, GND and the wiper one at a time; the fault bit must set and STAY set.
+#   Nobody has tested the wiper (as of 2026-12-31): record the angle it reads.
 ```
 
 For rows 4, 5 and 7, use the bench supply, the E-stop, and a commanded over-travel.

@@ -47,7 +47,7 @@ Chassis traction pack
   driver M1 / M2 outputs  ──▶ 87  (NO, DBW)     ─┘             └─▶ paralleled drive motors
 
 12 V logic battery ─┬─▶ UBEC A ─▶ 5 V ─▶ Teensy 4.1 VIN   (and nothing else)
-                    │                         └─▶ Teensy 3.3 V pin ─┬─▶ AS5600 (I²C)
+                    │                         └─▶ Teensy 3.3 V pin ─┬─▶ steering potentiometer
                     │                                               └─▶ 2 × Hall latch + pull-ups
                     ├─▶ UBEC B ─▶ 5 V ─┬─▶ RC receiver
                     │                  └─▶ hardware RC signal MUX
@@ -61,11 +61,11 @@ Laptop ──▶ its own internal battery (NOT wired to traction in v1)
 > [!IMPORTANT]
 > **Three things that diagram fixes, all of which this page used to get wrong**
 >
-> ![The logic side of MRider: the logic battery feeding two UBECs and a direct 12 V tap, the Teensy's own 3.3 V pin feeding the AS5600, the Hall latches and the BNO085 IMU, the IMU on a second I2C bus with its own line to the Teensy, the Teensy and receiver both feeding the Pololu signal MUX into the motor driver, and the E-stop's two NC contacts breaking the contactor coil and the relay MUX coil separately](../images/logic-signal-wiring.svg)
+> ![The logic side of MRider: the logic battery feeding two UBECs and a direct 12 V tap, the Teensy's own 3.3 V pin feeding the steering potentiometer, the Hall latches and the BNO085 IMU, the IMU on a second I2C bus with its own line to the Teensy, the Teensy and receiver both feeding the Pololu signal MUX into the motor driver, and the E-stop's two NC contacts breaking the contactor coil and the relay MUX coil separately](../images/logic-signal-wiring.svg)
 >
 > **1. There is no 3.3 V rail.** This page used to say the angle sensor takes *"3.3 V from the logic
 > rail"* — but **the logic rail is 5 V.** The 3.3 V comes from the **Teensy's own regulator**, which
-> is correct and also a budget: everything on it shares the Teensy's 3.3 V pin, so the AS5600, both
+> is correct and also a budget: everything on it shares the Teensy's 3.3 V pin, so the steering potentiometer, both
 > Hall latches, their pull-ups and (since 2026-11-16) the IMU all draw from one source. None of them is hungry, but it has to be
 > counted rather than assumed.
 >
@@ -735,7 +735,7 @@ says — the pairing is what matters, not the letter.
 > It surfaces as steering that runs *away* from the correction instead of toward it, on the first
 > closed loop, which is the worst possible moment to find a wiring error.
 >
-> It is recoverable by flipping a sign in firmware. **Do not.** The AS5600 sign convention, the
+> It is recoverable by flipping a sign in firmware. **Do not.** The steering sensor's sign convention, the
 > odometry sign and [§3.7](#37-relay-mux-bench-test-procedure)'s bench test all assume the two
 > modes agree about which way is forward. Fix the wire.
 
@@ -899,7 +899,7 @@ there and from the board's own manual, not from another board's table.
 | From | To | Notes |
 |---|---|---|
 | Teensy PWM out ×2 | RC signal MUX **master** inputs | Servo-style pulses — steering and throttle |
-| Absolute angle sensor — **AS5600** | Teensy **I²C** (SDA/SCL) | **3.3 V from the Teensy's own pin, not from the logic rail** — the logic rail is 5 V and the AS5600 is a 3.3 V part. Address is fixed at `0x36`, which is fine because the drive side went to Hall latches, leaving one per bus |
+| Absolute angle sensor — **potentiometer on the front right kingpin** | Teensy **analog input, pin 18 (A4)** | Three wires: 3.3 V, GND, wiper. **3.3 V from the Teensy's own pin, not from the logic rail** — the logic rail is 5 V, the Teensy is not 5 V tolerant, and the reading is a ratio of the Teensy's own 3.3 V. **No pull-up on this line, and never start `Wire`**, which drives pin 18 against the wiper |
 | Drive encoder A/B — **2 × DRV5013 Hall latch** | Teensy **hardware quadrature decoder** pins | Not software interrupts — the Teensy has 4 dedicated QDC channels. **The latches are OPEN-DRAIN: each output needs a pull-up to 3.3 V.** Without them the decoder sees a line that never rises, which looks exactly like a dead sensor |
 | ~~Steering motor encoder A/B~~ | — | **There is none.** The stock steering gearmotor has no shaft encoder ([dbw.md §2.1](../design/dbw.md#21-actuator)), so the auxiliary incremental channel ADR B specifies does not exist on this vehicle and stall detection moves to the absolute sensor |
 | RC receiver **RC serial (i-BUS)** | Teensy hardware serial RX | Layer A override (closed-loop). **The Teensy 4.1 is NOT 5 V tolerant.** The receiver runs on 5 V, but the FS-iA6B's i-BUS was metered at the bench (2026-12) and idles at **3.3 V**, so it goes to the serial pin directly: R5 is a wire link, R6 is not fitted ([§3.5.4](#354-transferring-to-perfboard-three-boards-become-one)). **A different receiver is metered again before it touches the pin** — one swinging to 5 V needs a divider or a level shifter, and the alternative is a dead pin on a board that is soldered in |
@@ -921,17 +921,17 @@ there and from the board's own manual, not from another board's table.
 
 ### 3.5.2 Sensor runs — both are long, both pass a motor, neither is 5 V
 
-![Two sensor runs to the Teensy: two Hall latches on the drive hub with 10 k pull-ups and 1 nF at the Teensy end, and the AS5600 on I2C at the kingpin with twisted pairs and 4.7 k pull-ups; below, the two-stage build of breadboard on the bench and soldered perfboard on the vehicle](../images/sensor-wiring-and-build.svg)
+![Two sensor runs to the Teensy: two Hall latches on the drive hub with 10 k pull-ups and 1 nF at the Teensy end, and the steering potentiometer at the front right kingpin on three wires, with its wiper twisted with ground and no pull-up; below, the two-stage build of breadboard on the bench and soldered perfboard on the vehicle](../images/sensor-wiring-and-build.svg)
 
-**Four conductors each, and the sensors take their 3.3 V from the Teensy's own pin.**
+**Four conductors to the drive sensor, three to the steering sensor. Both take their 3.3 V from the Teensy's own pin.**
 
 | | Drive | Steering |
 |---|---|---|
-| Part | 2 × `DRV5013` Hall latch | `AS5600` |
-| Mount | printed bracket clamping the **gearbox housing nose**, sensing radially | chassis bracket facing the **magnet cap on the kingpin bolt** |
-| Conductors | **3.3 V · GND · A · B** | **3.3 V · GND · SDA · SCL** |
-| At the Teensy | two pins of **one hardware QDC** | I²C, address fixed `0x36`, **one device on the bus** |
-| Must add | **10 kΩ pull-up on A and on B** | **4.7 kΩ pull-ups**, parallel to the breakout's own |
+| Part | 2 × `DRV5013` Hall latch | single-turn potentiometer |
+| Mount | printed bracket clamping the **gearbox housing nose**, sensing radially | body on a chassis bracket, shaft coupled to the **front right kingpin** |
+| Conductors | **3.3 V · GND · A · B** | **3.3 V · GND · wiper** |
+| At the Teensy | two pins of **one hardware QDC** | **pin 18 (A4)**, read by the ADC |
+| Must add | **10 kΩ pull-up on A and on B** | **nothing. No pull-up on the wiper**: 4.7 kΩ to 3.3 V squeezes the readings toward the top |
 
 > [!WARNING]
 > **The latch output is open-drain. Without a pull-up the line never rises — and that does not look
@@ -950,23 +950,30 @@ there and from the board's own manual, not from another board's table.
 > tolerance and voltage rating are irrelevant; fit them from the start rather than waiting to see.
 
 **Cable treatment, and all three are free.** **Twist each signal with a ground return** — A with
-GND, B with GND, SDA with GND, SCL with GND — because the return path is what makes a long logic
+GND, B with GND, the steering wiper with GND — because the return path is what makes a long logic
 run quiet, and a loose bundle beside a motor lead is an antenna. **Route away from the motor leads**
 and cross at 90° where they must meet. **Ground at the star point only**: the sensor grounds go back
 to the driver's star, not to a convenient chassis screw.
 
-> [!TIP]
-> **I²C is the link that will misbehave first — and the escape hatch is inside the chip**
+> [!WARNING]
+> **A potentiometer does not tell you when its wire is off**
 >
-> I²C was designed as a *board-level* bus. This run is about a meter, from a front kingpin to a box
-> in the bay, past a motor. **Run it at 100 kHz, not 400.**
+> The wiper is an analog voltage. A digital sensor stops answering when it is unplugged; pin 18
+> goes on reading something. With the wiper wire off, the pin floats, and what it then reads has
+> not been tested *(as of 2026-12-31)*. It may look like a real angle.
 >
-> If it proves flaky, the AS5600's **`OUT` pin can be configured as a PWM output** instead of
-> analog: one wire, timing-based, and far more robust over a meter of cable — **a corrupted bit
-> becomes a slightly wrong angle rather than a hung bus.**
+> So make this run hard to break: crimped or soldered ends, strain relief at both, no plug that can
+> shake loose. Then do the pulled-wire test in
+> [06-bench-test §6.2, row 9](06-bench-test.md#62-failsafe-matrix-verification) **before** the
+> steering loop is closed.
+
+> [!NOTE]
+> **Changing a board that was wired for the AS5600**
 >
-> **Bench it on I²C and keep PWM in reserve.** Switching it over is an I²C register write, so the
-> bus has to work on the desk first. You need it exactly once — to turn itself off.
+> The potentiometer uses the same two terminals. `STRP` gives it 3.3 V and GND, and its wiper goes
+> to the `SDA` way of `STRS`. **Cut R2**, the 4.7 kΩ from that line to 3.3 V. With R2 still fitted,
+> a 10 kΩ potentiometer at mid-travel reads about 2750 instead of 2048. The `SCL` way stays empty.
+> This is what vehicle 2 did.
 
 #### Terminal-block and breadboard count — worked out rather than estimated
 
@@ -975,7 +982,7 @@ to the driver's star, not to a convenient chassis screw.
 | Board | Connection | Ways |
 |---|---|---:|
 | Signal | Drive sensor — 3.3 V · GND · A · B | 2 × 2-pin |
-| Signal | Steering sensor — 3.3 V · GND · SDA · SCL | 2 × 2-pin |
+| Signal | Steering sensor — 3.3 V · GND · wiper (one way spare) | 2 × 2-pin |
 | Signal | 5 V power in | 1 × 2-pin |
 | Signal | **Gate out + E-stop sense in** | **1 × 2-pin** |
 | Relay | **Gate in + E-stop sense out** | 1 × 2-pin |
@@ -1021,8 +1028,9 @@ to the driver's star, not to a convenient chassis screw.
 > ₩600 and will never justify a carriage of its own; the fix is the layout.*
 
 > **The 3-pin is the less useful part, which is the opposite of what the first estimate assumed.**
-> Both sensor cables carry **four** conductors, and four does not fit a 3-way — so they take two
-> 2-pin blocks each. **3-pin only earns its place where three wires genuinely travel together**,
+> The drive cable carries **four** conductors, and four does not fit a 3-way — so it takes two
+> 2-pin blocks. The steering potentiometer needs only three wires, but the board keeps the two
+> 2-pin blocks it was drawn with, and one way stays empty. **3-pin only earns its place where three wires genuinely travel together**,
 > and on this build that is the servo-style runs to the signal MUX, which use pin headers instead.
 >
 > **The PWM outputs and the i-BUS line do not get terminal blocks at all** — they are servo
@@ -1033,8 +1041,8 @@ to the driver's star, not to a convenient chassis screw.
 
 | Where | What sits on it |
 |---|---|
-| **Teensy end** | The Teensy, the two 10 kΩ pull-ups, the two 1 nF, the 4.7 kΩ I²C pair |
-| **Sensor end** | Both TO-92 Hall latches and the AS5600 breakout, so magnets can be waved and rotated **away from the Teensy** |
+| **Teensy end** | The Teensy, the two 10 kΩ pull-ups, the two 1 nF |
+| **Sensor end** | Both TO-92 Hall latches, so a magnet can be waved **away from the Teensy**, and the steering potentiometer |
 
 > **One board is enough at the Teensy end.** A half-size board is 30 columns and a Teensy 4.1
 > occupies 24 — but **each pin column still has four free holes**, which is where the pull-ups,
@@ -1051,7 +1059,7 @@ to the driver's star, not to a convenient chassis screw.
 vehicle* and said nothing about the bench, which are different claims and only one of them is true.
 
 **On the bench it earns its place:** prove the pull-ups and the QDC counts before anything is
-soldered, find the AS5600 on the bus and tune its AGC with the magnet in a vice, and **try pin
+soldered, check that the steering potentiometer reads smoothly over its travel, and **try pin
 assignments freely** — they are not fixed yet, and changing a soldered board costs an evening where
 changing a breadboard costs nothing.
 
@@ -1062,7 +1070,7 @@ breadboard and the *authority* side on the perfboard you will actually fit.** Bu
 
 #### The bench layout, hole by hole
 
-![Three 400-point half-size breadboards drawn at 30 columns by 10 rows: board A with the Teensy straddling the center channel, its USB end at the left so the Vin/GND/3V3 edge is the upper row and the pin 0 edge the lower, rail-bridge jumpers carrying its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns below and 4.7k on the I2C columns above; board B with both Hall latches; board C with the AS5600](../images/breadboard-layout.svg)
+![Three 400-point half-size breadboards drawn at 30 columns by 10 rows: board A with the Teensy straddling the center channel, its USB end at the left so the Vin/GND/3V3 edge is the upper row and the pin 0 edge the lower, rail-bridge jumpers carrying its 3V3 supply down to the lower rails, 10k pull-ups and 1nF on the quadrature columns below and a single wire from pin 18 above; board B with both Hall latches; board C with the steering potentiometer](../images/breadboard-layout.svg)
 
 *Drawn to the board actually ordered — `SZH-BBAD-005`, **30 columns × 10 rows + four rails = 400
 tie points**. Rows A–E go unused; a half-size board has far more holes than this needs.*
@@ -1095,9 +1103,9 @@ tie points**. Rows A–E go unused; a half-size board has far more holes than th
 >
 > **`A` and `B` are two sensors on one wheel, not one sensor on each of two.**
 
-**Board A holds three component pairs and nothing else:** `2 × 10 kΩ` from the pin-0 and pin-1
-columns up to the `+` rail, `2 × 1 nF` from the same columns down to `−`, and `2 × 4.7 kΩ` from the
-pin-18 and pin-19 columns to `+`. **The 3.3 V comes from the Teensy's own 3V3 pin** — there is no
+**Board A holds two component pairs and nothing else:** `2 × 10 kΩ` from the pin-0 and pin-1
+columns up to the `+` rail, and `2 × 1 nF` from the same columns down to `−`. **Nothing goes on the
+pin-18 column except the potentiometer's wiper.** **The 3.3 V comes from the Teensy's own 3V3 pin** — there is no
 other 3.3 V source in this build, and everything on it shares that one pin's budget.
 
 > [!CAUTION]
@@ -1120,11 +1128,11 @@ other 3.3 V source in this build, and everything on it shares that one pin's bud
 **Three boards, not two — drive and steering get their own.** They become **two harnesses at two
 ends of the vehicle**, a rear hub and a front kingpin, so splitting them on the bench means each
 board transfers to its own section of perfboard. It also lets two people work in parallel, one
-waving a magnet past the latches and one rotating one in front of the AS5600.
+waving a magnet past the latches and one turning the potentiometer.
 
 **Nothing extra had to be bought for it:** **nine breadboards is three stations × three boards**,
-which is what the order carries, and **five AS5600s covers it because the bench unit is the one you
-then fit to that vehicle** — which is better practice anyway, since AGC is tuned per part.
+which is what the order carries. **Bench the potentiometer that you will then fit to that
+vehicle.**
 
 > [!CAUTION]
 > **The TO-92 pin order is not guessable, and reversed `V`<tspan></tspan>`CC`/`GND` destroys the part**
@@ -1137,7 +1145,7 @@ then fit to that vehicle** — which is better practice anyway, since AGC is tun
 > abbreviated code, so loose parts are unidentifiable and `BC` looks exactly like `AG`. And **bend
 > the legs out to 2.54 mm** — they leave the package closer together than a breadboard pitch.
 
-![Companion panel figure: board and AS5600 counts, what the VUSB to VIN cut does to USB power, the five-step bring-up order, and the checks to make before any wire goes in](../images/breadboard-procedure.svg)
+![Companion panel figure: board and sensor counts, what the VUSB to VIN cut does to USB power, the five-step bring-up order, and the checks to make before any wire goes in](../images/breadboard-procedure.svg)
 
 **Prove it in this order, because each step fails for a different reason.**
 
@@ -1145,31 +1153,34 @@ then fit to that vehicle** — which is better practice anyway, since AGC is tun
 |---|---|---|---|---|
 | 1 | the rail exists | board B's `+` rail | **multimeter** | **3.3 V** |
 | 2 | each latch *latches* | **`DRV5013` A, then B** — `OUT` against GND | **multimeter + magnet** | snaps **0 ↔ 3.3 V** and **stays** |
-| 3 | the bus has one device | **`AS5600`**, `SDA` 18 / `SCL` 19 | **`pio run -e i2c_scan`** | `0x36` **and nothing else** |
-| 4 | the air gap is right, and the angle does not wrap | **`AS5600`** `0x1A`, `0x0B`, `0x0C` | **`pio run -e as5600_check`** | AGC **40–90** on a 3.3 V board; **no wrap** lock to lock |
+| 3 | the potentiometer reads its whole travel | **potentiometer**, wiper on **18** | **`pio run -e pot_check`** | close to **0** at one end and **4095** at the other, no jump between, a few counts of noise at rest |
+| 4 | what a broken wire reads | **potentiometer**, one wire pulled at a time | **`pio run -e pot_check`** | **write down** what each pulled wire reads, at several positions |
 | 5 | the two latches are half a pitch apart | **both `DRV5013`**, pins **0** and **1** | **`pio run -e quad_count`** | **±36 counts** per carrier revolution, sign follows direction |
 
 1. **Power only.** Not there → the fault is a jumper, not a sensor.
 2. **Latches, with a meter, before any code.** Pass a magnet by. It must snap and **stay** when
    the magnet leaves — *that is what makes it a latch*. If it falls back on its own you have a
    switch, and the whole quadrature scheme is wrong. **Flip the magnet to reset it.**
-3. **I²C scan.** One device per bus is the design, so **two addresses is a failure too** — it
-   means a second breakout still on the rail or a second pull-up pair fighting the first.
-4. **AGC.** Tune to mid-scale and **write the gap down**: it is the number the other two vehicles
-   are built to. The same run does the **wrap check**, which is the safety half — see below.
+3. **Potentiometer.** Turn it slowly from end to end. Readings squeezed toward the top mean a
+   pull-up is still on pin 18. A jump in the middle means a worn or dirty track: use another one.
+4. **Pulled wires.** Take off 3.3 V, then GND, then the wiper, putting each one back before the
+   next. The first two should go to a rail. **The wiper is the open question**: if it reads a
+   steady value in the middle, the firmware cannot tell it from an angle. Report the result; see
+   below.
 5. **Counts last.** Counting up one way and down the other is the **first proof the `(n + ½)`
    spacing is right**, and it is cheap here and expensive on a wheel.
 
 > [!CAUTION]
-> **Mid-scale is ≈ 64 here, not 128** — the AS5600's AGC spans `0–255` at **5 V** but `0–128`
-> at **3.3 V**, and the Teensy 4.1 is a 3.3 V part. Aiming at 128 on this board means closing the
-> gap until the magnet nearly touches and the sensor still reports *too weak*.
+> **Do not flash `i2c_scan`, `as5600_check`, `imu_check` or `pwm_effort_check` while the
+> potentiometer is connected.** They start `Wire`, which drives pin 18 against the wiper. Use
+> `pot_check`, or take the wiper off its terminal first. `pwm_effort_check_pot` is safe for the pin,
+> but read its limits in [04-firmware §4.3](04-firmware.md#what-each-vehicle-measures) first.
 >
-> **And step 4's wrap check is not a gap check.** The AS5600 is **single-turn absolute**. Turn the
-> sensed shaft lock to lock: the reading must be **monotonic with no discontinuity**. A wrap is
-> [FMEA row 2](../design/safety.md#7-fmea-lightweight), severity 5 — a garbage angle feeding a
-> position loop that drives a motor. If it wraps you mounted it on the wrong shaft. **Do not
-> proceed.**
+> **Step 3 on the desk is not the check on the vehicle.** Once the potentiometer is mounted, turn
+> the steering lock to lock: the reading must be **monotonic with no jump**, and stay **between 40
+> and 4055** at both locks. Past its end the potentiometer stops following the wheel
+> ([FMEA row 2](../design/safety.md#7-fmea-lightweight), severity 5), and a garbage angle feeds a
+> position loop that drives a motor. **Do not proceed** until the travel is clear of both ends.
 
 **Steps 1 and 2 need no firmware at all**, and they come first for exactly that reason: a fault
 found with a meter can never be blamed on code.
@@ -1178,9 +1189,9 @@ found with a meter can never be blamed on code.
 [`firmware/bench/`](https://github.com/jrkwon/mrider/tree/main/firmware/bench), one PlatformIO
 environment per step, each building a single source file so no sketch can mask another's fault.
 *Until 2026-11-07 this page said "a scan sketch" and "the decoder" as though they were on the
-shelf, and there was no `firmware/` directory at all.* They are **built in CI and never
-flashed**: the first person to run them should expect to fix something, and should fix it in the
-repository rather than in a copy.
+shelf, and there was no `firmware/` directory at all.* They are **built in CI**.
+Vehicle 2's team ran `pot_check` on hardware. If one needs a fix, make it in the repository rather
+than in a copy.
 
 > [!IMPORTANT]
 > **Cut `VUSB`–`VIN` before the first bench session that involves a UBEC**
@@ -1198,7 +1209,7 @@ repository rather than in a copy.
 
 #### 3.5.4 Transferring to perfboard — three boards become one
 
-![Mapping from the three bench breadboards to what is actually built: only the Teensy board becomes a perfboard, the two sensor boards disappear because the sensors live on the ends of cables, and a relay-driver board that was never breadboarded appears; plus the signal perfboard layout with each passive labeled by the signal it serves — 10 k and 1 nF on drive A and B, 4.7 k on SDA and SCL — the build order, and the cautions](../images/perfboard-transfer.svg)
+![Mapping from the three bench breadboards to what is actually built: only the Teensy board becomes a perfboard, the two sensor boards disappear because the sensors live on the ends of cables, and a relay-driver board that was never breadboarded appears; plus the signal perfboard layout with each passive labeled by the signal it serves — 10 k and 1 nF on drive A and B, nothing on the steering wiper — the build order, and the cautions](../images/perfboard-transfer.svg)
 
 > [!NOTE]
 > **This figure is the map, not the build. Two further figures place every hole.**
@@ -1219,15 +1230,15 @@ repository rather than in a copy.
 > **The three bench boards do not become three perfboards. Two of them disappear.**
 >
 > The bench had three boards for one reason — **you have to be able to wave a magnet at a sensor.**
-> The vehicle has no such need: the latches sit on a printed bracket at the hub and the AS5600 on a
-> chassis bracket at the kingpin, each on the end of a **1 m cable whose four wires land on a
-> terminal of the signal board.** There is nothing to put on a board at either end.
+> The vehicle has no such need: the latches sit on a printed bracket at the hub and the potentiometer on a
+> chassis bracket at the kingpin, each on the end of a **1 m cable that lands on the
+> terminals of the signal board.** There is nothing to put on a board at either end.
 >
 > | Bench | Vehicle |
 > |---|---|
 > | Board A — Teensy | **Signal perfboard**, `GA2 80 × 80`, in the logic box — **[hole-by-hole placement](#where-it-all-sits-on-the-signal-board)** |
 > | Board B — Hall latches | *no board* — a bracket at the hub, on a cable |
-> | Board C — AS5600 | *no board* — a bracket at the kingpin, on a cable |
+> | Board C — potentiometer | *no board* — a bracket at the kingpin, on a cable |
 > | *(never breadboarded)* | **Relay-driver perfboard**, `GA6 50 × 80`, in the power box — **[hole-by-hole placement](#where-it-all-sits-on-the-board)** |
 
 **Build order, and the first step is not a component.**
@@ -1246,13 +1257,13 @@ repository rather than in a copy.
 adjacent pads crack on a vehicle that vibrates.
 
 > [!NOTE]
-> **Six passives, and the figure names the SIGNAL rather than the pin**
+> **Four passives, and the figure names the SIGNAL rather than the pin**
 >
 > | | | |
 > |---|---|---|
 > | **2 × 10 kΩ** | pull-up to 3.3 V on **drive A and B** | the `DRV5013` output is open-drain; without them the quadrature decoder sees a line that never rises |
 > | **2 × 1 nF** | **those same two lines**, down to GND | a motor-edge spike on a 10 kΩ node is a count |
-> | **2 × 4.7 kΩ** | pull-up to 3.3 V on **SDA and SCL** | parallel to the AS5600 breakout's own |
+> | **no 4.7 kΩ** | R1 and R2, the I²C pull-ups, are **not fitted** | they belonged to the AS5600; R2 would pull the potentiometer's wiper toward 3.3 V |
 >
 > **The pin numbers are not here because they are somewhere else** —
 > [one table in `04-firmware.md`](04-firmware.md#the-pin-assignment-the-one-table-that-must-be-frozen-before-an-iron-is-hot),
@@ -1275,8 +1286,8 @@ same 29 × 29 grid the GA2 actually has.
 one-hole margin: a socketed Teensy 4.1 lying across the middle with its USB end to the left and its
 assumed pin order printed along both rows; a 3.3 V bus above it fed from one 3V3 pin and a second
 3.3 V bus below fed from the other, a GND bus below that and a GND spine up the right edge; short
-bare-wire stubs soldered to the pads of pins 0, 1, 18 and 19 so each can carry more than one
-connection; two 4.7 k pull-ups up to the upper 3.3 V bus from the I2C stubs; two 1 nF down to GND
+bare-wire stubs soldered to the pads of pins 0 and 1 so each can carry more than one
+connection; one wire from pin 18 to the steering terminal, with no pull-up; two 1 nF down to GND
 and two 10 k up to the lower 3.3 V bus from the drive stubs, the 10 k on the reverse side because
 each crosses the GND bus; a level-shift position R5 and R6 in the i-BUS line (R5 a wire link, R6 not fitted, for the 3.3 V i-BUS); eight screw terminals
 along the top and bottom edges, the two added for the IMU in the bottom corners with dashed wires
@@ -1309,9 +1320,11 @@ does](../images/signal-board-perfboard-layout.svg)
 > So the rule relaxes to **two things in a hole, never three** — a pad with one wire soldered to it
 > is ordinary work; a pad with two is a joint nobody can inspect.
 >
-> **Pins 0, 1, 18 and 19 each need more than one thing**, so each gets a **stub**: two or three
-> holes of bare wire soldered to its pad, giving the pull-up, the cap and the sensor wire a hole
-> each. *The generator asserts the two-per-hole rule and circles every doubled pad in the drawing,
+> **Pins 0 and 1 each need more than one thing**, so each gets a **stub**: a few holes of bare
+> wire soldered to its pad, giving the pull-up, the cap and the sensor wire a hole each. *(Pins 18
+> and 19 had stubs too, for the AS5600's pull-ups, until 2026-12-31.)*
+>
+> *The generator asserts the two-per-hole rule and circles every doubled pad in the drawing,
 > so the builder knows which pads take a second wire before the iron is hot.*
 >
 > **The two 10 kΩ go on the reverse side.** Each crosses the GND bus on its way to 3.3 V, and the
@@ -1359,7 +1372,7 @@ does](../images/signal-board-perfboard-layout.svg)
 > **Three of those connectors are on the board and not on the bench, and that is on purpose**
 >
 > **The i-BUS header and the two PWM headers appear nowhere in the breadboard layout.** The bench
-> rig exists to prove the *sensors* — pull-ups, quadrature counts, the I²C read — with a magnet in
+> rig exists to prove the *sensors* — pull-ups, quadrature counts, the potentiometer read — with a magnet in
 > your hand. **The RC path is not a bench exercise**: it needs a bound receiver, the hardware MUX
 > and the motor driver, and it is wired and proved on the vehicle in
 > [§3.5.1](#351-hardware-rc-signal-mux-wire-this-it-is-not-optional) and
@@ -1585,7 +1598,7 @@ box, which is the same split as the enclosures and for the same reason.
 > | **Headers** | CONNFLY **`핀헤더소켓 Single 1x40 Straight (2.54mm)` ₩530**. A Teensy 4.1 is **24 pins a side**, so one strip cuts a row with 16 to spare — **two per Teensy**. *Not the `적층형` at ₩1,000: its 9.1 mm legs are for stacking shields and only raise the board in the box* |
 > | **Bench** | `브레드보드` + `점퍼케이블 세트`. **Two half-size boards per bench station** — one at the Teensy, one at the sensor end. See the count below |
 > | **Splicing** | **`NT-DIY 열수축튜브 328세트` ₩3,900.** The [#8a](../order-log.md) splice joins **0.75 mm² (OD ~2.5 mm) to AWG 14 silicone (OD ~4 mm)**, so the tube must shrink from **≥ 6 mm to under 2.5 mm**; 8 sizes bracket that |
-> | **Passives** | **`DONGIL HV(E) Ceramic 1000pF` ₩40 / 10** — 1000 pF *is* 1 nF, and it is **through-hole**. The chip parts a search returns are SMD and unusable on perfboard. **4.7 kΩ is already in the 30-value kit** |
+> | **Passives** | **`DONGIL HV(E) Ceramic 1000pF` ₩40 / 10** — 1000 pF *is* 1 nF, and it is **through-hole**. The chip parts a search returns are SMD and unusable on perfboard. **4.7 kΩ is already in the 30-value kit**, and is needed only for an IMU breakout without its own pull-ups, never on the steering wiper |
 
 ### 3.5.1 Hardware RC signal MUX — wire this, it is not optional
 

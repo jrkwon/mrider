@@ -349,9 +349,8 @@ motor leads are tapped:
   steering range (lock-to-lock) in degrees.
 - **Acceptance:** ≥ ~30 mm clear shaft, measurable and repeatable mechanical
   stops, total column travel that a **single-turn** sensor can span (if it
-  exceeds ~ one turn, that forces the pot-vs-magnetic
-  [angle-sensor ADR in dbw.md](dbw.md) toward a multi-turn pot or a geared-down
-  magnetic sensor). Record lock-to-lock for the
+  exceeds ~ one turn, choose another shaft; the design puts the sensor on the
+  kingpin for this reason, [angle-sensor ADR in dbw.md](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)). Record lock-to-lock for the
   [calibration](calibration.md) counts→degrees map.
 
 ### 3.4 Secondary checks

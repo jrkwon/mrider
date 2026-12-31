@@ -1,5 +1,10 @@
 // MRider — steering angle magnet cap
 // ==================================
+// SUPERSEDED 2026-12-31: the steering sensor is a potentiometer on the front right
+// kingpin (docs/design/dbw.md 6.1). Kept for the non-default AS5600 option only.
+// The potentiometer's own bracket and coupler have no model yet; the requirements
+// are in docs/build/02-mechanical.md 2.5.
+//
 // A cap that drops over the kingpin bolt head and presents a diametrically
 // magnetised magnet on the steering axis for an AS5600.
 //

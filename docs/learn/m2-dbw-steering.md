@@ -146,9 +146,10 @@ mrover's runtime auto-ranging (`min_value=-600`, `max_value=180`) is exactly the
 center depends on what range the system happened to observe. For a research platform used by a
 second, less careful driver, that is fragile.
 
-The motor's incremental encoder is *kept* — as an auxiliary source for velocity and stall
-detection. It costs nothing (the Teensy has four hardware quadrature decoders) and the fusion
-is trivial: **absolute = truth, incremental = rate**.
+The design also *keeps* the motor's incremental encoder — as an auxiliary source for velocity and
+stall detection, with a trivial fusion: **absolute = truth, incremental = rate**. The stock steering
+motor turned out to have no encoder, so on these vehicles rate and stall come from the absolute
+sensor too, and nothing cross-checks it.
 
 ### Where you mount it decides what you can measure
 
@@ -166,57 +167,53 @@ A sensor exists to catch the errors you cannot predict. Mounting it upstream of 
 most likely to introduce them defeats the purpose. **Put the sensor where the truth is, not
 where it is convenient to mount.**
 
-### Which absolute sensor? The mounting point decides
+### Which absolute sensor? Choose by how it fails on the vehicle
 
-Both candidates are absolute and both cost a few dollars, so the choice turns on a failure
-mode ([dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
+Three ways of measuring the angle at the kingpin were used on the Fall 2026 vehicles
+([dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)).
 
-An **AS5600-class magnetic encoder** is contactless, 12-bit, I²C, with no wiper to wear — a
-real advantage for a steering servo, which spends its life making small, high-duty-cycle
-oscillations exactly where a pot wiper would wear a flat spot. But it is **single-turn
-(0–360°) absolute**. If its shaft rotates past one turn, it **wraps** and silently reports a
-wrong angle — which then feeds a position loop that drives a motor. That is a severity-5
-failure, and *silent* is what makes it severe.
+| Method | What is good about it | What happened |
+|---|---|---|
+| **Magnetic encoder** (AS5600): a magnet on the kingpin, a sensor on the chassis | No contact, no wear, 12-bit, digital | All three teams tried it; none got it working. The signal was too weak and the gap was hard to keep constant |
+| **Camera** reading a printed marker on the steering | Nothing to couple to the kingpin | It worked in one team's demonstration. The laptop has to process the images, which is an added load |
+| **Potentiometer** on the kingpin ✅ | No gap to hold, no image processing, read inside the Teensy | Stable on vehicle 2. **This is the design since 2026-12-31** |
 
-A **single-turn potentiometer** maps monotonically across whatever travel its shaft sees,
-within one turn. It costs analog filtering, a ratiometric reference, and wiper wear.
+The potentiometer has its own costs. Its wiper wears. Its output is a fraction of the supply
+voltage, so it must be fed from the same 3.3 V that the Teensy's converter uses as its reference.
+And its coupler can slip.
 
 > [!TIP]
-> **Notice how the earlier decision resolved itself**
+> **The specification was right, and the part still did not work**
 >
-> An earlier draft of this course pinned the **potentiometer**, reasoning that a steering
-> *column* is often geared down past one full turn, so the AS5600 would wrap.
+> On paper the AS5600 won every row: contactless, digital, 12-bit, no filtering. One line in its
+> decision record named the price: the magnet must be concentric and the air gap held within
+> range. On the vehicles the signal was too weak and the gap was hard to keep constant. Nobody
+> isolated which of the magnet, the gap and the sensor was at fault.
 >
-> That reasoning was correct — **for a sensor on the column.** Once ADR B moved the sensor
-> load-side, where total travel is ±22.5°, wrap became *mechanically impossible*, and the
-> objection dissolved. The magnetic encoder became the default; the pot stayed as the
-> fallback for chassis where no shaft under 340° is reachable.
->
-> **A component debate that will not resolve is often a mounting debate in disguise.** The
-> two options were never really "pot vs. encoder" — they were "which shaft?", and answering
-> that answered the other.
+> **When you compare parts, compare the mounting each one demands**, on the vehicle you have and
+> with the tools you have.
 
 > [!NOTE]
-> **The general lesson survives, sharpened**
+> **Every sensor fails in its own way, and the check must match**
 >
-> You still **choose parts by how they fail, not by their spec sheet** — the AS5600 is only
-> acceptable because its failure mode was engineered out mechanically, not because its specs
-> are better. And because *silent* wrong is worse than *noisy* wrong, the firmware
-> range-checks the sensor every loop and refuses to run on an implausible angle.
->
-> Which is why the very first bench step is: rotate the shaft lock-to-lock and confirm the
-> reading never jumps.
+> Unplug a digital sensor and it stops answering, so the firmware knows. Pull the wiper wire off a
+> potentiometer and the input pin floats: it still reads *something*. The firmware checks every
+> loop for a reading at the rail, noise, an impossible angle and an impossible speed. Whether those
+> checks catch a floating wire **has not been tested** *(as of 2026-12-31)*. Because *silent* wrong
+> is worse than *noisy* wrong, that test comes before the loop is closed
+> ([safety.md §2, row 9](../design/safety.md#2-failsafe-matrix)).
 
 ### Counts → radians
 
-The sensor reports raw counts (I²C for the magnetic encoder, ADC for the pot fallback).
+The sensor reports raw counts: the Teensy's ADC turns the wiper voltage into 0–4095.
 Everything downstream needs radians, with 0 = straight.
 Two constants do the whole job
 ([calibration.md §1](../design/calibration.md#1-steering-zerocenter-and-countsdegrees)):
 
 - **`c0`** — the counts reading when the wheels are physically straight. Found by setting the
-  wheels straight by hand with a straightedge, reading counts, and storing it via the Teensy's
-  ROS 2 zeroing service, where the earlier firmware took a typed serial command.
+  front right wheel, the one the sensor is on, parallel to the car body, reading counts,
+  and storing it via the Teensy's ROS 2 zeroing service, where the earlier firmware took a typed
+  serial command. Rolling the car straight afterwards checks it.
   The Teensy persists it in EEPROM, so **center survives reboot** — the whole point of ADR B.
 - **`k`** — degrees per count, from a two-point fit at full left and full right lock:
   `k = (θ_L − θ_R) / (c_L − c_R)`.
@@ -254,32 +251,34 @@ ros2 topic echo /mitt/dbw/status
 
 1. Turn the column by hand across its **full** travel. Watch the raw counts.
 2. **Is it monotonic?** Any reversal or jump is a mounting or wiring problem — fix it now.
-   On a magnetic encoder a jump may be a **wrap**, which means the sensor is on a shaft that
-   turns more than once. That is not a calibration issue; it is the wrong shaft.
+   A jump, or a stretch where the reading stops changing, may mean the potentiometer has reached
+   its **end**. That is not a calibration issue: turn its body in the mount, or move it to a shaft
+   that turns less.
 3. **Is it stable at rest?** Record the peak-to-peak jitter over 10 seconds.
 
 | Measurement | Value |
 |---|---|
 | Counts at full left | *(measure)* |
-| Counts at center (by straightedge) — this is `c0` | *(measure)* |
+| Counts at center, wheels straight — this is `c0` | *(measure)* |
 | Counts at full right | *(measure)* |
 | Jitter at rest, peak-to-peak | *(measure)* counts |
-| **Sensed-shaft travel, lock to lock** | *(measure)* ° — must be ≤ 340° for a single-turn encoder |
+| **Sensed-shaft travel, lock to lock** | *(measure)* ° — must be well inside the potentiometer's travel |
 | Road-wheel travel, lock to lock | *(measure)* ° |
 
 > [!CAUTION]
 > **Do not proceed with a noisy reading**
 >
 > Jitter here becomes loop dither later — the motor buzzes at rest and you will misdiagnose
-> it as a PID problem for a long time. Fix the filtering, the cable routing, and (on the pot
-> fallback) the ratiometric reference first.
+> it as a PID problem for a long time. Fix the cable routing, the supply
+> (the same 3.3 V as the Teensy) and any pull-up left on the wiper line first.
 >
-> Also run the motor near the sensor while watching the reading. A magnetic encoder sitting
-> next to a DC motor can pick up its field, and that failure looks exactly like bad tuning.
+> Also run the motor while watching the reading. A long wiper wire beside motor leads can pick up
+> noise, and that failure looks exactly like bad tuning.
 
 ### Part 2 — Calibrate counts → radians
 
-1. Set the wheels straight with a straightedge; record `c0`; store it via the zeroing service.
+1. Set the **front right wheel** parallel to the car body, not with a straightedge across both tires;
+   record `c0`; store it via the zeroing service. Then roll the car straight to check it.
 2. Full left → record `(θ_L, c_L)` with a digital angle gauge **on the road wheel**, not the
    column.
 3. Full right → record `(θ_R, c_R)`.
@@ -347,7 +346,7 @@ slow system.
 |---|---|---|
 | Stop the setpoint publisher mid-hold | Staleness > 500 ms → `ESTOP`; steering centered, then de-energized | *(record)* |
 | **Hold the Teensy in reset** mid-hold | Pulses stop, so the driver's **R/C signal-loss timeout** stops the motor. *A reset, not a hang — a hung loop keeps emitting the last pulse, and M3 tests that separately* | *(record)* |
-| Unplug the angle sensor mid-hold | Loop refuses to run on a bad angle; fault bit sets | *(record)* |
+| Pull the angle sensor's wires **one at a time, steering motor unpowered, after zeroing** ([row 9](../design/safety.md#2-failsafe-matrix)) | Fault bit is clear before, then sets and stays set. **The wiper's result is not known** *(2026-12-31)*: record the angle it reads | *(record)* |
 | Command past the mechanical stop | Effort clamps **toward center only**; stall bit sets | *(record)* |
 | Block the column by hand under effort | Stall detected (encoder velocity ≈ 0 under effort) | *(record)* |
 | Cut motor power mid-hold | Column freewheels — turns freely by hand | *(record)* |
@@ -368,7 +367,7 @@ freewheel test, and M3 explains why that behavior was chosen.
 - A counts-vs-angle plot that is linear through `(c0, 0)`, residual < ~0.5°
 - At least four step-response plots showing the effect of each gain change
 - Loop rate **and actuation frame rate** confirmed by measurement
-- Sensed-shaft travel recorded, with no wrap across full travel
+- Sensed-shaft travel recorded, with both ends clear of the potentiometer's ends
 - All failure behaviors observed and described
 
 ### Check yourself
@@ -376,8 +375,10 @@ freewheel test, and M3 explains why that behavior was chosen.
 - [ ] Why can the loop run at 200 Hz when setpoints only arrive at 50 Hz?
 - [ ] Your loop runs at 200 Hz but the output frame rate is 50 Hz. What have you actually built?
 - [ ] Your `c0` is off by 50 counts. What symptom appears in the M1 command-trace lab?
-- [ ] The AS5600 was first rejected, then adopted, with no change to the part. What changed,
-      and what does that tell you about how to run a component argument?
+- [ ] The AS5600 had the better specification and was replaced. Which line of its decision record
+      warned about the mounting, and what would you measure before choosing it again?
+- [ ] The wiper wire comes off while the car is steering. What might the firmware read, and which
+      check would catch it?
 - [ ] Why does mounting the sensor load-side change what the *measurement* contains, not just
       where the wire goes?
 - [ ] What would fail if the loop ran on the laptop and the laptop hit 100% CPU?
@@ -397,7 +398,7 @@ freewheel test, and M3 explains why that behavior was chosen.
 7. **Three rates, not two** — setpoint, loop, and the output frame rate that silently caps both
 8. **ADR B: absolute vs. incremental** — the homing-every-boot problem, and retroactive rescaling
 9. **Mount it load-side** — what the sensor position decides about what you can see
-10. **The AS5600 argument, twice** — rejected on the column, adopted on the kingpin, same part
+10. **Three sensors, one kingpin** — magnetic encoder, camera, potentiometer, and what each one demands of its mount
 11. **Counts → radians** — `c0`, `k`, and why center lives in EEPROM
 12. **Lab brief** — read, calibrate, close, tune, break
 13. **Looking ahead** — M3: now that it moves, who is allowed to move it?

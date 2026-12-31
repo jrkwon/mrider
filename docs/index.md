@@ -72,7 +72,7 @@ reuses.
 |---|---|
 | Chassis | **12 V single-seater** ride-on (Land Rover Defender class, 98 × 56 × 47 cm, ~10 kg), parent-remote, reversible conversion — [ADR D-R](design/vehicle.md) |
 | DBW | **Single Teensy 4.1 running micro-ROS** + Sabertooth 2x32 in independent R/C PWM mode — [ADR D3](design/adr-dbw-architecture-review.md#46-decision-adopted-2026-08-07) |
-| Steering | **Load-side absolute angle sensor** on the kingpin axis, ≥200 Hz position loop **on the Teensy**; ±22.5° travel, R_min 1.52 m — [ADR B / ADR E](design/dbw.md) |
+| Steering | **Load-side absolute angle sensor**, a potentiometer on the front right kingpin, ≥200 Hz position loop **on the Teensy**; ±22.5° travel, R_min 1.52 m — [ADR B / ADR E](design/dbw.md) |
 | Odometry | One quadrature encoder on one drive-motor shaft — **PPR must be measured, never inherited** (finding F7) — roll-out calibrated, fused with the IMU in an EKF — [ADR C](design/dbw.md) |
 | Sensors | Front camera + 2D LiDAR (minimum); BNO085-class IMU; GNSS/RTK as a growth path. The LiDAR scans 360° from the top of the mast; nothing sees below its scan plane |
 | Compute | Onboard laptop (own battery) running ROS 2 Humble — SLAM, Nav2, and an end-to-end NN pipeline |

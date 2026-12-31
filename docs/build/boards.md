@@ -25,11 +25,11 @@ procedure is in [step 3 §3.5.4](03-electrical.md#354-transferring-to-perfboard-
 | On a board | Off the boards, wired to them |
 |---|---|
 | Teensy 4.1 (socketed) | Motor driver (MDDS30) |
-| I²C and encoder pull-ups, encoder filter capacitors | Four authority relays and the E-stop contactor |
+| Encoder pull-ups and filter capacitors | Four authority relays and the E-stop contactor |
 | Relay coil driver: one MOSFET, four flyback diodes | E-stop button |
 | E-stop sense divider | Both UBECs and the two 1000 µF capacitors |
 | A connector for every cable | RC receiver and the Pololu signal MUX |
-| | AS5600, both Hall latches (with their 100 nF capacitors), BNO085 |
+| | Steering potentiometer, both Hall latches (with their 100 nF capacitors), BNO085 |
 | | Every fuse, the XT60 and the barrier block |
 
 **No traction current and no traction-positive net reaches either board.** The largest current
@@ -102,8 +102,8 @@ Carries the Teensy and gives every cable a terminal.
 | Ref | Part | Value | Note |
 |---|---|---|---|
 | U1 | Teensy 4.1 | | In two 1 × 24 female headers, rows 15.24 mm (0.6 in) apart. `VUSB`–`VIN` trace cut |
-| R1 | Resistor | 4.7 kΩ | Pull-up, SCL to 3.3 V |
-| R2 | Resistor | 4.7 kΩ | Pull-up, SDA to 3.3 V |
+| R1 | **Not fitted** | — | Was 4.7 kΩ, SCL to 3.3 V, for the AS5600 |
+| R2 | **Not fitted** | — | Was 4.7 kΩ, SDA to 3.3 V, for the AS5600. **It must be absent**: it pulls the steering wiper toward 3.3 V. On a board that has it, cut it. A PCB keeps both footprints, so the AS5600 stays possible |
 | R3 | Resistor | 10 kΩ | Pull-up, drive encoder A to 3.3 V |
 | R4 | Resistor | 10 kΩ | Pull-up, drive encoder B to 3.3 V |
 | C1 | Ceramic capacitor | 1 nF | Drive encoder A to GND |
@@ -112,7 +112,7 @@ Carries the Teensy and gives every cable a terminal.
 | R6 | Not fitted | — | i-BUS to GND, the lower leg of a divider that a 3.3 V receiver does not need. Keep both footprints: a different receiver is metered again, and one idling at 5 V takes R5/R6 as a divider |
 | J1 `PWR` | 2-pin pluggable terminal, 5.08 mm | | +5 V, GND |
 | J2 `RELAY` | 2-pin pluggable terminal, 5.08 mm | | GATE, SENSE |
-| J3 `STRS` | 2-pin pluggable terminal, 5.08 mm | | SDA, SCL |
+| J3 `STRS` | 2-pin pluggable terminal, 5.08 mm | | WIPER, spare (labeled SDA, SCL on boards made before 2026-12-31) |
 | J4 `STRP` | 2-pin pluggable terminal, 5.08 mm | | 3.3 V, GND |
 | J5 `DRVS` | 2-pin pluggable terminal, 5.08 mm | | A, B |
 | J6 `DRVP` | 2-pin pluggable terminal, 5.08 mm | | 3.3 V, GND |
@@ -127,7 +127,7 @@ Carries the Teensy and gives every cable a terminal.
 | Net | Teensy pin | Joins |
 |---|---|---|
 | `+5V` | `Vin` | J1.1 |
-| `+3V3` | `3V3` | R1, R2, R3, R4 (one end each) · J4.1 · J6.1 · J8.1 |
+| `+3V3` | `3V3` | R3, R4 (one end each) · J4.1 · J6.1 · J8.1 |
 | `GND` | `GND` | J1.2 · J4.2 · J6.2 · J8.2 · C1, C2 (one end each) · R6 · J9.3 · J10.3 · J11.3 |
 | `DRV_A` | 0 | J5.1 · R3 · C1 |
 | `DRV_B` | 1 | J5.2 · R4 · C2 |
@@ -137,8 +137,8 @@ Carries the Teensy and gives every cable a terminal.
 | `IBUS_IN` | — | J9.1 · R5 |
 | `SCL1` | 16 | J7.2 |
 | `SDA1` | 17 | J7.1 |
-| `SDA` | 18 | J3.1 · R2 |
-| `SCL` | 19 | J3.2 · R1 |
+| `STEER_WIPER` | 18 | J3.1 · R2 footprint, not fitted |
+| *(spare)* | 19 | J3.2 · R1 footprint, not fitted. The perfboard drawing leaves this way unwired |
 | `ESTOP_SENSE` | 20 | J2.2 |
 | `RELAY_GATE` | 21 | J2.1 |
 
@@ -155,7 +155,7 @@ been checked as of 2026-11-29.
 |---|---|---|
 | J1 `PWR` | AWG 20 pair | UBEC A output. Nothing else is on UBEC A |
 | J2 `RELAY` | Two signal wires, no ground | Relay-driver board J2 |
-| J3 `STRS` + J4 `STRP` | Four-core, about 1 m, each signal twisted with a ground | AS5600 at the kingpin. Run I²C at 100 kHz |
+| J3 `STRS` + J4 `STRP` | Three wires, about 1 m, the wiper twisted with ground | Steering potentiometer at the front right kingpin: 3.3 V, GND, wiper |
 | J5 `DRVS` + J6 `DRVP` | Four-core, about 1 m, AWG 22, each signal twisted with a ground | Hall latch bracket at the gearbox |
 | J7 `IMUS` + J8 `IMUP` | Four-core | BNO085 on the mast |
 | J9 `IBUS` | Servo lead | Receiver's i-BUS port |
@@ -196,6 +196,7 @@ Nothing below is decided. A PCB layout needs an answer to each.
 | **Undervoltage monitor** | [safety.md](../design/safety.md) requires the Teensy to monitor the logic battery through a divider into an analog pin. It has no pin in the pin table and no place on either board |
 | **Which E-stop branch is sensed** | The divider is fed from the E-stop's second NC block, which feeds the relay coils. The contactor coil is on the first block. An open circuit in the contactor branch alone is not seen by `SENSE` |
 | **Ground and 3.3 V continuity** | On the perfboard the two 3.3 V buses and the three ground groups are joined only through the socketed Teensy. A PCB can join them in copper. Not decided |
+| **Wiper wire break** | A disconnected wiper leaves pin 18 floating and may not raise a fault. A resistor from pin 18 to a rail would make a break read at that rail, at the cost of a small error in every reading. Not designed and not tested as of 2026-12-31 ([safety.md §2, row 9](../design/safety.md#2-failsafe-matrix)) |
 | **Connector keying** | Eight identical 2-pin terminals on the signal board and six on the relay-driver board can be cross-plugged. Swapping `PWR` with a signal terminal puts 5 V or 12 V on a 3.3 V pin |
 | **Board outline and mounting** | Perfboard sizes are 80 × 80 mm and 50 × 80 mm with M3 corner holes. The enclosures are not designed, so no outline is fixed |
 | **Decoupling, test points, input protection** | None on the perfboard. Not specified |

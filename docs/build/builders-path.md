@@ -68,7 +68,7 @@ before ordering anything that depends on them:
 | A steering gearmotor is already fitted | The design reuses it. Without one you must add an actuator, which this page does not cover |
 | Pack, drive motors and controller join on connectors | The three taps are then unplugs, and the vehicle can go back to stock |
 | The drive hub stands about 10 mm clear of the gearbox, with at least 8 mm to the wheel | Room for the encoder magnet ring |
-| The kingpin bolt head turns on the steering axis, with clear space above it | Room for the steering angle sensor |
+| The front right kingpin turns on the steering axis, with clear space above it | Room for the steering angle sensor |
 
 Detail: [vehicle.md](../design/vehicle.md) and [step 2 §2.1](02-mechanical.md#21-before-you-take-anything-apart).
 
@@ -86,7 +86,6 @@ line number used in the [BOM](../design/bom.md) and the [Order Log](../order-log
 |---|---|---|---|---|
 | 2 | Teensy 4.1 | 1 | ₩74,250 | A Teensy 4.1. No ESP32 or AVR substitute |
 | 3 | Cytron SmartDriveDuo-30 (MDDS30) | 1 | ₩143,440 | Two channels, R/C pulse input, stops on signal loss. Never a bare H-bridge |
-| 5 | AS5600 breakout with its diametric magnet | 1 | ₩2,500 | Magnetized across the diameter |
 | 6a | TI DRV5013 Hall **latch**, TO-92 (`DRV5013BCELPEM`) | 2 | ₩860 each | A bipolar latch. Switches such as A3144 are wrong |
 | 6b | Ø5 × 2 mm neodymium disc, **axially** magnetized | 18 | ₩100 each | Axial, not diametric |
 | 15 | Logitech F710-class gamepad | 1 | ₩66,680 | Has a deadman-capable shoulder button |
@@ -194,9 +193,9 @@ what the number decides.
 | Drive motor connector: type, blade size | 2-pin, 6.3 × 0.8 mm blades keyed 90° | | The drive tap terminals |
 | Battery connector | Same 6.3 mm blade family as the drive connector | | The power tap terminals |
 | Which polarity steers left | — (not recorded on #1) | | Wiring of relays K1 and K2 |
-| Kingpin bolt head, across flats | 13.3 mm (M8 hex) | | `HEAD_AF` in the magnet cap model |
-| Washer top to bolt top | — (not measured on #1) | | `STACK_H` in the magnet cap model |
-| Steering travel at the kingpin, lock to lock | — (not measured on #1) | | Must be ≤ 340° for the AS5600 |
+| Top of the front right kingpin: shape and size | M8 hex head, 13.3 mm across flats | | The coupler for the steering potentiometer |
+| Clear height above it, and where a bracket can bolt to the chassis | 100 mm clear; bracket points not recorded | | The bracket for the steering potentiometer |
+| Steering travel at the kingpin, lock to lock | — (not measured on #1; about 36° on vehicle 2) | | The potentiometer's travel must be well above it |
 | Drive hub, across two opposite crests, at three places, take the largest | 62.82 mm | | `HUB_D` in the carrier model |
 | Gearbox nose diameter and bare length | — (not measured on #1) | | The Hall sensor bracket |
 | Battery bay opening | 370 × 210 mm, 130 mm deep | | The lid |
@@ -215,11 +214,11 @@ The printable version of this table, with every blank on one sheet, is the
 | Steering connector | Buy the mating pair. Vehicle #1: Molex Micro-Fit 3.0 `43645-0200` and `43640-0200` with crimps `43030-0001` and `43031-0001` |
 | Drive and battery connectors | Buy uninsulated 6.3 mm (`.250`) receptacles and tabs for AWG 14, four of each |
 | Hub diameter | Set `HUB_D` in `cad/drive_encoder_carrier.scad`, print `PART="gauge"`, and fit it to the hub. Adjust and reprint the gauge until it slides on by hand. Only then print `PART="ring"` |
-| Kingpin bolt | Set `HEAD_AF` and `STACK_H` in `cad/steering_magnet_cap.scad` and print it |
-| Steering travel | ≤ 340° keeps the AS5600. More than that needs a different sensor, which this page does not cover |
+| Steering travel | Buy the steering potentiometer (#5): **single-turn, linear, three wires, runs from 3.3 V**, travel well above your lock-to-lock travel. Buy a spare. The exact part vehicle 2 used is not recorded *(as of 2026-12-31)*. [What to look for](01-bom-sourcing.md#13-two-parts-you-must-not-order-blind) |
+| Kingpin and the potentiometer in hand | **Design** and print its bracket and coupler (#13). There is no model; the requirements are in [step 2 §2.5](02-mechanical.md#25-mount-the-absolute-angle-sensor) |
 | Bay opening | Cut the plywood lid. Vehicle #1: 320 × 215 mm |
 
-Print settings for both models: PETG, 0.2 mm layers, 4 perimeters, 40% infill, no supports.
+Print settings for the encoder models: PETG, 0.2 mm layers, 4 perimeters, 40% infill, no supports.
 
 ---
 
@@ -234,19 +233,24 @@ wire. Procedure: [step 3 §3.5.3](03-electrical.md#353-build-the-circuit-twice-a
 2. Put 3.3 V on the breadboard rail from the Teensy's 3V3 pin. Meter it.
 3. Wire both Hall latches. Each output must snap between 0 and 3.3 V as a magnet pole passes,
    and stay there.
-4. Install [PlatformIO](https://platformio.org/) and run the three sketches in
+4. Wire the steering potentiometer: 3.3 V, GND, and its wiper to **pin 18**. No pull-up resistor.
+5. Install [PlatformIO](https://platformio.org/) and run the two sketches in
    [`firmware/bench`](https://github.com/jrkwon/mrider/tree/main/firmware/bench):
 
 ```bash
 pip install --user platformio
 cd firmware/bench
-pio run -e i2c_scan     -t upload -t monitor   # 0x36 answers, and nothing else
-pio run -e as5600_check -t upload -t monitor   # AGC 40-90, no wrap over full travel
-pio run -e quad_count   -t upload -t monitor   # 36 counts per turn, sign follows direction
+pio run -e pot_check  -t upload -t monitor   # about 0 to 4095 end to end, no jump
+pio run -e quad_count -t upload -t monitor   # 36 counts per turn, sign follows direction
 ```
 
-These sketches build in CI. As of 2026-11-29 they have not been run on hardware, so expect to fix
-something.
+6. With `pot_check` running, **pull the wiper wire off and write down what it reads**, at several
+   positions. A steady value in the middle of the range means the firmware cannot tell a broken wire
+   from an angle. Nobody has tested this *(as of 2026-12-31)*; settle it before phase 9 closes the
+   steering loop ([safety.md §2, row 9](../design/safety.md#2-failsafe-matrix)).
+
+**Do not flash `i2c_scan`, `as5600_check`, `imu_check` or `pwm_effort_check` with the potentiometer
+connected.** They drive pin 18.
 
 ---
 
@@ -292,11 +296,13 @@ The steering motor is the one the vehicle came with, so nothing is mounted for i
 2. **Hall sensor bracket.** Hold both latches 6.80 mm apart, facing the ring, on the fixed gearbox
    nose. Solder a 100 nF capacitor across each latch's supply pins at the sensor. *This bracket
    has no model yet.*
-3. **Steering magnet cap.** Glue the AS5600's magnet into the printed cap and press the cap onto
-   the kingpin bolt head.
-4. **AS5600 bracket.** Fix the breakout to the chassis with the chip on the kingpin axis, 0.5 to
-   3 mm above the magnet. Set the gap with the `as5600_check` sketch. *This bracket has no model
-   yet.*
+3. **Steering potentiometer.** Fix its body to the chassis with the bracket, on the axis of the
+   **front right** kingpin, and join its shaft to the top of the kingpin with the coupler. Straight
+   ahead should read near 2048, and both locks between 40 and 4055. *The bracket and the coupler
+   have no model yet, and vehicle 2's are temporary.*
+   [§2.5](02-mechanical.md#25-mount-the-absolute-angle-sensor)
+4. **Wires.** Strain-relieve the potentiometer's three wires so that a pull never reaches the
+   joints. A wiper wire that comes off may not raise a fault.
 5. **Lid.** Cut the plywood to the bay opening with a vent opening over the stock controller.
    [§2.7.3](02-mechanical.md#273-the-lid)
 6. **Mast.** Cut the extrusion: post 500 mm and boom 150 mm from the 700, rail 165 mm and two
@@ -349,8 +355,8 @@ Wire in this order:
    signal and ground only. [§3.5.1](03-electrical.md#351-hardware-rc-signal-mux-wire-this-it-is-not-optional)
 6. **Driver DIP switches:** SW1-2 = 00, SW3-4 = 11, SW5 = 0, SW6 = 0, SW7-8 = 10. SW6 = 0 is the
    one that stops the motors when the signal is lost.
-7. **Sensor cables.** Four-core to the Hall bracket and to the AS5600, each about 1 m, kept away
-   from the motor leads.
+7. **Sensor cables.** Four wires to the Hall bracket and three to the steering potentiometer, each
+   about 1 m, kept away from the motor leads. The wiper goes to the terminal that reaches pin 18.
 
 Then test, in this order:
 
@@ -373,7 +379,7 @@ each stage is tested, is specified in [step 4](04-firmware.md) and
 
 | Stage | Setup | Pass |
 |---|---|---|
-| 0 | Teensy and sensors, no motor | `/mitt/dbw/status` at ≥ 50 Hz for 30 minutes with no dropout. An unplugged sensor raises a fault |
+| 0 | Teensy and sensors, no motor | `/mitt/dbw/status` at ≥ 50 Hz for 30 minutes with no dropout. After zeroing, each pulled potentiometer wire raises a fault that stays ([the test](04-firmware.md#43-stage-0-teensy-alone-no-motor-wired)) |
 | 1 | Steering motor on a current-limited supply | Holds an angle within 1°. Resetting the Teensy stops the motor. A deliberate hang stops the motor through the watchdog |
 | 2 | Both motors, wheels off | The transmitter takes over within 200 ms. With the Teensy held in reset, the transmitter still drives through the hardware MUX |
 
@@ -452,9 +458,8 @@ These launches and their parameters have been run in the twin only.
 |---|---|---|
 | Drive encoder magnet carrier | [`cad/drive_encoder_carrier.scad`](https://github.com/jrkwon/mrider/blob/main/cad/drive_encoder_carrier.scad), `PART="ring"` | An earlier bore was printed and fitted on vehicle #1. No STL is committed: render it from the source |
 | Carrier fit gauge | Same file, `PART="gauge"` | Same |
-| Steering magnet cap | [`cad/steering_magnet_cap.scad`](https://github.com/jrkwon/mrider/blob/main/cad/steering_magnet_cap.scad) | Not printed. `STACK_H` is a placeholder until measured |
+| Steering potentiometer bracket and coupler | **None** *(2026-12-31)* | [Requirements only](02-mechanical.md#25-mount-the-absolute-angle-sensor). Vehicle 2's are temporary and their files are not in the repository |
 | Hall sensor bracket | **None** | Requirements only: clamps the gearbox nose, two TO-92 latches at 6.80 mm centers. [Drawing](../images/drive-encoder-bracket-mount.svg) |
-| AS5600 bracket | **None** | Requirements only: chip on the kingpin axis, 0.5 to 3 mm gap, fixed to the chassis |
 | Lid | **None**, [drawing](../images/lid-design.svg) | Vent opening and hole positions are not dimensioned |
 | Mast | **None**, [drawing](../images/sensor-mast-layout.svg) | Cut lengths are in [§2.7.2](02-mechanical.md#272-the-layout-and-the-cut-plan) |
 | Mast pillars, LiDAR cap, camera mount | **None** | Not designed |
@@ -465,12 +470,14 @@ These launches and their parameters have been run in the twin only.
 
 ## What is missing
 
-Stated as of 2026-11-29, against `main`. The first two rows were updated on 2026-12-30.
+Stated as of 2026-11-29, against `main`. The first two rows were updated on 2026-12-30, and the
+steering potentiometer row was added on 2026-12-31.
 
 | Missing | Blocks | Where it will come from |
 |---|---|---|
-| **Vehicle firmware for your vehicle**: steering position loop, drive output, i-BUS decode, safety state machine, watchdog, micro-ROS node, IMU publisher | Phase 9 onward | `firmware/mitt_dbw` builds for [vehicle 2 only](vehicle2.md). Measure your constants and add your vehicle to `vehicle_config.h`. The specification is [step 4](04-firmware.md) and [dbw.md §10](../design/dbw.md) |
+| **Vehicle firmware for your vehicle**: steering position loop, drive output, i-BUS decode, safety state machine, watchdog, micro-ROS node, IMU publisher | Phase 9 onward | `firmware/mitt_dbw` builds for [vehicle 2 only](vehicle2.md). Measure your constants and add your vehicle to `vehicle_config.h`: [what to measure and where it goes](04-firmware.md#what-each-vehicle-measures). The specification is [step 4](04-firmware.md) and [dbw.md §10](../design/dbw.md) |
 | **`mitt_hardware`**: the `ros2_control` hardware interface that turns `DbwStatus` into joint states and joint commands into `DbwCommand` | Phase 10 onward | On `main`, run on vehicle 2 only |
+| **Steering potentiometer**: the exact part, a CAD model of its mount, and a test of what a disconnected wiper reads | Phases 4, 7 and 9 | You choose the part, design the mount and run the test. Commit all three |
 | **Printed part models** listed above as *None* | Phase 7 | Not started |
 | **udev rules file, calibration files** | Phases 10 and 11 | You write them; templates are in [step 5 §5.6](05-software.md#56-stable-device-names) and [calibration.md](../design/calibration.md) |
 | **Behavior cloning code** | The last part of step 8 | Phase 2 of the project, in a different repository |

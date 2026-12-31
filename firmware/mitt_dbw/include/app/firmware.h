@@ -10,7 +10,7 @@
 // decisions (core::DbwLogic) and the EEPROM (hal::C0Store) only through OnZeroRequest().
 //
 // STAGE 5 + IMU (06 §8 "drive and autonomous", after the steering loop and the IMU): every tick
-// reads the steering angle sensor (the AS5600 or the pot, config::kSteerSensor), the drive
+// reads the steering angle sensor (the pot, or the AS5600 as an option, config::kSteerSensor), the drive
 // encoder, the E-stop sense (pin 20), the i-BUS bytes (Serial3) and the command mailbox
 // (/mitt/dbw/command), and core::DbwLogic runs the input blocks, the Supervisor, the steering and
 // drive loops and the OutputArbiter. The relay gate (pin 21) goes HIGH only by an RC arm (SwC

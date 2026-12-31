@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="980" height="700"
+     font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <title>MRider steering angle sensing: a potentiometer on the front right kingpin</title>
+  <desc>Left: side view of the mount. The potentiometer's body is bolted to a bracket on the chassis,
+  its shaft points down into a coupler on top of the front right kingpin, and the kingpin turns with
+  the road wheel. Right: three wires from the potentiometer to 3.3 V, ground and Teensy pin 18, and
+  the requirements the mount must meet. Not to scale. Decision: docs/design/dbw.md section 6.1.</desc>
+  <defs>
+    <pattern id="fixed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#9aa4b2" stroke-width="1.6"/>
+    </pattern>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="980" height="700" fill="#ffffff"/>
+  <text x="24" y="34" font-size="19" font-weight="bold" fill="#0f172a">Steering angle sensing: a potentiometer on the front right kingpin</text>
+  <text x="24" y="56" font-size="12.5" fill="#475569">The body stays with the chassis. The shaft turns with the wheel. The arrangement only, not to scale: no dimensions exist yet.</text>
+
+  <!-- ================= side view ================= -->
+  <text x="24" y="92" font-size="14" font-weight="bold" fill="#0f172a">1. Side view of the mount</text>
+  <rect x="24" y="104" width="470" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- chassis beam and bracket -->
+  <rect x="44" y="330" width="122" height="44" fill="url(#fixed)" stroke="#475569" stroke-width="2"/>
+  <text x="50" y="394" font-size="12" font-weight="bold" fill="#334155">chassis (fixed)</text>
+  <path d="M110,330 L110,176 L268,176 L268,192 L128,192 L128,330 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <circle cx="119" cy="318" r="4" fill="#475569"/>
+  <text x="50" y="166" font-size="12" font-weight="bold" fill="#334155">bracket</text>
+
+  <!-- potentiometer body, shaft -->
+  <rect x="196" y="192" width="72" height="34" rx="4" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+  <text x="232" y="214" font-size="12" font-weight="bold" fill="#ecfeff" text-anchor="middle">pot</text>
+  <rect x="226" y="226" width="12" height="26" fill="#94a3b8" stroke="#475569" stroke-width="1.4"/>
+  <!-- coupler -->
+  <rect x="204" y="246" width="56" height="40" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+  <text x="272" y="271" font-size="12" font-weight="bold" fill="#92400e">coupler: no slip, no play</text>
+  <!-- kingpin -->
+  <rect x="219" y="286" width="26" height="150" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+  <text x="256" y="322" font-size="12" font-weight="bold" fill="#0f172a">kingpin, front right</text>
+  <!-- knuckle and wheel -->
+  <rect x="219" y="400" width="110" height="24" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+  <rect x="329" y="352" width="46" height="122" rx="10" fill="#1e293b"/>
+  <text x="386" y="418" font-size="12" font-weight="bold" fill="#334155">road wheel</text>
+  <!-- axis -->
+  <line x1="232" y1="126" x2="232" y2="486" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="10 4 2 4"/>
+  <text x="240" y="138" font-size="12" font-weight="bold" fill="#b91c1c">one axis: pot shaft and kingpin</text>
+  <path d="M196,462 C200,484 264,484 268,462" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#ar)"/>
+  <text x="44" y="508" font-size="12" fill="#92400e">turns 1:1 with the wheel; about 36° lock to lock on vehicle 2</text>
+  <!-- wires -->
+  <path d="M268,200 L330,200 L330,160 L494,160" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <path d="M268,209 L340,209 L340,172 L494,172" fill="none" stroke="#334155" stroke-width="2.6"/>
+  <path d="M268,218 L350,218 L350,184 L494,184" fill="none" stroke="#15803d" stroke-width="2.6"/>
+  <text x="358" y="206" font-size="12" fill="#475569">strain relief here</text>
+
+  <!-- ================= wiring ================= -->
+  <text x="514" y="92" font-size="14" font-weight="bold" fill="#0f172a">2. Three wires to the signal board</text>
+  <rect x="514" y="104" width="442" height="146" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <g font-size="12.5" fill="#1e3a8a">
+    <text x="530" y="130"><tspan font-weight="bold" fill="#dc2626">3.3 V</tspan>   from the Teensy's own pin (terminal STRP). Never 5 V</text>
+    <text x="530" y="152"><tspan font-weight="bold" fill="#334155">GND</tspan>   terminal STRP</text>
+    <text x="530" y="174"><tspan font-weight="bold" fill="#15803d">wiper</tspan>   terminal STRS, to Teensy <tspan font-weight="bold">pin 18 (A4)</tspan></text>
+    <text x="530" y="202" font-weight="bold">No pull-up on the wiper (R2 not fitted, or cut).</text>
+    <text x="530" y="222" font-weight="bold">Never start Wire: it drives pin 18.</text>
+    <text x="530" y="240" font-size="11">No i2c_scan, as5600_check, imu_check, pwm_effort_check with the pot on.</text>
+  </g>
+
+  <!-- ================= requirements ================= -->
+  <text x="514" y="282" font-size="14" font-weight="bold" fill="#0f172a">3. What the mount must do</text>
+  <rect x="514" y="294" width="442" height="230" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
+  <g font-size="12.5" fill="#166534">
+    <text x="530" y="320">■ Shaft on the kingpin axis, turning 1:1 with the wheel</text>
+    <text x="530" y="344">■ Body fixed to the chassis, and rigid</text>
+    <text x="530" y="368">■ Coupler that cannot slip and has no play</text>
+    <text x="530" y="392">■ Straight ahead reads near 2048</text>
+    <text x="530" y="416">■ Both locks read between 40 and 4055</text>
+    <text x="530" y="440">■ Nothing touches it anywhere between the locks</text>
+    <text x="530" y="464">■ Wires strain-relieved, so a pull never reaches a joint</text>
+    <text x="530" y="496" font-weight="bold">Measure both locks and the zero again after any change.</text>
+  </g>
+
+  <!-- ================= open ================= -->
+  <rect x="24" y="544" width="932" height="136" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="44" y="570" font-size="14" font-weight="bold" fill="#991b1b">Not solved as of 2026-12-31</text>
+  <g font-size="12.5" fill="#7f1d1d">
+    <text x="44" y="594">■ There is no CAD model of the bracket or the coupler. Vehicle 2's are temporary, and came loose once.</text>
+    <text x="44" y="616">■ The exact potentiometer is not recorded: a single-turn, three-pin rotary sensor module.</text>
+    <text x="44" y="638">■ If the wiper wire comes off, pin 18 floats and may read like a real angle. Nobody has tested it.</text>
+    <text x="44" y="660" font-weight="bold">Pull each wire at several wheel positions and look for the encoder fault before the loop is closed.</text>
+  </g>
+</svg>

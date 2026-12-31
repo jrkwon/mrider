@@ -21,7 +21,7 @@ Read for two audiences: exact numbers and file citations for researchers; short 
 | Steering channel | `MANUAL_CONTROL.roll` → PX4 servo out (`mavlink_bridge.py:123`) | `DbwCommand.steering_angle`, **radians**, read directly by the loop | **REPLACED** |
 | Throttle channel | `MANUAL_CONTROL.throttle` (`mavlink_bridge.py:124`) | `DbwCommand.speed` | **REPLACED** |
 | Motor driver | Sabertooth 2x32, S1←PX4 PWM pin2, S2←PX4 PWM pin7 (`vehicle_setup.md:54-55`) | **Cytron MDDS30**, **independent R/C**, both lines from the Teensy via the RC signal MUX on `RC1`/`RC2` | **ADAPTED** (§4, part changed in §4.1) |
-| Steering angle sensing | incremental quadrature encoder (`code.ino:36-39`) + relative auto-ranging (`mavlink_bridge.py:243-252`) | **absolute sensor, load-side** + motor incremental encoder | **REPLACED** (ADR B) |
+| Steering angle sensing | incremental quadrature encoder (`code.ino:36-39`) + relative auto-ranging (`mavlink_bridge.py:243-252`) | **absolute sensor, load-side**: a potentiometer on the front right kingpin ([§6](#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)) | **REPLACED** (ADR B) |
 | Steering position loop | **none — open-loop effort, human closes the loop by eye** (verified: `joystick_control.py:70,75,100-109`; no PID in repo) | **Teensy-local closed loop ≥ 200 Hz** | **NEW** (ADR E) |
 | Drive distance | encoder on drive shaft (`code.ino:27`), shaft-adapter method (`vehicle_setup.md:70-72`) | same method, wheel-diameter cal | **REUSED** (ADR C) |
 | Feedback path | Nano → I²C `0x02` → PX4 module → `WHEEL_DISTANCE` → `Control.msg` | Teensy → **micro-ROS typed `DbwStatus`** | **REPLACED** |
@@ -320,9 +320,14 @@ laptop  /mitt/dbw/command  (DbwCommand, steering_angle in rad)
 
 **Mount it load-side.** Where the sensor mounts matters as much as which sensor it is. Mount it **downstream of the steering gearbox** — on the kingpin/road-wheel axis, or on the linkage — not on the motor shaft. Load-side mounting measures what the road wheels actually do, so **gearbox backlash and coupling slip appear as measured error rather than as invisible bias**. Motor-side mounting hides exactly the errors the sensor exists to catch.
 
-![Steering angle sensing: an AS5600 absolute magnetic encoder on the kingpin axis, reading a diametrically-magnetized magnet across a controlled air gap, with the motor-side incremental encoder demoted to velocity and stall duty](../images/steering-sensing.svg)
+![Steering angle sensing: a single-turn potentiometer above the front right kingpin, its body held to the chassis by a bracket and its shaft turned by a coupler on the kingpin, with three wires to 3.3 V, GND and Teensy pin 18](../images/steering-pot.svg)
 
-Panel 2 is the part that is easy to get wrong in the shop. The magnet is **bonded to the rotating kingpin**; the sensor IC is on a small PCB held by a bracket **fixed to the chassis**, facing the magnet across an air gap the datasheet constrains. Nothing touches — this is why there is no wiper to wear at the small, high-duty-cycle oscillations a steering loop makes. The mechanical precision that mounting demands is the *only* reason the potentiometer fallback is retained rather than deleted.
+The body of the potentiometer is **fixed to the chassis**; its shaft is **turned by the kingpin** through a coupler. Both halves matter: a body that moves with the wheel, or a coupler that slips, gives a believable angle that is wrong. Which sensor is used, and why, is [§6](#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer).
+
+> [!NOTE]
+> **As built on vehicle 2:** the absolute sensor is the only steering sensor. No encoder is fitted
+> on the steering motor, so nothing cross-checks the angle. Rate and stall come from the same
+> potentiometer.
 
 **Alternatives considered.**
 
@@ -335,6 +340,49 @@ Panel 2 is the part that is easy to get wrong in the shop. The magnet is **bonde
 ---
 
 ## 6. ADR (angle-sensor technology) — magnetic encoder vs. potentiometer
+
+### 6.1 Decision, 2026-12-31: a potentiometer on the kingpin
+
+**Supersedes [§6.2](#62-superseded-2026-12-31-magnetic-encoder).**
+
+**Decision.** The steering angle sensor is a **single-turn potentiometer on the front right kingpin**. Its body is fixed to the chassis, its shaft turns 1:1 with the road wheel, and the Teensy reads the wiper on **pin 18 (A4)**. It is mounted load-side, as [ADR B](#5-adr-b-steering-angle-encoding) requires. The firmware uses it by default (`kDefaultSteerSensor` in `firmware/mitt_dbw/include/config/mitt_config.h`).
+
+**Why the magnetic encoder was replaced.** All three teams of Fall 2026 tried it on a vehicle: a magnet on the kingpin and an AS5600 on the chassis. None got it working. The magnetic signal was too weak, and a constant gap between magnet and sensor was hard to keep. The one set of readings on file is vehicle 2's: AGC 128 with the magnet reported as too weak on 2026-12-10, and zeroing refused on 2026-12-19. Whether the magnet, the gap or the sensor was at fault was not isolated there.
+
+**Alternatives considered.**
+
+- **Keep the AS5600 and build a better mount.** Not chosen. The gap has to be held on a part that steers under load, and three attempts did not manage it. The firmware path stays in the repository as a non-default option.
+- **A camera reading a printed marker on the steering.** Another team measured the angle this way and demonstrated with it. Not chosen: the images have to be processed on the laptop, which adds load to the machine that also runs the autonomy stack. Team 2's report gives two more reasons, which are that team's argument and not a measurement of the other vehicle ([report §2, item E](../course/reports/vehicle2.md), Korean). First, an angle measured on the laptop makes the steering loop cross USB, with a delay that grows with laptop load; [ADR E](#3-adr-e-steering-control-loop-location-the-key-dbw-decision) rejected that for the loop itself. Second, a camera adds its frame period (Team 2's own camera ran at 10–14 Hz) and depends on lighting and a clear view. As of 2026-12-31 this repository holds no code or measurements for the camera method.
+- **Multi-turn encoder.** Still unnecessary: kingpin travel is about 36° on vehicle 2.
+
+**Rationale.** The potentiometer needs no gap and no image processing. It is read inside the Teensy, so the steering loop and its fault checks do not depend on the laptop. On vehicle 2 it read the full travel (about 36° lock to lock, 486 counts) with 2–4 counts of noise at rest, was published at 208 Hz, and the loop settled within 0.5° on the floor.
+
+**Consequences.**
+
+- **Wiring.** Pot VCC to 3.3 V, GND to GND, wiper to pin 18. The reading is a ratio of the supply, so the pot must be fed from the Teensy's own 3.3 V. The 4.7 kΩ pull-up on that line (R2 on the signal board) must **not** be fitted, and `Wire` must never be started ([03-electrical §3.5.3](../build/03-electrical.md#353-build-the-circuit-twice-and-not-for-the-reason-it-sounds-like)).
+- **Every vehicle measures its own constants.** Raw counts at both locks, the two end angles and the zero depend on how one pot sits on one kingpin ([calibration.md §1](calibration.md)). The firmware does not build for a vehicle without them.
+- **It wears.** The wiper touches its track. Long-term wear has not been tested.
+- **A disconnected wire may not be noticed.** The AS5600 answered or did not answer. A potentiometer gives a voltage whatever happens, and a wiper wire that comes off leaves pin 18 floating. Nobody has tested what the firmware then reads ([safety.md §2, row 9](safety.md#2-failsafe-matrix)).
+
+> [!WARNING]
+> **Not solved as of 2026-12-31**
+>
+> - **Mount.** Vehicle 2's 3D-printed bracket and its coupler are temporary. The mount came loose once and moved the zero by about 5°. There is no CAD model of it in `cad/`. The requirements for a proper one are in [02-mechanical §2.5](../build/02-mechanical.md#25-mount-the-absolute-angle-sensor).
+> - **Exact part.** The files record a single-turn, three-pin rotary sensor module. Its part number, resistance and supplier are not recorded.
+> - **End angles.** Vehicle 2's +15.52° and −20.46° come from lines drawn along the wheel and trigonometry, not from an angle gauge. The firmware marks them as placeholders.
+> - **Disconnected wiper.** Not tested, as above.
+> - **One angle fault with an unknown cause.** It ended the last AUTO run on demonstration day, 2026-12-21, after 533 s.
+
+Team pages (Korean): [development record](../01_development/01_firmware/07_steer_pot_development.md) · [guide](../02_guide/01_firmware/05_steer_pot_guide.md) · [validation](../03_validation/01_firmware/04_steer_pot.md) · [final report §4.2](../course/reports/vehicle2.md#42-as5600). In English: [Vehicle 2: status and limits](../build/vehicle2.md).
+
+### 6.2 Superseded 2026-12-31: magnetic encoder
+
+> [!IMPORTANT]
+> **History. Do not build from this section.** It is the decision that stood until 2026-12-31, kept as written. [§6.1](#61-decision-2026-12-31-a-potentiometer-on-the-kingpin) replaces it.
+
+![Superseded design: an AS5600 absolute magnetic encoder on the kingpin axis, reading a diametrically-magnetized magnet across a controlled air gap, with the motor-side incremental encoder demoted to velocity and stall duty](../images/steering-sensing.svg)
+
+*Moved here from §5 with the figure:* Panel 2 is the part that is easy to get wrong in the shop. The magnet is **bonded to the rotating kingpin**; the sensor IC is on a small PCB held by a bracket **fixed to the chassis**, facing the magnet across an air gap the datasheet constrains. Nothing touches — this is why there is no wiper to wear at the small, high-duty-cycle oscillations a steering loop makes. The mechanical precision that mounting demands is the *only* reason the potentiometer fallback is retained rather than deleted.
 
 **Decision.** Use an **AS5600-class absolute magnetic rotary encoder** (I²C, 12-bit, contactless), mounted on a shaft whose **total travel stays within one turn** — which, given the load-side mounting of ADR B, is the road-wheel/kingpin axis at **±22.5°**. **Fall back to a single-turn conductive-plastic potentiometer** if no shaft with ≤ 340° of travel is mechanically accessible for a magnet mount.
 
@@ -447,7 +495,7 @@ Panel 1 is the asymmetry worth staring at: **one motor is instrumented and the o
 
 ## 9. Teensy 4.1 firmware platform and version pinning
 
-- **Controller:** Teensy 4.1 (600 MHz Cortex-M7, FPU, 1024 K RAM). Peripheral budget against MRider's needs: **4 hardware quadrature decoders** (2 used: steering motor, drive shaft), **8 hardware serial ports** (used: RC serial in, debug), **35 PWM-capable pins** (2 used for the motor driver), **18 analog inputs** (pot fallback), I²C for the AS5600. Everything fits with spare capacity.
+- **Controller:** Teensy 4.1 (600 MHz Cortex-M7, FPU, 1024 K RAM). Peripheral budget against MRider's needs: **4 hardware quadrature decoders** (2 used: steering motor, drive shaft), **8 hardware serial ports** (used: RC serial in, debug), **35 PWM-capable pins** (2 used for the motor driver), **18 analog inputs** (1 used: the steering potentiometer), I²C for the IMU. Everything fits with spare capacity.
 - **Toolchain:** PlatformIO with the Teensy platform. Firmware lives in `firmware/mitt_dbw/`.
 - **ROS 2 transport:** `micro_ros_arduino`, USB serial, with `micro_ros_agent` on the laptop.
 
@@ -495,7 +543,7 @@ Diagnostic/config traffic (PID gains, zeroing) uses ROS 2 **parameters and servi
 ### 10.2 Firmware blocks
 
 1. **micro-ROS node**: publisher, subscriber, session time synchronization. Session sync replaces the MAVLink `TIMESYNC` offset estimation the superseded design needed — see [calibration.md](calibration.md) §6.
-2. **Absolute-sensor read**: AS5600 over I²C (or ADC + median/low-pass for the pot fallback), counts→radians per [calibration.md](calibration.md).
+2. **Absolute-sensor read**: the potentiometer through the ADC (32 samples per tick, the middle 16 averaged), counts→radians per [calibration.md](calibration.md).
 3. **Position PID** at ≥ 200 Hz: error = setpoint − measured, output = signed effort.
 4. **Motor output**: servo-style PWM on two lines into the RC signal MUX, then to the driver RC1/RC2 inputs, at the §12 frame rate.
 5. **Throttle shaping**: ramp limit, speed cap, direction interlock.
@@ -686,7 +734,7 @@ The pinned, testable contract for the DBW interface.
 | Feedback rate (Teensy→laptop) | **≥ 50 Hz** | odometry/telemetry needs |
 | RC override response | **≤ 200 ms** from any state | §11 |
 | E-stop traction cut | **≤ 200 ms**, works with laptop powered off | [safety.md](safety.md) |
-| Absolute sensor resolution | **12-bit** over one turn (AS5600 class) | §6 |
+| Absolute sensor resolution | **12-bit** ADC over the potentiometer's travel; 0.074° per count on vehicle 2 | §6.1 |
 | Drive encoder resolution | **verify on the encoder fitted** — do not inherit 52 | §8, finding F7 |
 | Motor driver mode | **independent R/C (PWM)**; both lines Teensy → signal MUX → RC1/RC2 | §4 |
 | Steering steady-state accuracy | **≤ 1.0°** error, RMS **≤ 1.5°** over ±20° sweep | acceptance gate; E4 trigger if unmet |
@@ -697,7 +745,7 @@ The pinned, testable contract for the DBW interface.
 
 ## 13. Cross-checks and open follow-ups
 
-- **Bench gate:** measured lock-to-lock travel of each candidate sensor shaft → confirms magnetic vs. pot (§6). **Before ordering.**
+- **Bench gate:** measured lock-to-lock travel of each candidate sensor shaft → confirms that a single-turn potentiometer covers it (§6.1). **Before ordering.**
 - Torque measurement on the actual chassis → gearmotor spec and wiper-motor fallback decision (§2.2).
 - Paralleled drive-motor stall current vs. the driver's **30 A continuous** → [vehicle.md](vehicle.md), and the no-fuse argument that rests on a limit this board does not have ([§4.1](#41-part-substitution-cytron-mdds30-replaces-the-sabertooth-2x32-2026-09-29)).
 - **Actuation frame rate** measured and pinned at Stage 1 → the §4 warning. The driver's R/C signal-loss timeout is **a DIP switch, not a property of the mode** — `SW6 = 0` enables it, `SW6 = 1` disables it and the motor runs on at its last speed — so confirm it stops the motors ([failsafe row 6](safety.md#2-failsafe-matrix)).

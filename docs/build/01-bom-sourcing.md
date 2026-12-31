@@ -76,8 +76,8 @@ at the hardware store the week you need it. **Vendors and prices are in
 | Item | BOM # | Why it waits |
 |------|-------|--------------|
 | Spare of the **stock** steering gearmotor | 4 | Bought only if the stock motor fails the Stage 1 duty test — see §1.3 |
-| Absolute steering angle sensor | 5 | Technology depends on measured shaft travel (§1.3) |
-| Steering magnet mount | 13 | A printed cap sized from the kingpin bolt head; nothing to buy |
+| Steering potentiometer | 5 | Its travel must cover the measured kingpin travel (§1.3) |
+| Potentiometer bracket and coupler | 13 | Sized from the kingpin and from the potentiometer you bought. You design them; there is no model |
 
 === "Anytime (Tier 1)"
 
@@ -639,13 +639,13 @@ wants a **10 kΩ pull-up to 3.3 V**. Nothing on this cable goes above the Teensy
 | Direction | **Inherent.** Angle rises or falls; there is nothing to phase |
 
 **Why this is the better build when it is available:** one magnet and one chip replace a ring, two
-sensors, a phase offset, an alternating-polarity assembly and two cables. And **the project already
-uses the AS5600 for [#5](#7-8-11-12-14-what-to-actually-buy)** — one part, one driver, one set of
+sensors, a phase offset, an alternating-polarity assembly and two cables. And **the project
+used the AS5600 for [#5](#7-8-11-12-14-what-to-actually-buy) when this was written** — one part, one driver, one set of
 failure modes for students to learn, not two.
 
 **Two things it costs:**
 
-- **The I²C address is fixed at `0x36`**, so it cannot share a bus with #5's AS5600. The Teensy 4.1
+- **The I²C address is fixed at `0x36`**, so it could not share a bus with #5's AS5600 *(#5 has been a potentiometer since 2026-12-31)*. The Teensy 4.1
   has **three** I²C peripherals — put steering on `Wire` and drive on `Wire1`. Not a problem, but it
   must be designed in rather than discovered.
 - **Revolutions are accumulated in firmware**, where Branch C-inc counts in hardware. The margin is
@@ -1463,7 +1463,7 @@ separately replaceable.
 >
 > **The breadboards this build buys are for the SIGNAL side**
 > ([§3.5.3](03-electrical.md#353-build-the-circuit-twice-and-not-for-the-reason-it-sounds-like)):
-> pull-ups, the quadrature count, the AS5600's AGC, and trying pin assignments while they are
+> pull-ups, the quadrature count, the steering potentiometer, and trying pin assignments while they are
 > still free to move.
 
 **Feed the coils from the logic rail**, so a logic brownout drops them to STOCK (failsafe row 4).
@@ -2307,37 +2307,43 @@ measurement, with a wiper motor as the fallback. That is the procedure for a cha
 steering motor ([dbw.md §2.2](../design/dbw.md#22-torque-measurement-procedure-before-sizing-the-gearmotor)).
 The wiper fallback is [withdrawn](../design/dbw.md#24-wiper-motor-fallback).*
 
-**Absolute steering angle sensor (#5)** — the default is an **AS5600-class magnetic encoder**
-mounted **load-side**: downstream of the steering gearbox, on the kingpin/road-wheel axis or
-the linkage, where total travel is only ±22.5°. Load-side mounting is the point —
+**Absolute steering angle sensor (#5)** — a **single-turn potentiometer**
+mounted **load-side**: downstream of the steering gearbox, on the front right kingpin,
+where total travel is only ±22.5°. Load-side mounting is the point —
 it measures what the road wheels actually do, so gearbox backlash appears as *measured error*
 rather than invisible bias
 ([ADR B](../design/dbw.md#5-adr-b-steering-angle-encoding)).
 
 > [!CAUTION]
-> **Measure shaft travel before ordering — this is a hard gate**
+> **Measure the kingpin travel before ordering — this is a hard gate**
 >
-> The AS5600 is **single-turn absolute (0–360°)**. If the shaft it is mounted on rotates
-> more than one turn lock-to-lock, it wraps and **silently** loses absolute meaning — a
-> garbage angle feeding a position loop that drives a motor. This is FMEA row 2, severity 5.
+> A single-turn potentiometer follows its shaft only between its two ends. Past an end it stops
+> following, or breaks, and a garbage angle feeds a position loop that drives a motor. This is
+> FMEA row 2, severity 5. Measure the travel on the vehicle you actually bought. Vehicle 2's
+> kingpin turns about 36° from lock to lock.
+
+**What to buy.**
+
+| Property | Needed | Why |
+|---|---|---|
+| Type | Single-turn potentiometer, three connections: supply, ground, wiper | The Teensy reads the wiper on an analog pin |
+| Travel | Well above your lock-to-lock travel | Vehicle 2's covers about 303° over the full reading, calculated from its calibration, not measured |
+| Taper | **Linear** | The calibration is a straight line. An audio-taper part is wrong |
+| Supply | Works from **3.3 V**, with nothing on the board that puts more than 3.3 V on the wiper | The Teensy is not 5 V tolerant |
+| Shaft and body | A shaft a coupler can grip without slipping; a body that can be bolted to a bracket | Slip and play go straight into the angle |
+
+**The exact part used on vehicle 2 is not recorded** *(as of 2026-12-31)*: the files say only
+"single-turn, three-pin module". No part number, resistance, price or shop is on file, so none is
+given here. The original design named a *conductive-plastic* potentiometer, which wears better than
+a carbon track; whether vehicle 2's is one is not known. Buy a spare, and **write down what you
+bought** in the record sheet in [02-mechanical §2.5](02-mechanical.md#25-mount-the-absolute-angle-sensor).
+
+> [!NOTE]
+> **Superseded 2026-12-31: the AS5600 that this line bought until then**
 >
-> **Measure every candidate mounting shaft on the vehicle you actually bought.**
+> *Kept as a purchase record. Do not order it for a new vehicle:
+> [why](../design/dbw.md#61-decision-2026-12-31-a-potentiometer-on-the-kingpin).*
 >
-> - Shaft travel ≤ 340° → **AS5600**. Contactless, 12-bit, no wiper wear at the small
->   high-duty-cycle oscillations a steering servo makes, no ADC noise, no ratiometric
->   reference.
-> - No accessible shaft under 340° → **single-turn conductive-plastic potentiometer**, the
->   pre-registered fallback. Costs analog filtering and wiper wear, but maps monotonically
->   across whatever travel its shaft sees.
->
-> Budget for either — they are within a few dollars. Record the measurement in
-> [calibration.md](../design/calibration.md).
->
-> The AS5600 also needs a **diametrically magnetized magnet mounted concentric** to the
-> sensed shaft, with the air gap inside spec. That mechanical precision is the main reason
-> the pot fallback is retained. Check for magnetic interference from the steering motor
-> during bench validation.
-> 
 > **Sourced and ordered 2026-10-19 — and the magnet is not a separate purchase.** Every AS5600
 > breakout ships with its own diametrically magnetized disc, because the module cannot work
 > without one; buying the pair together is also the only reliable way to get a *diametric*
@@ -2578,7 +2584,7 @@ you need all of them before step 3:
   the order log.** *Vendor SKUs live on the order line that buys them — the same convention
   [#12b](../order-log.md#L122) follows — so there is one place to check a price and one place to
   check a reason.*
-- Dupont / JST-XH pigtails for Teensy ↔ angle sensor (I²C: SDA/SCL/3V3/GND), Teensy ↔ steering
+- Dupont / JST-XH pigtails for Teensy ↔ steering potentiometer (3V3/GND/wiper), Teensy ↔ steering
   encoder, Teensy ↔ drive encoder
 - Servo-style 3-wire leads: Teensy → signal MUX master inputs (×2), RC receiver → MUX slave
   inputs (×2), MUX outputs → driver RC1/RC2 (×2)
@@ -2605,7 +2611,7 @@ you need all of them before step 3:
 there is a single source of truth for what was actually bought.
 
 It carries the per-batch order tables, the measurement fields that gate the three
-measure-first parts (#4 spare steering motor, #5 angle sensor, #13 magnet mount), a substitution log, and the
+measure-first parts (#4 spare steering motor, #5 angle sensor, #13 angle-sensor mount), a substitution log, and the
 final reconciliation. A second copy of the same table here would only drift out of step with
 it.
 
@@ -2622,7 +2628,7 @@ stamped with date and operator per
 - [ ] All week-0 long-lead items received
 - [ ] Vehicle received and its model/serial recorded
 - [ ] Stock steering gearmotor confirmed present and working on the parent remote
-- [ ] **Candidate sensor-shaft travel measured; angle-sensor technology confirmed against the ≤ 340° rule**
+- [ ] **Kingpin travel measured, and well inside the travel of the potentiometer to be bought**
 - [ ] **Hardware RC signal MUX in hand** — the safety chain cannot be built without it
 - [ ] Paralleled drive-motor stall current checked against the **MDDS30 30 A/channel continuous** rating
 - [ ] Drive-encoder PPR measured on the part actually fitted (not assumed)

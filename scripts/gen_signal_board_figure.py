@@ -88,8 +88,9 @@ USED = [
     ("drive B",   "1",   T_BOT, "#1d4ed8"),
     ("PWM steer", "2",   T_BOT, "#7c3aed"),
     ("PWM drive", "3",   T_BOT, "#7c3aed"),
-    ("SCL",       "19",  T_TOP, "#0f766e"),
-    ("SDA",       "18",  T_TOP, "#0f766e"),
+    # The wiper of the steering potentiometer (dbw.md 6.1, 2026-12-31). Pins 18
+    # and 19 were SDA and SCL for the AS5600 until then; 19 is now unused.
+    ("steer pot", "18",  T_TOP, "#0f766e"),
     ("E-stop",    "20",  T_TOP, "#b45309"),
     ("gate out",  "21",  T_TOP, "#b45309"),
     ("i-BUS RX",  "15",  T_TOP, "#be123c"),
@@ -119,15 +120,15 @@ SPINES = [
 STUBS = [
     (4,  17, 20, "0",  "#1d4ed8"),
     (5,  17, 20, "1",  "#1d4ed8"),
-    (10, 9,  11, "19", "#0f766e"),
-    (11, 9,  11, "18", "#0f766e"),
     (23, 8,  10, None, "#be123c"),   # the i-BUS divider node, not a Teensy pad
 ]
 
 # designator, value, hole A, hole B, kind, label side, reverse side?
 PARTS = [
-    ("R1", "4.7 k", (10, 9),  (10, 6),  "res", "L", False),
-    ("R2", "4.7 k", (11, 9),  (11, 6),  "res", "R", False),
+    # R1 and R2 are NOT FITTED since 2026-12-31. They were 4.7 k I2C pull-ups for
+    # the AS5600, at (10, 9)-(10, 6) and (11, 9)-(11, 6). R2 would pull the
+    # potentiometer's wiper toward 3.3 V, so a board that has it gets it cut.
+    # The other designators keep their numbers: boards.md and built boards use them.
     ("C1", "1 nF",  (4, 18),  (4, 21),  "cap", "L", False),
     ("C2", "1 nF",  (5, 18),  (5, 21),  "cap", "R", False),
     ("R3", "10 k",  (4, 19),  (4, 24),  "res", "L", True),
@@ -144,7 +145,7 @@ PARTS = [
 TERMINALS = [
     ("PWR",   3,  2,  "+5 V",  "GND",   "#dc2626"),
     ("RELAY", 8,  2,  "GATE",  "SENSE", "#b45309"),
-    ("STRS",  14, 2,  "SDA",   "SCL",   "#0f766e"),
+    ("STRS",  14, 2,  "WIPER", "n/c",   "#0f766e"),
     ("STRP",  19, 2,  "3.3 V", "GND",   "#dc2626"),
     ("DRVS",  7,  26, "A",     "B",     "#1d4ed8"),
     ("DRVP",  12, 26, "3.3 V", "GND",   "#dc2626"),
@@ -178,8 +179,7 @@ JUMPERS = [
     ((3, 4),  (4, 11),           "#334155", False),    # its GND -> the Teensy GND pad
     ((8, 2),  (8, 11),           "#b45309", True),     # gate out -> pin 21
     ((8, 4),  (9, 11),           "#b45309", True),     # E-stop sense in -> pin 20
-    ((14, 2), (11, 10),          "#0f766e", True),     # SDA -> the pin 18 stub
-    ((14, 4), (10, 10),          "#0f766e", True),     # SCL -> the pin 19 stub
+    ((14, 2), pin("18", T_TOP),  "#0f766e", True),     # steering pot wiper -> pin 18
     ((19, 2), (19, 6),           "#dc2626", False),    # steering 3.3 V -> the bus
     ((19, 4), (17, 11),          "#334155", True),     # its GND -> the other GND pad
     ((7, 26), (4, 20),           "#1d4ed8", True),     # drive A -> the pin 0 stub
@@ -347,7 +347,7 @@ e(f'<text x="24" y="58" font-size="12.5" fill="#475569">'
   f"{BOLD}{COLS-2*BORDER} &#215; {ROWS-2*BORDER} after the one-hole margin{EB} "
   f"(the 80 mm side is the same 29 as the GA6).</text>")
 e('<text x="24" y="77" font-size="12.5" fill="#475569">'
-  "A socketed Teensy 4.1, two pull-up pairs, two filter caps, eight terminals and "
+  "A socketed Teensy 4.1, one pull-up pair, two filter caps, eight terminals and "
   "three servo headers. " + BOLD +
   "The pin order drawn here is unverified &#8212; check it against the board." + EB +
   "</text>")
@@ -593,8 +593,9 @@ y3 = panel(600, y + 16, 556, 0, "#fffbeb", "#f59e0b",
     "  exactly like a dead sensor.",
     "**The 1 nF go to GND from the same two lines.** A motor",
     "  edge landing on a 10 k node is a **count**.",
-    "**The 4.7 k sit on SDA and SCL**, parallel to the AS5600",
-    "  breakout's own pair.",
+    "**There is no pull-up on pin 18.** It reads the steering",
+    "  potentiometer. R1 and R2, the old 4.7 k pair, are not",
+    "  fitted; on a board that has them, **cut R2**.",
     "**Both PWM headers go to the MUX's MASTER inputs**, and",
     "  the MUX's two outputs drive the motor driver's RC1 and",
     "  RC2. Pin 2 is steering, pin 3 is drive.",

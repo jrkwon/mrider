@@ -126,14 +126,18 @@ constexpr uint16_t kAs5600Counts = 4096;        // [SPEC] 12-bit RAW ANGLE: one 
                                                 //   counts, differences wrap into -2048..2047
 
 // ---- 04 §4.1 the steering angle sensor (team [POLICY] 2026-12-19) -----------------------------
-// Which sensor reads the steering angle is picked per vehicle by config::kSteerSensor
-// (config/vehicle_config.h). Both fill the same core::AngleSample with a 12-bit raw value, so
+// The project's sensor is the potentiometer on the front right kingpin (docs/design/dbw.md §6.1,
+// decided 2026-12-31): kDefaultSteerSensor. Each vehicle names it as config::kSteerSensor
+// (config/vehicle_config.h). Both sensors fill the same core::AngleSample with a 12-bit raw value, so
 // AngleCheck, SteerGeometry, ZeroGate and the c0 record work the same with either.
-//   kAs5600  the magnetic encoder on Wire, pins 18 and 19 (hal::As5600), docs/design/dbw.md §6.
-//   kPot     a single-turn potentiometer on pin 18 = A4, read by the ADC (hal::SteerPot): the
-//            fallback of dbw.md §6 and calibration.md §1, wired as in bench pot_check. Wire is
-//            then never started: Wire.begin() takes pin 18 as SDA and pulls it against the wiper.
+//   kPot     THE DEFAULT. A single-turn potentiometer on pin 18 = A4, read by the ADC
+//            (hal::SteerPot), wired as in bench pot_check. Wire is then never started:
+//            Wire.begin() takes pin 18 as SDA and pulls it against the wiper.
+//   kAs5600  not the default: the superseded magnetic encoder on Wire, pins 18 and 19
+//            (hal::As5600), docs/design/dbw.md §6.2. It needs its own wiring (R1 and R2 fitted on
+//            the signal board) and its own constants.
 enum class SteerSensor : uint8_t { kAs5600, kPot };
+constexpr SteerSensor kDefaultSteerSensor = SteerSensor::kPot;  // [POLICY] dbw.md §6.1
 
 // The pot sample of one tick (core::PotSampleFromReads). The zero service needs 0.5 s within
 // 0.2 deg (kZeroStableDeg), about 2 counts with vehicle 2's pot k (0.0685 deg/count), and the

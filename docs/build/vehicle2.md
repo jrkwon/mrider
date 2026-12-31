@@ -85,7 +85,10 @@ the car coasts with its steering free, and the parent remote does not drive it.
   the car" (`mitt_config.h`).
 - **The steering potentiometer can shift.** Its mount is temporary. After anyone touches it, measure
   both locks and the zero again. An angle fault ended the last AUTO run on demonstration day; its
-  cause is not known. Pulling the sensor wire was not tested.
+  cause is not known. Pulling the sensor wire was not tested, and a loose wiper may not raise a fault
+  ([safety.md §2, row 9](../design/safety.md#2-failsafe-matrix)). Since 2026-12-31 this sensor is the
+  project's design ([dbw.md §6.1](../design/dbw.md#61-decision-2026-12-31-a-potentiometer-on-the-kingpin)); this
+  mount is not.
 - **The Teensy lost power for about 20 s** on 2026-12-20, cause unknown. The firmware does not watch
   the battery voltage.
 - **The laptop can stop the car.** Backward steps of the laptop clock caused two `ESTOP`s on
@@ -152,4 +155,4 @@ and the documents do not agree on all of them, and this merge does not settle it
 | Build and flash the firmware | [`firmware/README.md`](https://github.com/jrkwon/mrider/blob/main/firmware/README.md), [setup guide (Korean)](../02_guide/01_firmware/04_setup_guide.md) |
 | Start the car | [Bring-up guide (Korean)](../02_guide/06_ros_stack/01_real_car_bringup_guide.md), [demo guide (Korean)](../02_guide/06_ros_stack/02_demo_run_guide.md) |
 | Understand the steering potentiometer | [dbw.md §6](../design/dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer), [guide (Korean)](../02_guide/01_firmware/05_steer_pot_guide.md) |
-| Adapt the firmware to another vehicle | Add a measured branch to `vehicle_config.h`, then pass [safety.md §6](../design/safety.md#6-bring-up-protocol-staged-wheels-off-first) in order |
+| Adapt the firmware to another vehicle | [Measure its constants](04-firmware.md#what-each-vehicle-measures) and add a branch to `vehicle_config.h`, then pass [safety.md §6](../design/safety.md#6-bring-up-protocol-staged-wheels-off-first) in order |

@@ -2,7 +2,7 @@
      font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
   <title>Sensor wiring to the Teensy, and how the circuit gets built twice</title>
   <desc>Top: the two sensor runs — two Hall latches on the drive hub with their pull-ups at the
-  Teensy, and the AS5600 on I2C at the kingpin — showing conductor counts, voltages and the cable
+  Teensy, and the steering potentiometer at the front right kingpin — showing conductor counts, voltages and the cable
   treatment each needs. Bottom: the two-stage build, a solderless breadboard on the bench and
   soldered perfboard on the vehicle, with the rule that separates them and the consumables the BOM
   never bought.</desc>
@@ -22,7 +22,7 @@
   <rect width="1240" height="1180" fill="#ffffff"/>
 
   <text x="24" y="34" font-size="19" font-weight="bold" fill="#0f172a">
-    Two sensors, four wires each — and the circuit gets built twice on purpose
+    Two sensors on long cables — and the circuit gets built twice on purpose
   </text>
   <text x="24" y="56" font-size="12.5" fill="#475569">
     Both runs are long, both pass a PWM'd motor, and neither is 5 V. Everything below follows from those three facts.
@@ -71,39 +71,38 @@
 
   <!-- ============ STEERING ============ -->
   <rect x="634" y="76" width="582" height="430" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="654" y="102" font-size="14.5" font-weight="bold" fill="#1e3a8a">STEERING — AS5600 on I²C, at the kingpin</text>
+  <text x="654" y="102" font-size="14.5" font-weight="bold" fill="#1e3a8a">STEERING — potentiometer, at the front right kingpin</text>
 
   <rect x="658" y="124" width="160" height="104" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
   <text x="670" y="146" font-size="12" font-weight="bold" fill="#1e3a8a">chassis bracket</text>
-  <text x="670" y="164" font-size="11" fill="#1d4ed8">faces the magnet cap</text>
-  <text x="670" y="184" font-size="11" fill="#1d4ed8">on the kingpin bolt</text>
-  <text x="670" y="206" font-size="11" font-weight="bold" fill="#b91c1c">gap set by AGC, not by eye</text>
-  <text x="670" y="220" font-size="10.5" fill="#7f1d1d">Ø4 × 1.63 is a small magnet</text>
+  <text x="670" y="164" font-size="11" fill="#1d4ed8">holds the pot's body;</text>
+  <text x="670" y="184" font-size="11" fill="#1d4ed8">the kingpin turns its shaft</text>
+  <text x="670" y="206" font-size="11" font-weight="bold" fill="#b91c1c">no slip, no play</text>
+  <text x="670" y="220" font-size="10.5" fill="#7f1d1d">no CAD model, 2026-12-31</text>
 
   <path d="M818,176 L910,176" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ab)"/>
-  <text x="824" y="166" font-size="11.5" font-weight="bold" fill="#1d4ed8">4 conductors</text>
-  <text x="824" y="196" font-size="11" fill="#1d4ed8">3.3 V · GND · SDA · SCL</text>
+  <text x="824" y="166" font-size="11.5" font-weight="bold" fill="#1d4ed8">3 wires</text>
+  <text x="824" y="196" font-size="11" fill="#1d4ed8">3.3 V GND wiper</text>
 
   <rect x="914" y="124" width="288" height="104" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2"/>
   <text x="928" y="146" font-size="12.5" font-weight="bold" fill="#0f172a">Teensy 4.1</text>
-  <text x="928" y="166" font-size="11" fill="#334155">I²C, address fixed at 0x36</text>
-  <text x="928" y="184" font-size="11" fill="#334155">one device on the bus — by design</text>
-  <text x="928" y="206" font-size="11" font-weight="bold" fill="#b91c1c">run the bus at 100 kHz, not 400</text>
+  <text x="928" y="166" font-size="11" fill="#334155">wiper → pin 18 (A4), read by the ADC</text>
+  <text x="928" y="184" font-size="11" fill="#334155">3.3 V and GND from the Teensy itself</text>
+  <text x="928" y="206" font-size="11" font-weight="bold" fill="#b91c1c">NO pull-up here, and never start Wire</text>
 
   <rect x="658" y="246" width="544" height="110" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="672" y="268" font-size="12.5" font-weight="bold" fill="#1e3a8a">I²C is the fragile link on this vehicle, and it is worth saying why</text>
-  <text x="672" y="288" font-size="11.5" fill="#1d4ed8">It was designed as a <tspan font-style="italic">board-level</tspan> bus. This run is ~1 m from a front kingpin to a box in the bay,</text>
-  <text x="672" y="304" font-size="11.5" fill="#1d4ed8">past a motor. It will work — but it is the thing that will misbehave first.</text>
-  <text x="672" y="326" font-size="11.5" fill="#1d4ed8">■ <tspan font-weight="bold">Twist SDA with GND and SCL with GND.</tspan>  ■ Add 4.7 kΩ pull-ups at the Teensy, in parallel</text>
-  <text x="686" y="342" font-size="11.5" fill="#1d4ed8">with whatever the breakout already has — faster edges over cable capacitance.</text>
+  <text x="672" y="268" font-size="12.5" font-weight="bold" fill="#1e3a8a">Feed the pot from the Teensy's own 3.3 V pin</text>
+  <text x="672" y="288" font-size="11.5" fill="#1d4ed8">The ADC measures the wiper against that same 3.3 V, so drift cancels.</text>
+  <text x="672" y="306" font-size="11.5" fill="#1d4ed8">■ Twist the wiper with GND and keep it away from the motor leads.</text>
+  <text x="672" y="324" font-size="11.5" fill="#1d4ed8">■ A 4.7 kΩ pull-up left from the AS5600 (R2) squeezes readings to the top. Cut it.</text>
+  <text x="672" y="342" font-size="11.5" fill="#1d4ed8">■ Feed it 3.3 V, never 5 V: the Teensy 4.1 is not 5 V tolerant.</text>
 
   <rect x="658" y="370" width="544" height="118" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-  <text x="672" y="392" font-size="12.5" font-weight="bold" fill="#92400e">The escape hatch is already inside the chip: use its PWM output</text>
-  <text x="672" y="412" font-size="11.5" fill="#78350f">The AS5600's <tspan font-weight="bold">OUT pin can be configured as PWM</tspan> instead of analog. One wire, timing-based,</text>
-  <text x="672" y="428" font-size="11.5" fill="#78350f">and <tspan font-weight="bold">far more robust over a meter of cable than I²C</tspan> — a corrupted bit becomes a slightly wrong</text>
-  <text x="672" y="444" font-size="11.5" fill="#78350f">angle rather than a hung bus.</text>
-  <text x="672" y="466" font-size="11.5" fill="#78350f"><tspan font-weight="bold">Bench it on I²C, keep PWM in reserve.</tspan> Configuring it is an I²C register write, so prove the bus</text>
-  <text x="672" y="481" font-size="11.5" fill="#78350f">works on the desk first — you need it once, to turn it off.</text>
+  <text x="672" y="392" font-size="12.5" font-weight="bold" fill="#92400e">A pot does not say when its wire is off</text>
+  <text x="672" y="412" font-size="11.5" fill="#78350f">A digital sensor stops answering. With the wiper off, pin 18 floats and still</text>
+  <text x="672" y="428" font-size="11.5" fill="#78350f">reads something. It may look like a real angle. Not tested as of 2026-12-31.</text>
+  <text x="672" y="450" font-size="11.5" fill="#78350f">■ Solder or crimp the ends, and strain-relieve both.</text>
+  <text x="672" y="470" font-size="11.5" font-weight="bold" fill="#78350f">■ Pull each wire and look for the fault BEFORE the loop is closed.</text>
 
   <!-- ============ BUILD TWICE ============ -->
   <rect x="24" y="528" width="1192" height="40" fill="#0f172a"/>
@@ -118,7 +117,7 @@
 
   <text x="44" y="682" font-size="12.5" font-weight="bold" fill="#14532d">What it is for</text>
   <text x="44" y="702" font-size="12" fill="#166534">■ Prove the pull-ups and the QDC counts before anything is soldered</text>
-  <text x="44" y="720" font-size="12" fill="#166534">■ Find the AS5600 on the bus and tune AGC with the magnet in a vice</text>
+  <text x="44" y="720" font-size="12" fill="#166534">■ Turn the steering pot end to end and look for jumps</text>
   <text x="44" y="738" font-size="12" fill="#166534">■ Try pin assignments freely — they are not fixed yet, and changing a</text>
   <text x="58" y="754" font-size="12" fill="#166534">soldered board costs an evening while changing a breadboard costs nothing</text>
 
@@ -167,6 +166,6 @@
   <text x="44" y="1130" font-size="12" fill="#78350f">■ <tspan font-weight="bold">Solderless breadboard + jumper set</tspan> — bench only, 1–2 of each</text>
   <text x="640" y="1076" font-size="12" fill="#78350f">■ <tspan font-weight="bold">Heatshrink assortment</tspan> — the #8a pigtail splice needs it, and nothing bought any</text>
   <text x="640" y="1094" font-size="12" fill="#78350f">■ <tspan font-weight="bold">1 nF ceramics</tspan> — check the resistor kit's companion; if absent, 20 of them</text>
-  <text x="640" y="1112" font-size="12" fill="#78350f">■ <tspan font-weight="bold">4.7 kΩ</tspan> for the I²C pull-ups — confirm the 30-value kit has it</text>
+  <text x="640" y="1112" font-size="12" fill="#78350f">■ <tspan font-weight="bold">Steering potentiometer</tspan> and a spare — single-turn, linear, three wires</text>
   <text x="640" y="1136" font-size="12" font-weight="bold" fill="#b45309">Roughly ₩40–60k for the fleet, against ₩545,464 of headroom.</text>
 </svg>

@@ -10,33 +10,40 @@ Store all calibration artifacts under `config/calibration/` in the repo, one fil
 
 ## 1. Steering: zero/center and counts→degrees
 
-The absolute angle sensor (AS5600-class magnetic, mounted **load-side**; potentiometer as the fallback — [dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)) reports raw counts; the Teensy and ROS 2 need **radians**, with `0` = wheels straight. Working range is **±22.5°** (±0.3927 rad) at the road wheels ([dbw.md §12](dbw.md#12-numeric-interface-contract)).
+The absolute angle sensor (a single-turn potentiometer on the front right kingpin, mounted **load-side** — [dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer)) reports raw counts; the Teensy and ROS 2 need **radians**, with `0` = wheels straight. Working range is **±22.5°** (±0.3927 rad) at the road wheels ([dbw.md §12](dbw.md#12-numeric-interface-contract)).
 
 > [!CAUTION]
-> **Do this before anything else: the wrap check**
+> **Do this before anything else: the travel check**
 >
-> Rotate the sensed shaft through its **full mechanical travel** and confirm the raw reading
-> is **monotonic with no discontinuity**. The AS5600 is single-turn absolute — a wrap means
-> a garbage angle feeding a position loop that drives a motor (FMEA row 2, severity 5). If
-> it wraps, the sensor is on the wrong shaft: move it load-side or switch to the pot
-> fallback. **Record the measured travel here.**
+> Turn the steering through its **full mechanical travel** with the `pot_check` bench sketch
+> running. The raw reading must be **monotonic with no jump**, and must stay **between 40 and
+> 4055 at both locks**. At an end of its track the potentiometer stops following the wheel, or
+> jumps, and a garbage angle then feeds a position loop that drives a motor (FMEA row 2,
+> severity 5). If the travel reaches an end, turn the potentiometer body in its mount until the
+> straight-ahead reading is nearer the middle. **Record both lock readings.**
 
 > [!NOTE]
-> **Vehicle 2 uses the potentiometer fallback** *(recorded 2026-12-30)*. Its values are in
-> `config/calibration/steering.yaml`, and the reason is in
-> [dbw.md §6](dbw.md#6-adr-angle-sensor-technology-magnetic-encoder-vs-potentiometer). The end angles
-> came from drawn lines and trigonometry, not from the angle gauge that §1.2 asks for.
+> **Every vehicle measures its own values. Never copy vehicle 2's.** The counts depend on how
+> one potentiometer was clamped to one kingpin. The numbers in
+> `config/calibration/steering.yaml` are vehicle 2's, kept as an example of the record. Its end
+> angles came from drawn lines and trigonometry, not from the angle gauge that §1.2 asks for.
+>
+> Where yours go: the locks, the end angles and the scale into your vehicle's branch of
+> `firmware/mitt_dbw/include/config/vehicle_config.h`, and the zero into the Teensy through the
+> zero service. The list is in
+> [04-firmware §4.3](../build/04-firmware.md#what-each-vehicle-measures).
 
 ### 1.1 Find mechanical center (zero)
 
 1. Vehicle wheels **off the ground** (bench stands), steering motor **unpowered** (freewheel).
-2. By hand, set the front wheels physically straight — use a straightedge across both front tires, or drive a short straight line first and mark the neutral.
+2. By hand, set the **front right wheel**, the one the sensor is on, parallel to the car body. *Do not use a straightedge across both front tires: on vehicle 2 that gave a zero about 6° wrong (2026-12-20).*
 3. With the wheels straight, read the absolute-sensor raw counts. Record as `c0` (zero-offset counts).
-4. Store `c0` via the Teensy's ROS 2 zeroing service ([dbw.md §10.1](dbw.md#101-primary-transport-micro-ros-typed-messages)); the Teensy persists it (EEPROM) so center survives reboot — this is the boot-stable center that ADR B buys us, and the direct fix for B-MROVER's arbitrary boot center (finding F4).
+4. With the E-stop **pressed** (the service refuses otherwise), store `c0` via the Teensy's ROS 2 zeroing service ([dbw.md §10.1](dbw.md#101-primary-transport-micro-ros-typed-messages)); the Teensy persists it (EEPROM) so center survives reboot — this is the boot-stable center that ADR B buys us, and the direct fix for B-MROVER's arbitrary boot center (finding F4).
+5. Lower the car and roll it a few meters straight on the floor. If it drifts to one side, correct the wheel and store the zero again.
 
 ### 1.2 Counts→degrees scale (two-point / multi-point)
 
-The pot is near-linear over the small ±22.5° span, so a two-point fit is adequate; take extra points to confirm linearity.
+The potentiometer is near-linear over the small steering span, so a two-point fit is adequate; take extra points to confirm linearity. `firmware/bench/tools/steer_pot_calib.py` records the three positions from `pot_check` and prints lines for `vehicle_config.h` under vehicle 2's constant names; on another vehicle take only the numbers. **Give it your own angles** with `--theta-left` and `--theta-right`: without them it uses vehicle 2's. Hold the wheels against each lock while recording, because play in the coupler moved vehicle 2's lock readings by 0.2–0.6°.
 
 1. Turn wheels to **full left lock**, measure the actual road-wheel angle with a digital angle gauge (protractor/inclinometer on the wheel) → record `(θ_L, c_L)`; ideally `θ_L ≈ +22.5°`.
 2. Turn to **full right lock** → record `(θ_R, c_R)`; ideally `θ_R ≈ −22.5°`.

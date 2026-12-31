@@ -114,7 +114,7 @@ else:
 SAME = {
     "drive A": r"encoder \*\*A\*\*", "drive B": r"encoder \*\*B\*\*",
     "PWM steer": r"PWM.*steering", "PWM drive": r"PWM.*drive",
-    "SCL": r"Steering \*\*SCL", "SDA": r"Steering \*\*SDA", "E-stop": r"E-stop sense",
+    "steer pot": r"Steering potentiometer", "E-stop": r"E-stop sense",
     "gate out": r"Relay gate", "i-BUS RX": r"i-BUS",
     "SDA1": r"IMU \*\*SDA1", "SCL1": r"IMU \*\*SCL1",
 }
